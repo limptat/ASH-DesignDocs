@@ -14,7 +14,7 @@ Everything on this page is ready to copy. The values match `website/src/styles.c
 | Fonts | `project/fonts/archivo-variable.woff2`, `project/fonts/jetbrains-mono-variable.woff2` (both SIL Open Font License) |
 | Logos | The **Assets** page → Logos |
 
-Colour mode is an attribute on `<html>`: `data-color-mode="light"` (the ASH website's default) or `"dark"`. Put `data-color-mode="dark"` on any element to keep it dark inside a light page.
+Colour mode is an attribute on `<html>`: `data-color-mode="light"` (the gateway's) or `"dark"`. Put `data-color-mode="dark"` on any element to keep it dark inside a light page.
 
 ## Tailwind v4 (`src/styles.css`)
 
@@ -47,10 +47,10 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-abyss: #10253A;      /* page background */
   --color-trench: #142C44;     /* panels, dialogs */
   --color-hull: #1A3650;       /* menus, toasts, raised controls */
-  --color-road: #10253A;       /* first depth: ARAH */
-  --color-water: #0A2E4C;      /* second depth: AIROV */
-  --color-seabed: #001F5C;     /* third depth: SeabedAI */
-  --color-subsurface: #030D14; /* fourth depth: Smart GeoRisk */
+  --color-road: #F4F8FA;       /* first depth: ARAH */
+  --color-water: #CDEAF7;      /* second depth: AIROV */
+  --color-seabed: #00338F;     /* third depth: SeabedAI */
+  --color-subsurface: #100A07; /* fourth depth: Smart GeoRisk */
   --color-ok: #4ADE80;         /* done, valid, approved */
   --color-warn: #FBBF24;       /* needs attention, waiting */
   --color-alert: #F87171;      /* blocked, errors, destructive actions */
@@ -78,10 +78,6 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
     --color-abyss: #F4F8FA;
     --color-trench: #FFFFFF;
     --color-hull: #FFFFFF;
-    --color-road: #F4F8FA;
-    --color-water: #CDEAF7;
-    --color-seabed: #00338F;
-    --color-subsurface: #04111A;
     --color-ok: #15803D;
     --color-warn: #B45309;
     --color-alert: #C8323F;
@@ -101,10 +97,6 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
     --color-abyss: #10253A;
     --color-trench: #142C44;
     --color-hull: #1A3650;
-    --color-road: #10253A;
-    --color-water: #0A2E4C;
-    --color-seabed: #001F5C;
-    --color-subsurface: #030D14;
     --color-ok: #4ADE80;
     --color-warn: #FBBF24;
     --color-alert: #F87171;
@@ -134,10 +126,10 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-abyss: #10253A;      /* page background */
   --color-trench: #142C44;     /* panels, dialogs */
   --color-hull: #1A3650;       /* menus, toasts, raised controls */
-  --color-road: #10253A;       /* first depth: ARAH */
-  --color-water: #0A2E4C;      /* second depth: AIROV */
-  --color-seabed: #001F5C;     /* third depth: SeabedAI */
-  --color-subsurface: #030D14; /* fourth depth: Smart GeoRisk */
+  --color-road: #F4F8FA;       /* first depth: ARAH */
+  --color-water: #CDEAF7;      /* second depth: AIROV */
+  --color-seabed: #00338F;     /* third depth: SeabedAI */
+  --color-subsurface: #100A07; /* fourth depth: Smart GeoRisk */
   --color-ok: #4ADE80;         /* done, valid, approved */
   --color-warn: #FBBF24;       /* needs attention, waiting */
   --color-alert: #F87171;      /* blocked, errors, destructive actions */
@@ -162,10 +154,6 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-abyss: #F4F8FA;
   --color-trench: #FFFFFF;
   --color-hull: #FFFFFF;
-  --color-road: #F4F8FA;
-  --color-water: #CDEAF7;
-  --color-seabed: #00338F;
-  --color-subsurface: #04111A;
   --color-ok: #15803D;
   --color-warn: #B45309;
   --color-alert: #C8323F;
@@ -233,10 +221,10 @@ export const ASH_COLORS = {
     abyss: '#10253A',
     trench: '#142C44',
     hull: '#1A3650',
-    road: '#10253A',
-    water: '#0A2E4C',
-    seabed: '#001F5C',
-    subsurface: '#030D14',
+    road: '#F4F8FA',
+    water: '#CDEAF7',
+    seabed: '#00338F',
+    subsurface: '#100A07',
     ok: '#4ADE80',
     warn: '#FBBF24',
     alert: '#F87171',
@@ -260,7 +248,7 @@ export const ASH_COLORS = {
     road: '#F4F8FA',
     water: '#CDEAF7',
     seabed: '#00338F',
-    subsurface: '#04111A',
+    subsurface: '#100A07',
     ok: '#15803D',
     warn: '#B45309',
     alert: '#C8323F',
@@ -296,10 +284,10 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "abyss": { "$type": "color", "$value": "#10253A" },
       "trench": { "$type": "color", "$value": "#142C44" },
       "hull": { "$type": "color", "$value": "#1A3650" },
-      "road": { "$type": "color", "$value": "#10253A" },
-      "water": { "$type": "color", "$value": "#0A2E4C" },
-      "seabed": { "$type": "color", "$value": "#001F5C" },
-      "subsurface": { "$type": "color", "$value": "#030D14" },
+      "road": { "$type": "color", "$value": "#F4F8FA" },
+      "water": { "$type": "color", "$value": "#CDEAF7" },
+      "seabed": { "$type": "color", "$value": "#00338F" },
+      "subsurface": { "$type": "color", "$value": "#100A07" },
       "ok": { "$type": "color", "$value": "#4ADE80" },
       "warn": { "$type": "color", "$value": "#FBBF24" },
       "alert": { "$type": "color", "$value": "#F87171" },
@@ -325,7 +313,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "road": { "$type": "color", "$value": "#F4F8FA" },
       "water": { "$type": "color", "$value": "#CDEAF7" },
       "seabed": { "$type": "color", "$value": "#00338F" },
-      "subsurface": { "$type": "color", "$value": "#04111A" },
+      "subsurface": { "$type": "color", "$value": "#100A07" },
       "ok": { "$type": "color", "$value": "#15803D" },
       "warn": { "$type": "color", "$value": "#B45309" },
       "alert": { "$type": "color", "$value": "#C8323F" },

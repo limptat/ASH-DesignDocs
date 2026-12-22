@@ -98,15 +98,16 @@ def for_ded(css):
     return out
 STYLES = for_ded(STYLES)
 
-# ded's mode script is website's assets/js/theme.js itself, with a framework-neutral header.
-MODE_JS_SRC = (PLATFORM / "assets" / "js" / "theme.js").read_text()
+# The mode script is kept in source/: the gateway has one look and doesn't load it, but ASH's tokens have both modes, for
+# its next pages and for these docs. It is the products' theme.js, with a framework-neutral header.
+MODE_JS_SRC = (HERE / "source" / "color-mode.js").read_text()
 def js_for_ded(js):
     out = js
     def sub(pattern, repl, what, flags=0):
         nonlocal out
         new, n = re.subn(pattern, repl, out, flags=flags)
         if n: out = new
-        else: print(f"NOTE  js/color-mode.js: {what} not found in website's theme.js, left as it is")
+        else: print(f"NOTE  js/color-mode.js: {what} not found in source/color-mode.js, left as it is")
     sub(r"the colour tokens in\n\s*src/styles\.css follow that attribute", "the ASH stylesheet's colour\n   tokens follow that attribute", "the stylesheet path")
     sub(r"\n   Angular mapping\n.*?(?=\n   ─)", lambda m: (
         "\n   In any framework: ASH.colorMode.set('light' | 'dark'), .toggle() and .get().\n"
@@ -137,7 +138,7 @@ for _c in sorted((_cls((HERE / "docs.css").read_text()) & _cls(site_comp_css)) -
 for f in ("archivo-variable.woff2", "jetbrains-mono-variable.woff2"): shutil.copy(FONTS / f, OUT / "fonts" / f)
 LOGOS = ["ash-logo.svg", "ash-logo-reversed.svg"] + [f"{k}-logo{v}.svg" for k in ("arah", "airov", "seabedai", "sgr") for v in ("", "-reversed")]   # ASH and its four products
 FROM_LOGOS = ["favicon.svg"]   # made by build_logos.py from the website's file, so not copied here
-IMAGERY = []   # no image files: the gateway's picture is inline SVG in website/index.html
+IMAGERY = []   # the website has no image files besides the logos; gateway.webp is taken by build_gateway.py
 for f in LOGOS:   # without the metadata some tools add to an SVG
     _svg = re.sub(r"<metadata>.*?</metadata>\s*", "", (SRC / f).read_text(), flags=re.S)
     (OUT / "img" / f).write_text(re.sub(r'\s+xmlns:c2pa="[^"]*"', "", _svg))
@@ -383,68 +384,15 @@ rest = readme[readme.index("## "):]
 LEAD = "ASH, the Advanced Surveillance Hub, is the parent brand of ARAH, AIROV, SeabedAI and Smart GeoRisk. Its website is the gateway: one page that leads to the login page of each product."
 FACTS = [("Name", "ASH, the Advanced Surveillance Hub"), ("Tagline", "From maps to spatial intelligence"),
          ("Products", "ARAH, AIROV, SeabedAI and Smart GeoRisk, always in order of depth"),
-         ("Look", "A cross-section: from the road, down through the water and the seabed, to the layers below it, with each product at the depth it works at"),
+         ("Look", "The four products side by side, each with the moving graphic of its own login page, in order of depth: from the road down to below the seabed"),
          ("Personality", "Clear, calm, precise, dependable"),
-         ("Modes", "Light by default, with a dark mode")]
+         ("Modes", "The gateway has one look, from daylight at the top to dark at the bottom. The tokens have a light and a dark set for ASH's next pages")]
 FACTS_HTML = '<dl class="facts">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in FACTS) + "</dl>"
 (OUT / "guidelines.md").write_text("# ASH guidelines\n\n" + LEAD + "\n\n" + "\n".join(f"- **{k}:** {v}" for k, v in FACTS) + "\n\n" + rest)
 GUIDE = {m.group(1).strip(): m.group(2) for m in re.finditer(r"^## (.+?)\n(.*?)(?=^## |\Z)", rest, re.S | re.M)}
 
-# Overview. The cover is the gateway's picture, read from website/index.html on every build: the same four scenes, still,
-# stacked on the four depths. In the page each scene is mirrored in CSS (.scene), so it is mirrored here too.
-_page = (PLATFORM / "index.html").read_text()
-def _route_pose(d, share):
-    """The point, the direction and the length at a share of the road's length, so the arrow can stand on it."""
-    n = [float(x) for x in re.findall(r"-?[\d.]+", d)]
-    pts, segs = [(n[0], n[1])], [n[i:i + 6] for i in range(2, len(n), 6)]
-    for x1, y1, x2, y2, x3, y3 in segs:
-        x0, y0 = pts[-1]
-        for k in range(1, 61):
-            t = k / 60; u = 1 - t
-            pts.append((u**3 * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t**3 * x3, u**3 * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t**3 * y3))
-    run, dist = [0], 0
-    for a, b in zip(pts, pts[1:]): dist += math.hypot(b[0] - a[0], b[1] - a[1]); run.append(dist)
-    i = next(k for k, v in enumerate(run) if v >= share * dist)
-    (ax, ay), (bx, by) = pts[i - 1], pts[i]
-    return bx, by, math.degrees(math.atan2(by - ay, bx - ax)) + 90, run[i], dist
-def picture(prefix, cls, width, title=""):
-    """The four scenes as one SVG, `width` units wide and 800 tall (200 a band). `prefix` keeps its ids apart from another copy."""
-    out = ""
-    for i, depth in enumerate(("road", "water", "seabed", "subsurface")):
-        m = re.search(rf'<a class="band band-{depth} .*?</a>', _page, re.S)
-        if not m: print(f"NOTE  website/index.html has no band-{depth}: the picture leaves it out"); continue
-        y = i * 200
-        edge = re.search(r'class="band-edge".*?<path d="([^"]+)"', m.group(0), re.S)
-        if depth == "water": edge_d = "M0 24 C180 14 300 32 480 23 C660 14 800 31 980 23 C1160 15 1280 29 1440 22 V40 H0Z"
-        else: edge_d = edge.group(1) if edge else ""
-        scenes = [x.group(1) for x in re.finditer(r'<svg class="scene[^"]*"[^>]*>(.*?)</svg>', m.group(0), re.S)]
-        if depth == "water":   # the ship floats behind the front of the water: draw it before the ground
-            out += f'<g transform="translate(820 {y}) scale(-1 1)"><g transform="translate(24 -10)">{re.sub(r"</?g[^>]*data-scene[^>]*>", "", scenes[0], count=1).rsplit("</g>", 1)[0]}</g></g>'
-            scenes = scenes[1:]
-        out += f'<rect y="{y}" width="{width}" height="{200 if i < 3 else 240}" fill="var(--color-{depth})"/>'
-        edge_d = edge_d.replace("V40", "V46")   # overlap the ground below, so no seam shows
-        if edge_d: out += f'<path transform="translate(0 {y - 39}) scale({width / 1440:.4f} 1)" d="{edge_d}" fill="var(--color-{depth})"/>'
-        fade = f' mask="url(#{prefix}-away)"' if width > 1200 and i > 1 else ""   # on a wide cover the layers fade out before they end
-        for x in scenes: out += f'<g{fade}><g transform="translate(820 {y}) scale(-1 1)">{x}</g></g>'
-    d = re.search(r'data-scene="route" d="([^"]+)"', out)
-    if d:
-        x, y, turn, run, dist = _route_pose(d.group(1), .62)
-        out = out.replace('data-scene="driven"', f'stroke-dasharray="{run:.1f} {dist + 10:.1f}" data-scene="driven"')
-        out = re.sub(r'(data-scene="driven"[^>]*?) opacity="0"', r"\1", out)
-        out = out.replace('<g data-scene="arrow" opacity="0">', f'<g transform="translate({x:.1f} {y:.1f}) rotate({turn:.1f})">')
-    else: print("NOTE  website/index.html has no route (data-scene=\"route\"): the picture shows the road without its arrow")
-    out = out.replace('data-scene="found" opacity="0"', 'transform="translate(634 143)" data-scene="found"')
-    out = re.sub(r'(data-scene="cable" d=")[^"]+', r"\1M271 -48 C281 36 459 96 644 85", out)
-    out = re.sub(r"<!--.*?-->|\n\s*", "", re.sub(r' data-scene="[^"]*"| class="lamp"', "", out), flags=re.S)
-    for a in ("lamp", "lit", "fan", "fault-l", "fault-r"):
-        out = out.replace(f'id="{a}"', f'id="{prefix}-{a}"').replace(f"url(#{a})", f"url(#{prefix}-{a})")
-    if width > 1200:
-        out = (f'<defs><linearGradient id="{prefix}-away-g" gradientUnits="userSpaceOnUse" x1="520" x2="1120" y1="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-               f'<mask id="{prefix}-away" maskUnits="userSpaceOnUse" x="0" y="0" width="{width}" height="900"><rect width="{width}" height="900" fill="url(#{prefix}-away-g)"/></mask></defs>') + out
-    a11y = f'role="img" aria-label="{title}"' if title else 'aria-hidden="true" focusable="false"'
-    return f'<svg class="{cls}" viewBox="0 0 {width} 800" preserveAspectRatio="xMinYMid slice" {a11y}>{out}</svg>'
-cover_svg = picture("cover", "cover-depths", 1680)
-HERO = ("hero-art hero-depths", "")
+# Overview. The cover has the layout of the products' docs: the name large at the bottom left, one line under it. ASH's
+# ground is plain, with no drawing and nothing that moves.
 CARDS = [("colour", "Foundations", "Colour, type, spacing, size and radius, dark and light mode, and shadows."),
          ("c-band", "Components", "The product band, buttons, icons and every other component, live, with code for every framework in the menu, its Tailwind source and plain CSS."),
          ("claude", "Build with Claude", "Give Claude these docs, then ask for the ASH page you need."),
@@ -490,19 +438,19 @@ page("overview", "Getting started", "ASH", LEAD, [
         'See <a href="#colour-mode">Dark and light mode</a>.</li></ol>'
         '<p>Building with Claude? <a href="#claude">Build with Claude</a> shows how to give it these docs and ask for a new page.</p>'),
 ], nav_title="Overview", extra=FACTS_HTML, eyebrow="Overview", hide_title=True,
-     top=f'<div class="doc-top"><div class="{HERO[0]}">{cover_svg}{HERO[1]}<div class="hero-words"><img class="hero-logo" src="img/ash-logo-reversed.svg" alt="ASH, Advanced Surveillance Hub"></div></div></div>')
+     top='<div class="doc-top"><div class="hero-art hero-plain"><div class="hero-words"><p class="hero-name">ASH</p><p class="hero-tag">Advanced Surveillance Hub</p></div></div></div>')
 
 # Dark and light mode
 FORCED = '<div class="panel p-5">\n  <!-- Follows the page: light or dark -->\n  <div data-color-mode="dark" class="rounded-xl bg-abyss p-4 text-ice">\n    <!-- Always dark -->\n  </div>\n</div>'
 forced_preview = ('<div class="ds-stage"><div class="panel" style="padding:20px"><p class="panel-title" style="margin:0 0 4px">Products</p>'
                   '<p class="mode-note">This panel follows the page.</p><div data-color-mode="dark" class="forced-demo"><span class="pill pill-live"><span class="live-dot"></span>4 available</span>'
                   '<span class="mode-note">This area stays dark in both modes.</span></div></div></div>')
-page("colour-mode", "Foundations", "Dark and light mode", "Light is the default on the ASH website. Dark mode swaps the same tokens, so components never need a version of their own for each mode.", [
+page("colour-mode", "Foundations", "Dark and light mode", "ASH's tokens have a light and a dark set, like the products'. The gateway has one look and no switch: it uses the light set, and the dark one on its two deep bands. ASH's next pages can offer both.", [
     sec("colour-mode", "How it works", "<ul><li>An attribute on <code>&lt;html&gt;</code> sets the mode: <code>data-color-mode=\"light\"</code> (the default) or <code>\"dark\"</code>.</li><li>The colour tokens are redefined under that attribute, so every <code>bg-*</code>, <code>text-*</code> and <code>border-*</code> follows on its own.</li><li>The choice is saved in <code>localStorage</code> under <code>ash.colorMode</code> and kept in step across open tabs. Switching is instant: no transitions while the mode changes.</li><li>Token names describe a role, not a hue: in light mode <code>color-ice</code> is the deep navy text and <code>color-abyss</code> the pale sky of the page.</li></ul>"),
     sec("colour-mode", "Keeping an area dark", "<p>Put <code>data-color-mode=\"dark\"</code> on any element to keep it dark inside a light page. Switch modes to see it.</p>"
         f'<figure class="example"><div class="ex-preview stripes">{forced_preview}</div>{code_window([("HTML", "html", FORCED)])}</figure>'),
     sec("colour-mode", "One-off light tweaks", "<p>With Tailwind, the stylesheet adds a <code>light:</code> variant for the rare change that only light mode needs. It skips anything inside a forced-dark area. Without Tailwind, write the same as a <code>[data-color-mode=\"light\"]</code> selector.</p>" + code_window([("HTML", "html", '<div class="bg-sea/10 light:bg-sea/[0.07]">…</div>')])),
-    sec("colour-mode", "Switching modes", "<p><code>js/color-mode.js</code> is the same script ASH uses, in plain JavaScript, so it works in any framework. Load it in the <code>&lt;head&gt;</code>, before the stylesheet. It sets the mode before the first paint, wires up every <a href=\"#c-modeswitch\">Mode switch</a> on the page (buttons with <code>data-set-mode</code>), saves the choice, keeps open tabs in step, turns transitions off while the mode changes, and updates the <code>theme-color</code> meta.</p>"
+    sec("colour-mode", "Switching modes", "<p>For a page that offers both modes, <code>js/color-mode.js</code> is the script the products use, in plain JavaScript, so it works in any framework. Load it in the <code>&lt;head&gt;</code>, before the stylesheet. It sets the mode before the first paint, wires up every <a href=\"#c-modeswitch\">Mode switch</a> on the page (buttons with <code>data-set-mode</code>), saves the choice, keeps open tabs in step, turns transitions off while the mode changes, and updates the <code>theme-color</code> meta.</p>"
         + code_window([("index.html", "html", '<script src="/js/color-mode.js"></script>\n<link rel="stylesheet" href="/styles.css">')])
         + "<p>From your own code, use <code>ASH.colorMode</code>: <code>set('light')</code>, <code>toggle()</code>, <code>get()</code>, and <code>subscribe(fn)</code> to redraw canvas drawings when the mode changes.</p>"
         + code_window([("color-mode.js", "js", MODE_JS)])),
@@ -626,13 +574,13 @@ LABEL = {"Band": "Product band", "ModeSwitch": "Mode switch", "ValueBox": "Value
 KEYS = {"Band": [".band"], "Switch": [".switch", ".group-label"], "Progress": [".progress"], "Range": [".range"], "Button": [".btn"], "Toggle": [".toggle", ".toggle-knob", ".toggle-on", ".toggle-off"], "ModeSwitch": [".mode-switch"], "Field": [".field", ".field-label", ".field-hint", ".field-error"],
         "ValueBox": [".value-box"], "Pill": [".pill", ".pill-live", ".live-dot", "ash-beacon"], "Toast": [".toast"], "NavLink": [".nav-link"], "Tab": [".tab"],
         "ProfileDropdown": [".user-chip", ".menu", ".menu-item", ".avatar"], "Panel": [".panel", ".panel-title", ".eyebrow-stat"], "Dialog": [".dialog"], "Tooltip": ["[data-tip]"]}
-TWKEYS = {"Band": [".band", ".band-road", ".band-water", ".band-seabed", ".band-subsurface", ".band-ground", ".band-edge", ".band-body", ".band-logo", ".band-text", ".band-about", ".band-go"],
+TWKEYS = {"Band": [".band", ".band-road", ".band-water", ".band-seabed", ".band-subsurface", ".band-view", ".band-body", ".band-logo", ".band-about", ".band-go"],
           "Switch": [".switch", ".group-label"], "Progress": [".progress"], "Range": [".range"], "Button": [".btn", ".btn-sm", ".btn-lg", ".btn-icon", ".btn-primary", ".btn-secondary", ".btn-ghost", ".btn-danger"],
           "Toggle": [".toggle", ".toggle-knob", ".toggle-on", ".toggle-off"], "ModeSwitch": [".mode-switch", ".mode-switch-compact"],
           "Field": [".field", ".field-label"], "ValueBox": [".value-box"], "Pill": [".pill", ".pill-live", ".pill-idle", ".pill-warn", ".pill-alert", ".pill-info", ".live-dot"],
           "NavLink": [".nav-link"], "Tab": [".tab"], "ProfileDropdown": [".user-chip", ".chevron", ".menu", ".menu-item"],
           "Panel": [".panel", ".panel-title", ".eyebrow-stat"], "Dialog": [".dialog"], "Tooltip": ["[data-tip]"]}
-HINT = {"Band": "Hover or tab through the bands. The picture is left out here: see <a href=\"#picture\">The picture</a>.", "Switch": "Click a row to turn it on or off.", "Progress": "Each tone shows a different state.", "Range": "Drag the thumb, or use the arrow keys.", "Button": "Hover, press and tab through the buttons.", "Toggle": "Click a switch to turn it on or off.", "ModeSwitch": "Click the sun or the moon: it switches this whole page.",
+HINT = {"Band": "Hover or tab through the bands to see the arrow. The graphics are left out here: see <a href=\"#login-graphics\">Login graphics</a>.", "Switch": "Click a row to turn it on or off.", "Progress": "Each tone shows a different state.", "Range": "Drag the thumb, or use the arrow keys.", "Button": "Hover, press and tab through the buttons.", "Toggle": "Click a switch to turn it on or off.", "ModeSwitch": "Click the sun or the moon: it switches this whole page.",
         "Field": "Click into a field to see its focus ring.", "ValueBox": "Hover the icon buttons to see their tooltips.", "Pill": "The live dot pulses unless reduced motion is on.",
         "NavLink": "Hover a link, or click one to make it current.", "Tab": "Click a tab to select it.", "ProfileDropdown": "Click the button to close and open the menu.", "Tooltip": "Both tooltips are shown open here.",
         "Dialog": "Shown in place here; in the app it opens over a dimmed page."}
@@ -699,23 +647,21 @@ PRODUCTS = [("arah", "ARAH", "Road", "Road navigation and live traffic", "color-
             ("sgr", "Smart GeoRisk", "Below the seabed", "Offshore geohazard risk and marine operations", "color-subsurface", "sgr-logo-reversed")]
 product_rows = [[f"<strong>{n}</strong>", d, a, f'<code class="nowrap">--{c}</code>', f'<code class="nowrap">{l}</code>'] for k, n, d, a, c, l in PRODUCTS]
 page("products", "Getting started", "Products", "ASH is the parent of four products. Each one works at its own depth, and that sets its place and its colour on the gateway.", [
-    sec("products", "The four products", table(["Product", "Depth", "The line about it", "Ground", "Logo by day"], product_rows)
-        + "<p>ARAH and AIROV sit on light grounds by day, so they swap to their reversed logo in dark mode. SeabedAI and Smart GeoRisk are reversed in both modes.</p>"),
+    sec("products", "The four products", table(["Product", "Depth", "The line about it", "Ground", "Logo on its band"], product_rows)
+        + "<p>ARAH and AIROV sit on daylight grounds, SeabedAI and Smart GeoRisk on dark ones, so those two use their reversed logo.</p>"),
     sec("products", "Rules", md(GUIDE["Products"])),
 ])
-PICTURE = picture("pic", "picture", 1100, "A cross-section: a road to a pin on land, a ship with an ROV on its cable, a survey vehicle over a boulder on the seabed, and a borehole through sediment layers")
-DEPTH_VARS = [("Road", "--hill-far, --hill-near, --town, --town-light, --road-line, --route, --marker, --marker-ink", "The two hills, the town and its windows, the road, the route, the arrow and its sign"),
-              ("Water", "--water-back, --hull, --hull-ink, --cable, --rov, --rov-frame, --beam", "The swell behind the ship, the ship and its details, the cable, the ROV, its frame and its lamp"),
-              ("Seabed and below", "#00CCFF, #7FE5FF, #FFFFFF", "Fixed colours: these two bands are dark in both modes")]
-page("picture", "Components", "The picture", "The gateway's picture: one cross-section that shows what each product does.", [
-    sec("picture", "Example", f'<p class="ex-hint">Drawn from the website on every build, as a still. Switch modes to see both.</p><figure class="example"><div class="ex-preview picture-frame">{PICTURE}</div></figure>'),
-    sec("picture", "Rules", md(GUIDE["The picture"])),
-    sec("picture", "Colours", "<p>The picture has its own variables, set for each mode beside the tokens in the stylesheet. Only the gateway uses them, so they are not tokens.</p>"
-        + table(["Band", "Variables", "What they colour"], [[b, " ".join(f"<code>{v}</code>" for v in vs.split(", ")), w] for b, vs, w in DEPTH_VARS])),
-    sec("picture", "How it moves", "<ul><li><code>assets/js/scene.js</code> in the website moves what CSS can't: the arrow on its route (12 s), the ship on the swell, the ROV on its cable, and the survey vehicle, whose beam lights the ripples and opens the frame on the boulder.</li>"
-        "<li>CSS moves the swell (<code>.swell</code>), the light along two sediment layers (<code>.glint</code>) and the ring at the gas pocket (<code>.ping</code>).</li>"
-        "<li>The scenes are drawn facing left and mirrored by <code>.scene</code>, so in their own units x runs from right to left. All four use the same box, so they stay at one scale and line up.</li>"
-        "<li>With reduced motion, <code>scene.js</code> holds one still pose and the CSS animations stop.</li></ul>"),
+GRAPHICS = [("ARAH", "The city map in a navigation tilt. Traffic glides; one route after another is drawn from a dot to its pin, then driven by the arrow", "Daylight", "scene-arah.js"),
+            ("AIROV", "The bathymetric contours, revealed by one sonar sweep. One contact at a time pings, and its ship draws itself in beside it", "Daylight", "scene-airov.js"),
+            ("SeabedAI", "The rippled seabed floor, with slow light and marine snow. Now and then the sand lifts over a shape hidden beneath it, then settles back", "Night", "scene-seabedai.js"),
+            ("Smart GeoRisk", "The seabed relief. Lights run along its profiles, and an offshore structure draws itself where each one stops", "Night", "scene-sgr.js")]
+page("login-graphics", "Components", "Login graphics", "Each band on the gateway carries the moving graphic of its product's login page: the same drawing, colours and movement, cropped to the band.", [
+    sec("login-graphics", "Example", '<p class="ex-hint">A still of the gateway, taken when these docs were built. On the website all four move.</p><figure class="example"><div class="ex-preview picture-frame"><img class="gateway-still" src="img/gateway.webp" width="2160" height="1350" loading="lazy" alt="The gateway: ARAH\'s city map, AIROV\'s contours with a ship, SeabedAI\'s rippled floor with a shape rising and Smart GeoRisk\'s terrain, each beside its product\'s logo"></div></figure>'),
+    sec("login-graphics", "The four graphics", table(["Band", "What it shows", "Colours", "Moved by"], [[f"<strong>{n}</strong>", w, c, f'<code class="nowrap">{j}</code>'] for n, w, c, j in GRAPHICS])),
+    sec("login-graphics", "Rules", md(GUIDE["Login graphics"])),
+    sec("login-graphics", "Keeping them the same", "<p>The products own these graphics; the gateway copies them. After a login graphic changes, run this from anywhere. It only reads the product folders:</p>"
+        + code_window([("Terminal", "bash", "python3 website/build/sync-logins.py")])
+        + "<p>It copies the new drawings into <code>index.html</code>. If a graphic's code or styles changed too, it says which: bring that change over by hand, then run it again with <code>--accept</code>. The top of each <code>scene-*.js</code> file lists what differs from the login page.</p>"),
 ])
 ICON_EX = '<button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Copy request ID" data-tip="Copy request ID">\n  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"\n       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>\n    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>\n  </svg>\n</button>'
 page("icons", "Components", "Icons", "Line icons on a 24px grid, drawn inline so they take the text colour.", [sec("icons", "Rules", md(GUIDE["Iconography"])), sec("icons", "Example", code_window([("HTML", "html", ICON_EX)])),
@@ -731,7 +677,7 @@ AI_RULES = f"""- Build screens from ASH's component classes: {COMP_CLASSES}. Use
 - Take every colour from the ASH tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
 - Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
 - Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, coordinates, distances, times, counters.
-- Light mode is the default. Dark mode swaps the same tokens under `data-color-mode="dark"` on `<html>`, so never write a separate colour for one mode into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark.
+- The gateway has one look: light, with its two deep bands dark. On other pages light mode is the default and dark mode swaps the same tokens under `data-color-mode="dark"` on `<html>`, so never write a separate colour for one mode into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
 - The products always go in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk. Each has its own ground (`color-road`, `color-water`, `color-seabed`, `color-subsurface`); use a depth colour only for its product. The seabed and the subsurface are dark in both modes: white text, reversed logo.
@@ -843,24 +789,24 @@ if _comp:
 # Classes reviewed and documented under Other classes. A new one in website's components layer gets a NOTE,
 # so the maintainer can decide whether it needs a component page of its own.
 KNOWN_OTHER = {"logo-for-dark", "logo-for-light", "scroll-thin",
-               "scene", "scene-fade", "scene-water", "swell", "swell-back", "swell-front", "glint", "glint-2", "ping", "lamp",   # the gateway's picture: documented on The picture
+               "scene",   # the box of a login graphic: documented on Login graphics
                "account-menu", "role-list", "role-group"}   # the account menu's panel and its role list: layout for one menu, documented with website's comment
 for c in sorted(in_components - DOC_CLASSES - KNOWN_OTHER):
     print(f"NOTE  website has a new component class .{c}: it is listed under Class reference › Other classes; does it need a component page?")
 other_rows = [[" ".join(f"<code>.{esc(c)}</code>" for c in other[k]), md_inline(esc(k))] for k in order]
 page("class-reference", "Reference", "Class reference", "Which tokens each component class uses, and every other class in the stylesheet. Each component class works live on its component page.", [
     sec("class-reference", "Classes", md(CLASSREF)),
-    sec("class-reference", "Other classes", "<p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/ash.css</code>, with what ASH uses them for: the gateway's picture and small helpers. This list is read from the stylesheet on every update.</p>"
+    sec("class-reference", "Other classes", "<p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/ash.css</code>, with what ASH uses them for: the four login graphics on the gateway and small helpers. This list is read from the stylesheet on every update.</p>"
         + table(["Classes", "What they're for"], other_rows)),
 ])
 
 # ── navigation, TOC, prev/next ──────────────────────────────────────────────
-# Sidebar order. The groups keep their order; ASH's own components come first (the band and the picture), then the
+# Sidebar order. The groups keep their order; ASH's own components come first (the band and the login graphics), then the
 # family's, in the order the product docs use. A page not listed here goes last in its group, with a NOTE.
 GROUP_ORDER = ["Getting started", "Foundations", "Components", "Reference"]
 NAV_ORDER = ["overview", "products", "logo", "claude",
              "colour", "typography", "spacing", "size", "radius", "colour-mode", "shadow",
-             "c-band", "picture", "c-button", "icons", "states", "c-tooltip", "c-toast", "c-panel", "c-tab", "c-navlink", "c-field", "c-pill",
+             "c-band", "login-graphics", "c-button", "icons", "states", "c-tooltip", "c-toast", "c-panel", "c-tab", "c-navlink", "c-field", "c-pill",
              "c-dialog", "c-modeswitch", "c-profiledropdown", "c-toggle", "c-valuebox", "c-switch", "c-progress", "c-range",
              "token-files", "class-reference"]
 for q in PAGES:
@@ -1099,7 +1045,7 @@ doc = f'''<!DOCTYPE html>
   <div class="scrim" data-close-nav hidden></div>
   <main id="main" tabindex="-1">
     {pages_html}
-    <footer class="foot"><img class="logo-for-dark" src="{svg_uri("ash-letters-reversed.svg")}" alt=""><img class="logo-for-light" src="{svg_uri("ash-letters.svg")}" alt="">
+    <footer class="ds-foot"><img class="logo-for-dark" src="{svg_uri("ash-letters-reversed.svg")}" alt=""><img class="logo-for-light" src="{svg_uri("ash-letters.svg")}" alt="">
       <span>ASH Design Docs v1.0 · Latest update: {TODAY_SHORT}</span></footer>
   </main>
 </div>

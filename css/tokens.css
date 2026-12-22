@@ -11,10 +11,10 @@
   --color-abyss: #10253A;      /* page background */
   --color-trench: #142C44;     /* panels, dialogs */
   --color-hull: #1A3650;       /* menus, toasts, raised controls */
-  --color-road: #10253A;       /* first depth: ARAH */
-  --color-water: #0A2E4C;      /* second depth: AIROV */
-  --color-seabed: #001F5C;     /* third depth: SeabedAI */
-  --color-subsurface: #030D14; /* fourth depth: Smart GeoRisk */
+  --color-road: #F4F8FA;       /* first depth: ARAH */
+  --color-water: #CDEAF7;      /* second depth: AIROV */
+  --color-seabed: #00338F;     /* third depth: SeabedAI */
+  --color-subsurface: #100A07; /* fourth depth: Smart GeoRisk */
   --color-ok: #4ADE80;         /* done, valid, approved */
   --color-warn: #FBBF24;       /* needs attention, waiting */
   --color-alert: #F87171;      /* blocked, errors, destructive actions */
@@ -39,10 +39,6 @@
   --color-abyss: #F4F8FA;
   --color-trench: #FFFFFF;
   --color-hull: #FFFFFF;
-  --color-road: #F4F8FA;
-  --color-water: #CDEAF7;
-  --color-seabed: #00338F;
-  --color-subsurface: #04111A;
   --color-ok: #15803D;
   --color-warn: #B45309;
   --color-alert: #C8323F;

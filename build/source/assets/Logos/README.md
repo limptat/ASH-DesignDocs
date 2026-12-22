@@ -13,13 +13,13 @@ The colour files are the website's own (`assets/img`); `build_logos.py` makes th
 - `ash-icon-black.svg`: the same in near-black, for one-colour uses on light grounds.
 - `ash-icon-white.svg`: the same in white, for dark grounds and photos.
 - `favicon.svg`: Electric Cyan letters on a Signature Blue tile, for browser tabs, until ASH has a symbol.
-- `arah-logo.svg`: ARAH, for light grounds. 56px tall on the gateway.
+- `arah-logo.svg`: ARAH, for light grounds. 38px tall on the gateway.
 - `arah-logo-reversed.svg`: ARAH, for dark grounds.
-- `airov-logo.svg`: AIROV, for light grounds. 32px tall on the gateway.
+- `airov-logo.svg`: AIROV, for light grounds. 22px tall on the gateway.
 - `airov-logo-reversed.svg`: AIROV, for dark grounds.
 - `seabedai-logo.svg`: SeabedAI, for light grounds.
-- `seabedai-logo-reversed.svg`: SeabedAI, for dark grounds, and its band in both modes. 36px tall on the gateway.
+- `seabedai-logo-reversed.svg`: SeabedAI, for dark grounds, and its band. 25px tall on the gateway.
 - `sgr-logo.svg`: Smart GeoRisk, for light grounds.
-- `sgr-logo-reversed.svg`: Smart GeoRisk, for dark grounds, and its band in both modes. 64px tall on the gateway.
+- `sgr-logo-reversed.svg`: Smart GeoRisk, for dark grounds, and its band. 44px tall on the gateway.
 
 Use the files as they are: don't stretch, recolour, outline or add effects. The product logos belong to the products; their own design docs have every variant.

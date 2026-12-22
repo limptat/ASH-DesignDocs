@@ -13,7 +13,7 @@ PLATFORM = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.pa
 if not (PLATFORM / "src" / "styles.css").exists():
     sys.exit(f"No website/src/styles.css at {PLATFORM}. Pass the website folder: build.py /path/to/website")
 
-for step in ("build_tokens.py", "build_components.py", "build_css.py", "build_logos.py", "build_docs.py"):
+for step in ("build_tokens.py", "build_components.py", "build_css.py", "build_logos.py", "build_gateway.py", "build_docs.py"):
     print(f"── {step}")
     args = [sys.executable, str(HERE / step)] + ([str(PLATFORM)] if step != "build_components.py" else [])
     subprocess.run(args, check=True)

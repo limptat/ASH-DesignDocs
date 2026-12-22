@@ -16,11 +16,11 @@ TODAY = datetime.date.today().isoformat()
 # {mode:colour/ground@10} puts the colour on its own 10% tint over the ground (a pill).
 COLORS = [
     ("color-signature", "#00338f", "#00338f",
-     "Signature Blue, shared by every ASH product: large brand moments. By day it is the seabed band, the descriptor in the ASH logo and large mono readouts on `color-trench` ({light:color-signature/color-trench}). Never text in dark mode ({dark:color-signature/color-trench} on `color-trench`)."),
+     "Signature Blue, shared by every ASH product: large brand moments. It is the seabed band, the descriptor in the ASH logo and large mono readouts on `color-trench` ({light:color-signature/color-trench}). Never text in dark mode ({dark:color-signature/color-trench} on `color-trench`)."),
     ("color-sea", "#026be3", "#026be3",
-     "Sea Blue, the ASH letters by day. Fills of primary buttons (white label, 4.98:1), avatars and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the route and the ROV in the gateway's picture. Not text in dark mode ({dark:color-sea/color-trench} on `color-trench`)."),
+     "Sea Blue, the ASH letters by day. Fills of primary buttons (white label, 4.98:1), avatars and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the routes and lights of the login graphics by day. Not text in dark mode ({dark:color-sea/color-trench} on `color-trench`)."),
     ("color-electric", "#00ccff", "#0079a8",
-     "Electric Cyan, the ASH letters at night. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and what the picture detects or lights up. As text it reads on every surface in both modes ({light:color-electric/color-abyss} on `color-abyss` by day). On the two dark bands use the bright value, `#00CCFF`, in both modes."),
+     "Electric Cyan, the ASH letters at night. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and the lights of the login graphics at night. As text it reads on every surface in both modes ({light:color-electric/color-abyss} on `color-abyss` by day). The two deep bands are always in dark mode, so they use the bright value."),
     ("color-aqua", "#45d6c5", "#00857a",
      "Aqua Teal, an ASH brand colour shared by every product. A brand colour only: never a status. Done, approved and healthy are `color-ok`. Text reads on `color-trench` and `color-hull` in both modes ({light:color-aqua/color-trench} light); in light mode it misses 4.5:1 on `color-abyss` ({light:color-aqua/color-abyss}), so keep it off the page ground there."),
     ("color-ice", "#edf3f8", "#0a1a25",
@@ -31,14 +31,14 @@ COLORS = [
      "Panels, dialogs and cards (`.panel`, `.dialog`)."),
     ("color-hull", "#1a3650", "#ffffff",
      "Raised layers: menus, toasts, raised controls."),
-    ("color-road", "#10253a", "#f4f8fa",
-     "The first depth, **ARAH**: the sky above the road. The same value as `color-abyss`, so the header and the first band are one sky."),
-    ("color-water", "#0a2e4c", "#cdeaf7",
-     "The second depth, **AIROV**: the water, from the surface down."),
-    ("color-seabed", "#001f5c", "#00338f",
-     "The third depth, **SeabedAI**: the seabed. Dark in both modes (Signature Blue by day), so it always takes white text and the reversed logo."),
-    ("color-subsurface", "#030d14", "#04111a",
-     "The fourth depth, **Smart GeoRisk**: the layers below the seabed. Dark in both modes, so it always takes white text and the reversed logo."),
+    ("color-road", "#f4f8fa", "#f4f8fa",
+     "The first depth, **ARAH**: daylight. The same value as `color-abyss` by day, so the header and the first band are one. The four depths have one value in both modes, because the gateway has one look."),
+    ("color-water", "#cdeaf7", "#cdeaf7",
+     "The second depth, **AIROV**: the water."),
+    ("color-seabed", "#00338f", "#00338f",
+     "The third depth, **SeabedAI**: the seabed, in Signature Blue. It takes white text and the reversed logo."),
+    ("color-subsurface", "#100a07", "#100a07",
+     "The fourth depth, **Smart GeoRisk**: below the seabed, in the dark chocolate of its login page. It takes white text and the reversed logo."),
     ("color-ok", "#4ade80", "#15803d",
      "Green: done, valid, approved, live. `.pill-live`, `.callout-ok`, the switched-on `.toggle` (80% fill at night, solid by day) and the success toast's tick. A system colour: never swap in a brand colour (Aqua Teal, Sea Blue, Electric Cyan) for it. Text reads on every surface in both modes (at least {dark:color-ok/color-hull} dark, {light:color-ok/color-abyss} light). By day it is {light:color-ok/color-trench@10} on its own 10% pill tint over white, just under 4.5:1: kept and flagged."),
     ("color-warn", "#fbbf24", "#b45309",
@@ -122,7 +122,7 @@ def st(name, size, lh, weight, sample, usage, ls=None, family=None):
 TYPE_GROUPS = [
     {"name": "Display", "family": "sans", "styles": [
         st("type-display", "2.75rem", 1.08, 600, "From the road to below the seabed",
-           "The gateway's headline only, at font-stretch 125%. Fluid on the page: clamp(1.75rem, 2.8vw, 2.75rem); 2.75rem is its largest size.", ls="-0.025em"),
+           "A page's headline, at font-stretch 125%. The gateway has none. Fluid on the page: clamp(1.75rem, 2.8vw, 2.75rem); 2.75rem is its largest size.", ls="-0.025em"),
         st("type-page-title", "2rem", 1.25, 600, "No requests yet",
            "The one headline of a page or empty state, at font-stretch 112%.", ls="-0.01em"),
         st("type-brand-title", "1.8rem", 1.25, 600, "ARAH Platform",
@@ -135,7 +135,7 @@ TYPE_GROUPS = [
     ]},
     {"name": "Text", "family": "sans", "styles": [
         st("type-lead", "17px", 1.375, 400, "Road navigation and live traffic",
-           "The line about a product on its band (`.band-about`), 15px on phones; in the band's soft text colour."),
+           "The line about a product on its band (`.band-about`), at 1440px wide. Fluid on the page (`--about`): 14px on a phone to 18px on a large screen; in the band's `--soft` text colour."),
         st("type-body-lg", "16px", 1.625, 400, "One page that leads to every ASH product.",
            "Paragraph under a page title, `color-ice` at 65%."),
         st("type-body", "14px", "20px", 400, "Each product has its own login page and its own accounts.",
@@ -152,7 +152,7 @@ TYPE_GROUPS = [
         st("type-mono-data", "18px", "28px", 400, "128",
            "Large counters and readouts (people, products, requests): `color-electric` in dark mode, `color-signature` in light."),
         st("type-mono-overlay", "11px", 1.5, 400, "-42.5 m · 98%",
-           "Small labels on a map or a picture: depths, distances, confidence."),
+           "Small labels on a map or a login graphic: depths, distances, confidence."),
     ]},
 ]
 
@@ -217,7 +217,7 @@ tokens = {
     "version": 1,
     "meta": {"source": "website", "paths": {"tokens": ["website/src/styles.css"], "fonts": ["website/assets/fonts"], "assets": ["website/assets/img"]}, "synced": TODAY},
     "color": {
-        "note": "Light is the default mode on the ASH website. Names match the Tailwind v4 theme in src/styles.css, so `--color-sea` here is `bg-sea` there. Names describe a role, so in light mode `color-ice` is the dark text colour and `color-abyss` the light page.",
+        "note": "The ASH gateway uses the light values, and the dark ones on its two deep bands. Names match the Tailwind v4 theme in src/styles.css, so `--color-sea` here is `bg-sea` there. Names describe a role, so in light mode `color-ice` is the dark text colour and `color-abyss` the light page.",
         "themes": [{"id": "dark", "name": "Dark"}, {"id": "light", "name": "Light"}],
         "tokens": [{"name": n, "value": {"dark": d, "light": l}, "usage": u} for n, d, l, u in COLORS],
     },
@@ -297,7 +297,7 @@ Everything on this page is ready to copy. The values match `website/src/styles.c
 | Fonts | `project/fonts/archivo-variable.woff2`, `project/fonts/jetbrains-mono-variable.woff2` (both SIL Open Font License) |
 | Logos | The **Assets** page → Logos |
 
-Colour mode is an attribute on `<html>`: `data-color-mode="light"` (the ASH website's default) or `"dark"`. Put `data-color-mode="dark"` on any element to keep it dark inside a light page.
+Colour mode is an attribute on `<html>`: `data-color-mode="light"` (the gateway's) or `"dark"`. Put `data-color-mode="dark"` on any element to keep it dark inside a light page.
 
 ## Tailwind v4 (`src/styles.css`)
 

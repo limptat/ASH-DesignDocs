@@ -10,7 +10,7 @@ This file is for Claude and other AI coding tools: everything in ASH Design Docs
 - Take every colour from the ASH tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
 - Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
 - Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, coordinates, distances, times, counters.
-- Light mode is the default. Dark mode swaps the same tokens under `data-color-mode="dark"` on `<html>`, so never write a separate colour for one mode into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark.
+- The gateway has one look: light, with its two deep bands dark. On other pages light mode is the default and dark mode swaps the same tokens under `data-color-mode="dark"` on `<html>`, so never write a separate colour for one mode into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
 - The products always go in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk. Each has its own ground (`color-road`, `color-water`, `color-seabed`, `color-subsurface`); use a depth colour only for its product. The seabed and the subsurface are dark in both modes: white text, reversed logo.
@@ -32,9 +32,9 @@ This file is for Claude and other AI coding tools: everything in ASH Design Docs
 - **Name:** ASH, the Advanced Surveillance Hub
 - **Tagline:** From maps to spatial intelligence
 - **Products:** ARAH, AIROV, SeabedAI and Smart GeoRisk, always in order of depth
-- **Look:** A cross-section: from the road, down through the water and the seabed, to the layers below it, with each product at the depth it works at
+- **Look:** The four products side by side, each with the moving graphic of its own login page, in order of depth: from the road down to below the seabed
 - **Personality:** Clear, calm, precise, dependable
-- **Modes:** Light by default, with a dark mode
+- **Modes:** The gateway has one look, from daylight at the top to dark at the bottom. The tokens have a light and a dark set for ASH's next pages
 
 ## Guidelines
 
@@ -44,15 +44,15 @@ This file is for Claude and other AI coding tools: everything in ASH Design Docs
 - Write the names exactly like that: ARAH and AIROV in capitals, SeabedAI as one word, Smart GeoRisk as two. Don't shorten Smart GeoRisk to SGR on screen; `sgr` is for file names and code.
 - ASH and a product never share a line as equals: ASH is the parent, so its logo sits at the top of the page and is the larger one.
 - Each product has its own login page, accounts, colour mode and design docs. ASH doesn't sign anyone in; it leads to the right place.
-- All five brands share Signature Blue, Sea Blue, Electric Cyan and Aqua Teal, the two typefaces, the status colours and the component classes. Each has its own surfaces and its own picture.
+- All five brands share Signature Blue, Sea Blue, Electric Cyan and Aqua Teal, the two typefaces, the status colours and the component classes. Each has its own surfaces and its own login graphic.
 
 ### Colour
 
-- Light mode is the default on the ASH website. Dark mode swaps the same tokens under `data-color-mode="dark"` on `<html>`; never write a separate colour for one mode into a component.
+- The gateway has one look and no light and dark switch: it uses the light tokens, with `data-color-mode="dark"` on its two deep bands. A page that offers both modes swaps the same tokens under that attribute on `<html>`; never write a separate colour for one mode into a component.
 - Token names describe a **role**, not a hue: `color-ice` is the text colour (deep navy in light mode, near-white in dark), `color-abyss` is the page (a pale daylight sky in light, an evening sky in dark).
 - Grounds, from back to front: `color-abyss` page → `color-trench` panels and dialogs → `color-hull` menus, toasts and raised controls.
-- **The four depths** are `color-road`, `color-water`, `color-seabed` and `color-subsurface`. They get darker from top to bottom in both modes. Use them only for the depth they name, in that order, never as general surfaces.
-- The seabed and the subsurface are dark in both modes. Text on them is white, logos are reversed, and the focus outline is the bright `#00CCFF`.
+- **The four depths** are `color-road`, `color-water`, `color-seabed` and `color-subsurface`. They get darker from top to bottom, and are the same in both modes. Use them only for the depth they name, in that order, never as general surfaces.
+- Text on the seabed and the subsurface is white, and logos are reversed.
 - Text is `color-ice`. Secondary text is `color-ice` at reduced opacity: 70% for supporting lines, 60–65% for paragraphs, 50–55% for metadata. In light mode, use 72% or more for anything under 24px so it stays at least 4.5:1. On a band, use its own soft text colour.
 - Hairlines and tints are `color-ice` at low opacity, never a grey: 7% panel borders, 8–10% control borders, 14% field borders; 3–6% fills on quiet buttons, 10% when pressed.
 - One primary action per view, in `color-sea` with a white label.
@@ -68,8 +68,8 @@ This file is for Claude and other AI coding tools: everything in ASH Design Docs
 - Archivo's width axis echoes the wide ASH letters: set `type-display` at `font-stretch: 125%`, `type-page-title` and `type-brand-title` at 112%. Everything else stays at 100%.
 - Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
 - Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
-- The gateway has no headline: the ASH logo is its title, and the picture says the rest. Use `type-display` for the headline of a page that needs one.
-- UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. On the bands, the line about a product is 17px and *Sign in* 16px. Paragraphs of explanation take line height 1.625.
+- The gateway has no headline: the ASH logo is its title, and the login graphics say the rest. Use `type-display` for the headline of a page that needs one.
+- UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. On the bands, the line about a product scales with the window, from 14px on a phone to 18px on a large screen. Paragraphs of explanation take line height 1.625.
 - A note (information that isn't an action) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
 - Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
 - Dates always carry the year: *22 Dec 2026, 10:40*. Times are 24-hour.
@@ -77,7 +77,7 @@ This file is for Claude and other AI coding tools: everything in ASH Design Docs
 ### Space, size and shape
 
 - Everything sits on a 4px grid (the `space-*` tokens are Tailwind's steps).
-- The gateway fills the window: the header takes what it needs and the four bands share the rest equally. From 1024px wide it is never shorter than 720px, like the products' login pages; a shorter window scrolls.
+- The gateway fills the window: the header takes what it needs and the four bands share the rest equally, as four rows from 1024px wide and as two rows of two below that. From 1024px wide it is never shorter than 720px, like the products' login pages; a shorter window scrolls.
 - Page gutters grow with the window: 20px on phones, 40px from 640px, 56px from 1024px, 80px from 1280px.
 - Controls share fixed heights: `size-control` 40px for buttons, fields, value boxes and tabs; `size-control-sm` 32px in dense toolbars; `size-control-lg` 48px for the one main action of a form or an empty state.
 - Panels pad `space-5`; dialogs `space-6`.
@@ -95,7 +95,7 @@ This file is for Claude and other AI coding tools: everything in ASH Design Docs
 ### States
 
 - **Focus**: every interactive element shows a solid 2px `color-electric` outline with a 2px offset on keyboard focus (`:focus-visible`). A band shows it 8px around its logo and text. Fields show focus with a `color-electric` border and a 4px ring at 15%.
-- **Hover**: raise the fill or text one step (`color-ice` 6% → 10% fill; 60% → 100% text). A band lifts its ground one step and underlines *Sign in*. Primary buttons go to `#0A78F2` on hover and `#0560C9` when pressed.
+- **Hover**: raise the fill or text one step (`color-ice` 6% → 10% fill; 60% → 100% text). A band lifts its ground one step and shows its arrow. Primary buttons go to `#0A78F2` on hover and `#0560C9` when pressed.
 - **Current / selected**: full-strength text plus a 2px underline, `color-electric` in dark mode and `color-sea` in light (`.nav-link`, `.tab`).
 - **Disabled**: 50% opacity and a not-allowed cursor. A disabled button shows no tooltip.
 - **Invalid**: `color-alert` border and ring, with the message in words below the field.
@@ -104,52 +104,50 @@ This file is for Claude and other AI coding tools: everything in ASH Design Docs
 ### Logo
 
 - Use the files in `img/`; never redraw or recolour them yourself. On white and light grounds use the colour logo `ash-logo` (Sea Blue letters, Signature Blue descriptor); on Signature Blue and dark grounds the reversed one, `ash-logo-reversed` (Electric Cyan letters, near-white descriptor).
-- The logo is one piece: the three joined letters with *Advanced Surveillance Hub* beside them in three lines. On the gateway it is top left, 46px tall (36px on phones). Don't go under 32px, where the descriptor stops being readable.
+- The logo is one piece: the three joined letters with *Advanced Surveillance Hub* beside them in three lines. On the gateway it is top left, 40px tall (32px on phones and tablets). Don't go under 32px, where the descriptor stops being readable.
 - Smaller than that, use the letters alone (`ash-letters`, `ash-letters-reversed`): in these docs' top bar, for example.
 - Use the one-colour logos only where colour isn't possible: `ash-logo-black` on light grounds, `ash-logo-white` on dark grounds and photos.
 - **To confirm:** ASH has no symbol of its own yet, so the app icon and the favicon use the letters. Replace the `ash-icon` files and `favicon.svg` when there is one.
 - Don't add a circle or rounded corners to the `ash-icon` files; the app store, the OS or the avatar slot applies its own shape.
 - Every ASH file comes as SVG (for screens and code) and PNG (for documents, slides and places that don't take SVG).
 - Swap logos with the mode by placing both and toggling with `.logo-for-dark` / `.logo-for-light`.
-- **Product logos** have different shapes, so match them by eye, not by height: ARAH 56px, AIROV 32px, SeabedAI 36px and Smart GeoRisk 64px look the same size. Keep these proportions at any size.
+- **Product logos** have different shapes, so match them by eye, not by height: ARAH 38px, AIROV 22px, SeabedAI 25px and Smart GeoRisk 44px look the same size, and are their sizes on the gateway. Keep these proportions at any size.
 
-### The picture
+### Login graphics
 
-- One continuous cross-section, on the left of the gateway. Each band shows what its product does: the road and a route to its pin (ARAH); a ship and an ROV on its cable (AIROV); a survey vehicle that finds a boulder (SeabedAI); sediment layers, a fault, a gas pocket and a borehole (Smart GeoRisk).
-- Flat shapes and lines in the brand's own blues. No outlines around filled shapes, no gradients except light (the ROV's lamp, the survey beam), no photos, no people.
-- Things cross from one band to the next on purpose: the ship floats on the water's edge, its cable reaches the ROV, the rig stands on the seabed and its borehole goes below. That is what makes four products one picture.
-- `#00CCFF` marks what a product finds or lights up. Sea Blue and white are for equipment.
-- Motion is slow and has a reason: something travels, drifts or is found. Nothing blinks or bounces, and nothing moves faster than the eye can follow. With reduced motion the picture is still.
-- The picture never carries information that isn't in words too, so it is hidden from screen readers.
-- The scenes share one box and one scale (820 × 200 units each). Keep new parts on the outer 300 units, which are all a phone shows.
+- Each band shows the graphic behind the headline of its product's login page. Use the product's own drawing, colours and movement; never redraw it or make up a new one for ASH.
+- The first two bands use the products' daylight colours, the last two their night colours, so the page goes from light to dark on the way down.
+- Only the crop changes. A row is low and wide, so it shows a strip of the graphic, on the left, that fades out before the logo. A tile on a small screen shows a taller part that fades out above the words. What moves stays inside the clear part.
+- The graphics carry no information that isn't in words too, so they are hidden from screen readers. With reduced motion they hold still.
+- The graphics belong on the gateway. The cover of these docs is plain.
 
 ### Iconography
 
 - Line icons on a 24px grid, 2px stroke, round caps and joins, no fill, drawn inline as SVG with `stroke="currentColor"` so they take the text colour. They come from Lucide (lucide.dev, ISC License): take any new icon from Lucide, so it matches.
 - Default size 16px (`size-4`) beside 13–14px text, 20px (`size-5`) beside 16px text and in large buttons. A confirmation tick uses a 2.5px stroke.
 - Icon-only buttons always have an `aria-label` and a tooltip with the same words (`data-tip`).
-- *Sign in* on a band ends in an arrow: it leads somewhere else. Buttons that act in place take no arrow.
+- A band shows an arrow on hover, focus or a tap: it leads somewhere else. Buttons that act in place take no arrow.
 
 ## Tokens
 
 ### Colour
 
-Light is the default mode on the ASH website. Names match the Tailwind v4 theme in `tailwind/styles.css`, so `--color-sea` here is `bg-sea` there. Names describe a role, so in light mode `color-ice` is the dark text colour and `color-abyss` the light page.
+The ASH gateway uses the light values, and the dark ones on its two deep bands. Names match the Tailwind v4 theme in `tailwind/styles.css`, so `--color-sea` here is `bg-sea` there. Names describe a role, so in light mode `color-ice` is the dark text colour and `color-abyss` the light page.
 
 | Token | Dark | Light | Tailwind | Use |
 | --- | --- | --- | --- | --- |
-| `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | Signature Blue, shared by every ASH product: large brand moments. By day it is the seabed band, the descriptor in the ASH logo and large mono readouts on `color-trench` (11.23:1). Never text in dark mode (1.27:1 on `color-trench`). |
-| `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, the ASH letters by day. Fills of primary buttons (white label, 4.98:1), avatars and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the route and the ROV in the gateway's picture. Not text in dark mode (2.86:1 on `color-trench`). |
-| `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan, the ASH letters at night. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and what the picture detects or lights up. As text it reads on every surface in both modes (4.57:1 on `color-abyss` by day). On the two dark bands use the bright value, `#00CCFF`, in both modes. |
+| `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | Signature Blue, shared by every ASH product: large brand moments. It is the seabed band, the descriptor in the ASH logo and large mono readouts on `color-trench` (11.23:1). Never text in dark mode (1.27:1 on `color-trench`). |
+| `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, the ASH letters by day. Fills of primary buttons (white label, 4.98:1), avatars and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the routes and lights of the login graphics by day. Not text in dark mode (2.86:1 on `color-trench`). |
+| `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan, the ASH letters at night. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and the lights of the login graphics at night. As text it reads on every surface in both modes (4.57:1 on `color-abyss` by day). The two deep bands are always in dark mode, so they use the bright value. |
 | `--color-aqua` | #45D6C5 | #00857A | `bg-aqua text-aqua border-aqua` | Aqua Teal, an ASH brand colour shared by every product. A brand colour only: never a status. Done, approved and healthy are `color-ok`. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light); in light mode it misses 4.5:1 on `color-abyss` (4.24:1), so keep it off the page ground there. |
 | `--color-ice` | #EDF3F8 | #0A1A25 | `bg-ice text-ice border-ice` | Near-white in dark mode, deep navy in light: the text and icon colour on `color-abyss`, `color-trench` and `color-hull` (at least 11.13:1 in both modes). At low opacity it draws every hairline (7–15%) and tint (3–10%). Secondary text is this at 55–80%. |
 | `--color-abyss` | #10253A | #F4F8FA | `bg-abyss text-abyss border-abyss` | Page background: an evening sky in dark mode, a pale daylight sky in light. Lighter at night than any product's page, because ASH stands above them. Also the text colour on light fills: tooltips (on `color-ice`) and the switched-on toggle. |
 | `--color-trench` | #142C44 | #FFFFFF | `bg-trench text-trench border-trench` | Panels, dialogs and cards (`.panel`, `.dialog`). |
 | `--color-hull` | #1A3650 | #FFFFFF | `bg-hull text-hull border-hull` | Raised layers: menus, toasts, raised controls. |
-| `--color-road` | #10253A | #F4F8FA | `bg-road text-road border-road` | The first depth, **ARAH**: the sky above the road. The same value as `color-abyss`, so the header and the first band are one sky. |
-| `--color-water` | #0A2E4C | #CDEAF7 | `bg-water text-water border-water` | The second depth, **AIROV**: the water, from the surface down. |
-| `--color-seabed` | #001F5C | #00338F | `bg-seabed text-seabed border-seabed` | The third depth, **SeabedAI**: the seabed. Dark in both modes (Signature Blue by day), so it always takes white text and the reversed logo. |
-| `--color-subsurface` | #030D14 | #04111A | `bg-subsurface text-subsurface border-subsurface` | The fourth depth, **Smart GeoRisk**: the layers below the seabed. Dark in both modes, so it always takes white text and the reversed logo. |
+| `--color-road` | #F4F8FA | #F4F8FA | `bg-road text-road border-road` | The first depth, **ARAH**: daylight. The same value as `color-abyss` by day, so the header and the first band are one. The four depths have one value in both modes, because the gateway has one look. |
+| `--color-water` | #CDEAF7 | #CDEAF7 | `bg-water text-water border-water` | The second depth, **AIROV**: the water. |
+| `--color-seabed` | #00338F | #00338F | `bg-seabed text-seabed border-seabed` | The third depth, **SeabedAI**: the seabed, in Signature Blue. It takes white text and the reversed logo. |
+| `--color-subsurface` | #100A07 | #100A07 | `bg-subsurface text-subsurface border-subsurface` | The fourth depth, **Smart GeoRisk**: below the seabed, in the dark chocolate of its login page. It takes white text and the reversed logo. |
 | `--color-ok` | #4ADE80 | #15803D | `bg-ok text-ok border-ok` | Green: done, valid, approved, live. `.pill-live`, `.callout-ok`, the switched-on `.toggle` (80% fill at night, solid by day) and the success toast's tick. A system colour: never swap in a brand colour (Aqua Teal, Sea Blue, Electric Cyan) for it. Text reads on every surface in both modes (at least 7.14:1 dark, 4.69:1 light). By day it is 4.39:1 on its own 10% pill tint over white, just under 4.5:1: kept and flagged. |
 | `--color-warn` | #FBBF24 | #B45309 | `bg-warn text-warn border-warn` | Amber: needs attention, waiting, caution (`.pill-warn`, `.callout-warn`, a figure in a summary card that needs a look). Text reads on every surface in both modes (at least 7.45:1 dark, 4.70:1 light). By day it is 4.38:1 on its own 10% pill tint over white, just under 4.5:1: kept and flagged. |
 | `--color-alert` | #F87171 | #C8323F | `bg-alert text-alert border-alert` | Red: blocked, missing, errors and destructive actions (`.btn-danger`, `.pill-alert`, `.callout-alert`, invalid fields, a summary card that needs action). Text reads on every surface in both modes (at least 4.50:1 dark, 4.93:1 light). |
@@ -167,13 +165,13 @@ Light is the default mode on the ASH website. Names match the Tailwind v4 theme 
 
 | Style | Size / line height / weight | Tailwind | Use |
 | --- | --- | --- | --- |
-| `type-display` | 2.75rem / 1.08 / 600 / -0.025em / width 125% | `text-[clamp(1.75rem,2.8vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.025em] [font-stretch:125%]` | The gateway's headline only, at font-stretch 125%. Fluid on the page: clamp(1.75rem, 2.8vw, 2.75rem); 2.75rem is its largest size. |
+| `type-display` | 2.75rem / 1.08 / 600 / -0.025em / width 125% | `text-[clamp(1.75rem,2.8vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.025em] [font-stretch:125%]` | A page's headline, at font-stretch 125%. The gateway has none. Fluid on the page: clamp(1.75rem, 2.8vw, 2.75rem); 2.75rem is its largest size. |
 | `type-page-title` | 2rem / 1.25 / 600 / -0.01em / width 112% | `text-[2rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]` | The one headline of a page or empty state, at font-stretch 112%. |
 | `type-brand-title` | 1.8rem / 1.25 / 600 / -0.01em / width 112% | `text-[1.8rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]` | A product's name at the top of its login page, at font-stretch 112%. The gateway itself doesn't use it. |
 | `type-title-xl` | 20px / 28px / 600 | `text-xl font-semibold` | Heading of a main area of a page. |
 | `type-title-lg` | 18px / 28px / 600 | `text-lg font-semibold` | Dialog titles, state headings, names on cards. |
 | `type-title` | 16px / 24px / 600 | `text-base font-semibold` | `.panel-title`: panel and step headings. |
-| `type-lead` | 17px / 1.375 / 400 | `text-[0.9375rem] leading-snug sm:text-[1.0625rem]` | The line about a product on its band (`.band-about`), 15px on phones; in the band's soft text colour. |
+| `type-lead` | 17px / 1.375 / 400 | `text-[0.9375rem] leading-snug sm:text-[1.0625rem]` | The line about a product on its band (`.band-about`), at 1440px wide. Fluid on the page (`--about`): 14px on a phone to 18px on a large screen; in the band's `--soft` text colour. |
 | `type-body-lg` | 16px / 1.625 / 400 | `text-base leading-relaxed` | Paragraph under a page title, `color-ice` at 65%. |
 | `type-body` | 14px / 20px / 400 | `text-sm` | Default UI text: fields, list rows, menu items (500), toasts. Explanatory paragraphs in panels and dialogs use line height 1.625. |
 | `type-button` | 14px / 20px / 600 | `text-sm font-semibold` | `.btn` labels; `.btn-sm` is 13px, `.btn-lg` 16px. |
@@ -182,7 +180,7 @@ Light is the default mode on the ASH website. Names match the Tailwind v4 theme 
 | `type-micro` | 11px / 1.5 / 500 | `text-[11px] font-medium` | Toggle labels (`.toggle`). |
 | `type-mono` | 13px / 1.5 / 400 | `font-mono text-[13px]` | Read-only values in `.value-box`: request IDs, addresses, coordinates, API keys. |
 | `type-mono-data` | 18px / 28px / 400 | `font-mono text-lg` | Large counters and readouts (people, products, requests): `color-electric` in dark mode, `color-signature` in light. |
-| `type-mono-overlay` | 11px / 1.5 / 400 | `font-mono text-[11px] sm:text-xs` | Small labels on a map or a picture: depths, distances, confidence. |
+| `type-mono-overlay` | 11px / 1.5 / 400 | `font-mono text-[11px] sm:text-xs` | Small labels on a map or a login graphic: depths, distances, confidence. |
 
 ### Spacing
 
@@ -249,58 +247,65 @@ Every component's classes are in `tailwind/styles.css` (with Tailwind) and `css/
 
 ### Product band
 
-One product as one full-width link: its logo, one line about it and Sign in. The gateway is four bands, stacked in order of depth.
+One product as one full-width link: its login graphic, its logo and one line about it. The gateway is four bands, stacked in order of depth.
 
 #### When to use
 
-Only on the gateway, one per product. The order is the depth each product works at, so a new product goes where it belongs in the cross-section, not at the end. For a list of anything else, use **Panel**.
+Only on the gateway, one per product. The order is the depth each product works at, so a new product goes where it belongs in that order, not at the end. For a list of anything else, use **Panel**.
 
 #### Markup
 
 ```html
-<nav class="flex flex-1 flex-col" aria-label="ASH products">
-  <a class="band band-seabed px-5 sm:px-10 lg:px-14 xl:px-20" href="…the product's login page…">
-    <!-- The wavy top edge; the first band has none -->
-    <svg class="band-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="…"/></svg>
-    <span class="band-ground"></span>
-    <!-- The picture: one .scene per band -->
-    <svg class="scene scene-fade" viewBox="0 0 820 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">…</svg>
+<nav class="grid flex-1 auto-rows-fr grid-cols-2 lg:grid-cols-1" aria-label="ASH products">
+  <a class="band band-seabed px-5 sm:px-10 lg:px-14 xl:px-20" data-color-mode="dark" href="…the product's login page…">
+    <!-- The ground, cut to a wave at the top, and the login graphic on it -->
+    <span class="band-view" aria-hidden="true">
+      <span class="scene scene-seabedai">…</span>
+    </span>
     <span class="band-body">
       <span class="band-logo"><img src="/img/seabedai-logo-reversed.svg" alt="SeabedAI"></span>
-      <span class="band-text">
-        <span class="band-about">Seabed survey interpretation</span>
-        <span class="band-go">Sign in <svg …>…</svg></span>
-      </span>
+      <span class="band-about">Seabed survey interpretation</span>
+      <span class="sr-only">Sign in</span>
+      <span class="band-go"><svg …>…</svg></span>
     </span>
   </a>
 </nav>
 ```
 
+Put `data-color-mode="dark"` on the two deep bands. The first two take the page's light mode.
+
 #### Depths
 
 | Class | Product | Ground | Logo file | Logo height |
 | --- | --- | --- | --- | --- |
-| `band-road` | ARAH | `color-road` | `arah-logo` by day, `arah-logo-reversed` at night | 56px |
-| `band-water` | AIROV | `color-water` | `airov-logo` by day, `airov-logo-reversed` at night | 32px |
-| `band-seabed` | SeabedAI | `color-seabed` | `seabedai-logo-reversed` in both modes | 36px |
-| `band-subsurface` | Smart GeoRisk | `color-subsurface` | `sgr-logo-reversed` in both modes | 64px |
+| `band-road` | ARAH | `color-road` | `arah-logo` | 38px |
+| `band-water` | AIROV | `color-water` | `airov-logo` | 22px |
+| `band-seabed` | SeabedAI | `color-seabed` | `seabedai-logo-reversed` | 25px |
+| `band-subsurface` | Smart GeoRisk | `color-subsurface` | `sgr-logo-reversed` | 44px |
 
-The logos have different shapes, so each depth sets its own height in `--logo` to make them look the same size (78% of it below 1024px). Never give them all one height: AIROV, the widest, would look much bigger than the rest.
+The logos have different shapes, so each depth sets its own height in `--logo` to make them look the same size (80% of it on phones, below 640px). Never give them all one height: AIROV, the widest, would look much bigger than the rest.
 
 #### Look
 
-The body sits on the right, 500px wide from 1024px, so the four logos line up on their left edge; the picture is on the left. Below 1024px the logo moves above its line of text. A band is at least 140px tall (168px below 1024px), and the four share the height of the window equally.
+**From 1024px wide**, four full-width rows. The words sit on the right, in a column of the same width on every band, so the four logos line up on their left edge; the login graphic is on the left and fades out before the logo. A row is at least 140px tall.
+
+**Below 1024px**, two rows of two: ARAH and AIROV, then SeabedAI and Smart GeoRisk. The graphic fills the tile and fades out above the words, which sit at the bottom: the logo, then the line. A tile is at least 240px tall (216px on a phone held sideways). One curve cuts the second row, half of it on each tile.
+
+At every size the four share the height of the window equally.
+
+The line of text scales with the window (`--about`): 14px on a phone to 17px on a tablet, then 16px at 1024px to 18px at 1920px.
 
 #### States
 
-- **Hover and focus**: the ground lifts one step, *Sign in* gets an underline and its arrow moves 6px. The ground and its edge change together, in 350ms.
-- **Focus**: a 2px outline around the logo and text, 8px out: `color-electric` on the road and the water, `#00CCFF` on the two dark bands.
+- **At rest** a band shows only its logo and its line. There is no button and no arrow.
+- **Hover, focus and tap**: the ground lifts one step (350ms) and the arrow fades in, in a filled circle in the ASH logo's colours: white on `color-sea` for the two light bands, `color-signature` on `color-electric` for the two dark ones. It sits at the end of the line, or beside the logo in a tile. Its place is always kept, so nothing moves.
+- **Focus** also shows a 2px `color-electric` outline around the logo and text, 8px out.
 
 #### The consumer provides
 
-The link, the logo with the product's name as its `alt`, and one line of up to about 45 characters. The whole band is the link, so nothing inside it can be a button or another link.
+The link, the logo with the product's name as its `alt`, and one line of up to about 45 characters. Keep the hidden *Sign in*: it tells screen readers where the link leads. The whole band is the link, so nothing inside it can be a button or another link.
 
-Contrast: all text on the bands is at least 7:1 in both modes.
+Contrast: all text on the bands is at least 7:1.
 
 ### Button
 
@@ -848,12 +853,16 @@ A slider for a value on a scale, such as the text size of a page. A 6px track fi
 - `.badge-dot`: Count badge on an icon button
 - `.empty`, `.empty-icon`: Empty state
 - `.drawer`: Right-hand drawer
-- `.scene`: The picture. Every scene has the same box and the same 820 × 200 viewBox, so all four are drawn at one scale and line up from band to band. They hang from the left edge; the logos and the text stay clear on the right. The scenes are drawn facing the other way and mirrored here, so in their own units x runs from right to left.
-- `.scene-fade`: A scene that fades out towards the text
-- `.swell`, `.swell-back`, `.swell-front`: The water surface: one swell behind the ship, one in front of it, drifting slowly past each other
-- `.glint`, `.glint-2`: A light that runs along a sediment layer now and then
-- `.ping`: The ring at the shallow gas pocket
-- `.scene-water`: In a narrow window the ship moves left, clear of the logos, and on a phone it is smaller too. scene.js reads both.
+- `.scene`: The box a login graphic lives in. In a tile it is the whole tile, and it fades out above the words. From lg up it runs from the left edge of the page to the logo and fades out before it: --clear is how far it is at full strength, in percent of the box. The scene-*.js files read --clear and where the words are, so nothing important happens in the fade. A drawing is wider than its box, and never under 640px. --pan-x and --pan-y say which point of it sits in the top left corner of the band, in percent of the drawing; --over is how far the box runs up past the band.
+- `.scene-arah`: ── ARAH's login graphic: the city ───────────────────────────────────────── Copied from arah/platform/src/styles.css ("Login: the city"), daylight values. The map is drawn in a navigation tilt; over it, traffic glides and one route after another is drawn and driven (scene-arah.js).
+- `.roads-glow`, `.roads`, `.roads-live`, `.city`, `.river`, `.bank`, `.pond`, `.park`, `.dot`, `.park-path`, `.foot`, `.minor`, `.road`, `.deck`, `.lane`, `.rail`, `.rail-ties`, `.truss`, `.express`, `.median`, `.pylon`, `.cable`: Under the header it fades in, as the map does towards its horizon; from lg up it runs up behind the header, and stays faint there so the ASH logo is clear
+- `.traffic`, `.route`, `.here`, `.here-ring`, `.pin`, `.pin-hole`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.arrow-halo`, `.ping`: Over the map: the traffic, and one route at a time (the line, the start dot and its ring, the pin, the time and distance, the fading trail, the arrow and its halo, and the ping at the end)
+- `.scene-airov`: ── AIROV's login graphic: the contours and the sonar contacts ───────────── Copied from airov/platform/src/styles.css ("Login: …"), daylight values. One sonar sweep from the first contact reveals the contours on load (--reveal); then scene-airov.js pings one contact at a time, and its ship draws itself in beside it.
+- `.sonar-field`, `.brand-depth`, `.bathymetry`, `.contour-minor`, `.contour-major`: Where the contacts are: clear of the wavy edge, of the next band and of the words
+- `.sonar-sweep`: The two rings of the sweep that reveals the contours
+- `.sonar-dot`, `.is-pinging`, `.sonar-dot-ring`, `.sonar-dot-pulse`, `.sonar-dot-core`, `.sonar-dot-vehicle`: A sonar contact: a ring, a pulse, the dot and its ship; scene-airov.js adds .is-pinging for one ping
+- `.scene-seabedai`, `.floor-sky`, `.floor-lines`, `.floor-light`, `.is-ready`: ── SeabedAI's login graphic: the seabed floor ───────────────────────────── Copied from seabedAI/platform/src/styles.css ("Login: the seabed floor"), night values. scene-seabedai.js reads the --floor-* values and draws the ripples, the light, the snow and the shapes that rise under the sand.
+- `.scene-sgr`, `.relief-sky`, `.relief`, `.occlude`, `.profile`, `.glint`, `.glint-glow`, `.glint-wake`, `.glint-grad`, `.glint-dot`, `.glint-build`: ── Smart GeoRisk's login graphic: the seabed relief ─────────────────────── Copied from SmartGeoRisk/platform/src/styles.css ("Login: the seabed relief"), night values. Each profile is filled with the ground, so nearer ones hide the ones behind; scene-sgr.js runs the lights along them.
 
 ## Dark and light mode
 
