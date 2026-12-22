@@ -135,7 +135,7 @@ TYPE_GROUPS = [
     ]},
     {"name": "Text", "family": "sans", "styles": [
         st("type-lead", "17px", 1.375, 400, "Road navigation and live traffic.",
-           "The line about a product on its band (`.band-about`), at 1440px wide. Fluid on the page (`--about`): 14px on a phone to 18px on a large screen; in the band's `--soft` text colour."),
+           "The line about a product on its band (`.band-about`), at 1440px wide. Fluid on the page (`--about`): 13 to 14px on a phone, to 18px on a large screen; in the band's `--soft` text colour."),
         st("type-body-lg", "16px", 1.625, 400, "One page that leads to every ASH product.",
            "Paragraph under a page title, `color-ice` at 65%."),
         st("type-body", "14px", "20px", 400, "Each product has its own login page and its own accounts.",

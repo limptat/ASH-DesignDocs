@@ -17,7 +17,7 @@ Only on the gateway, one per product. The order is the depth each product works 
     </span>
     <span class="band-body">
       <span class="band-logo"><img src="/img/seabedai-logo-reversed.svg" alt="SeabedAI"></span>
-      <span class="band-about">Seabed intelligence from every survey line.</span>
+      <span class="band-about"><span>Seabed intelligence</span> <span>from every survey line.</span></span>
       <span class="sr-only">Sign in</span>
       <span class="band-go"><svg …>…</svg></span>
     </span>
@@ -46,7 +46,7 @@ The logos have different shapes, so each depth sets its own height in `--logo` t
 
 At every size the four share the height of the window equally.
 
-The line of text scales with the window (`--about`): 14px on a phone to 17px on a tablet, then 16px at 1024px to 18px at 1920px.
+The line of text is always two rows, one `<span>` each, broken where the sentence pauses. It scales with the window (`--about`): 13 to 14px on a phone, up to 17px on a tablet, then 16px at 1024px to 18px at 1920px.
 
 ## States
 

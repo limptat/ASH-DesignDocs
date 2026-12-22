@@ -3028,9 +3028,9 @@
     @media (width >= 64rem) {
       justify-content: flex-end;
     }
-    --about: clamp(0.875rem, 0.71rem + 0.7vw, 1.0625rem);
+    --about: min(clamp(0.875rem, 0.71rem + 0.7vw, 1.0625rem), max(0.78rem, (50vw - 1.75rem) / 12));
     --foot: 2.75rem;
-    --words: calc(var(--foot) + 6.75rem);
+    --words: calc(var(--foot) + 6.25rem);
     --melt: 5rem;
     padding-bottom: var(--foot);
     --now: var(--ground);
@@ -3099,7 +3099,7 @@
   @media (min-width: 64rem) {
     .band {
       --about: clamp(1rem, 0.86rem + 0.225vw, 1.125rem);
-      --body: calc(14.5rem + 15.3 * var(--about));
+      --body: calc(14.5rem + 12.5 * var(--about));
       --foot: 0px;
       --words: 0px;
     }
@@ -3187,26 +3187,26 @@
     }
   }
   .band-about {
+    margin-right: calc(var(--spacing) * -3);
     --tw-leading: var(--leading-snug);
     line-height: var(--leading-snug);
-    text-wrap: balance;
     color: var(--soft);
-    font-size: var(--about);
-    min-height: 4.125em;
-  }
-  @media (min-width: 40rem) {
-    .band-about {
-      min-height: 2.75em;
+    @media (width >= 64rem) {
+      margin-right: 0px;
     }
+    font-size: var(--about);
   }
-  @media (min-width: 58rem) {
+  .band-about > span {
+    display: block;
+  }
+  @media (max-width: 22.49rem) {
     .band-about {
-      min-height: 0;
+      min-height: 4.125em;
     }
   }
   @media (min-width: 64rem) {
     .band-about {
-      width: 15.3em;
+      width: 12.5em;
     }
   }
   .band-go {

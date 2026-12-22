@@ -13,7 +13,7 @@ ASH, the Advanced Surveillance Hub, is the parent brand of ARAH, AIROV, SeabedAI
 
 - Always list the products in order of depth: **ARAH** on the road, **AIROV** in the water, **SeabedAI** on the seabed, **Smart GeoRisk** below it.
 - Write the names exactly like that: ARAH and AIROV in capitals, SeabedAI as one word, Smart GeoRisk as two. Don't shorten Smart GeoRisk to SGR on screen; `sgr` is for file names and code.
-- The line beside a product's logo is the first sentence of its login page, word for word, with its full stop. When the login page changes, change it here too.
+- The line beside a product's logo is the first sentence of its login page, word for word, with its full stop, always on two rows. When the login page changes, change it here too.
 - ASH and a product never share a line as equals: ASH is the parent, so its logo sits at the top of the page and is the larger one.
 - Each product has its own login page, accounts, colour mode and design docs. ASH doesn't sign anyone in; it leads to the right place.
 - All five brands share Signature Blue, Sea Blue, Electric Cyan and Aqua Teal, the two typefaces, the status colours and the component classes. Each has its own surfaces and its own login graphic.
@@ -41,7 +41,7 @@ ASH, the Advanced Surveillance Hub, is the parent brand of ARAH, AIROV, SeabedAI
 - Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
 - Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
 - The gateway has no headline: the ASH logo is its title, and the login graphics say the rest. Use `type-display` for the headline of a page that needs one.
-- UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. On the bands, the line about a product scales with the window, from 14px on a phone to 18px on a large screen. Paragraphs of explanation take line height 1.625.
+- UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. On the bands, the line about a product scales with the window, from 13px on a small phone to 18px on a large screen. Paragraphs of explanation take line height 1.625.
 - A note (information that isn't an action) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
 - Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
 - Dates always carry the year: *22 Dec 2026, 10:40*. Times are 24-hour.

@@ -42,7 +42,7 @@ This file is for Claude and other AI coding tools: everything in ASH Design Docs
 
 - Always list the products in order of depth: **ARAH** on the road, **AIROV** in the water, **SeabedAI** on the seabed, **Smart GeoRisk** below it.
 - Write the names exactly like that: ARAH and AIROV in capitals, SeabedAI as one word, Smart GeoRisk as two. Don't shorten Smart GeoRisk to SGR on screen; `sgr` is for file names and code.
-- The line beside a product's logo is the first sentence of its login page, word for word, with its full stop. When the login page changes, change it here too.
+- The line beside a product's logo is the first sentence of its login page, word for word, with its full stop, always on two rows. When the login page changes, change it here too.
 - ASH and a product never share a line as equals: ASH is the parent, so its logo sits at the top of the page and is the larger one.
 - Each product has its own login page, accounts, colour mode and design docs. ASH doesn't sign anyone in; it leads to the right place.
 - All five brands share Signature Blue, Sea Blue, Electric Cyan and Aqua Teal, the two typefaces, the status colours and the component classes. Each has its own surfaces and its own login graphic.
@@ -70,7 +70,7 @@ This file is for Claude and other AI coding tools: everything in ASH Design Docs
 - Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
 - Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
 - The gateway has no headline: the ASH logo is its title, and the login graphics say the rest. Use `type-display` for the headline of a page that needs one.
-- UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. On the bands, the line about a product scales with the window, from 14px on a phone to 18px on a large screen. Paragraphs of explanation take line height 1.625.
+- UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. On the bands, the line about a product scales with the window, from 13px on a small phone to 18px on a large screen. Paragraphs of explanation take line height 1.625.
 - A note (information that isn't an action) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
 - Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
 - Dates always carry the year: *22 Dec 2026, 10:40*. Times are 24-hour.
@@ -172,7 +172,7 @@ The ASH gateway uses the light values, and the dark ones on its two deep bands. 
 | `type-title-xl` | 20px / 28px / 600 | `text-xl font-semibold` | Heading of a main area of a page. |
 | `type-title-lg` | 18px / 28px / 600 | `text-lg font-semibold` | Dialog titles, state headings, names on cards. |
 | `type-title` | 16px / 24px / 600 | `text-base font-semibold` | `.panel-title`: panel and step headings. |
-| `type-lead` | 17px / 1.375 / 400 | `text-[0.9375rem] leading-snug sm:text-[1.0625rem]` | The line about a product on its band (`.band-about`), at 1440px wide. Fluid on the page (`--about`): 14px on a phone to 18px on a large screen; in the band's `--soft` text colour. |
+| `type-lead` | 17px / 1.375 / 400 | `text-[0.9375rem] leading-snug sm:text-[1.0625rem]` | The line about a product on its band (`.band-about`), at 1440px wide. Fluid on the page (`--about`): 13 to 14px on a phone, to 18px on a large screen; in the band's `--soft` text colour. |
 | `type-body-lg` | 16px / 1.625 / 400 | `text-base leading-relaxed` | Paragraph under a page title, `color-ice` at 65%. |
 | `type-body` | 14px / 20px / 400 | `text-sm` | Default UI text: fields, list rows, menu items (500), toasts. Explanatory paragraphs in panels and dialogs use line height 1.625. |
 | `type-button` | 14px / 20px / 600 | `text-sm font-semibold` | `.btn` labels; `.btn-sm` is 13px, `.btn-lg` 16px. |
@@ -265,7 +265,7 @@ Only on the gateway, one per product. The order is the depth each product works 
     </span>
     <span class="band-body">
       <span class="band-logo"><img src="/img/seabedai-logo-reversed.svg" alt="SeabedAI"></span>
-      <span class="band-about">Seabed intelligence from every survey line.</span>
+      <span class="band-about"><span>Seabed intelligence</span> <span>from every survey line.</span></span>
       <span class="sr-only">Sign in</span>
       <span class="band-go"><svg …>…</svg></span>
     </span>
@@ -294,7 +294,7 @@ The logos have different shapes, so each depth sets its own height in `--logo` t
 
 At every size the four share the height of the window equally.
 
-The line of text scales with the window (`--about`): 14px on a phone to 17px on a tablet, then 16px at 1024px to 18px at 1920px.
+The line of text is always two rows, one `<span>` each, broken where the sentence pauses. It scales with the window (`--about`): 13 to 14px on a phone, up to 17px on a tablet, then 16px at 1024px to 18px at 1920px.
 
 #### States
 
