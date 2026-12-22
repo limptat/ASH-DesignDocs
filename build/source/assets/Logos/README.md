@@ -13,13 +13,21 @@ The colour files are the website's own (`assets/img`); `build_logos.py` makes th
 - `ash-icon-black.svg`: the same in near-black, for one-colour uses on light grounds.
 - `ash-icon-white.svg`: the same in white, for dark grounds and photos.
 - `favicon.svg`: Electric Cyan letters on a Signature Blue tile, for browser tabs, until ASH has a symbol.
-- `arah-logo.svg`: ARAH, for light grounds. 38px tall on the gateway.
+- `arah-logo.svg`: ARAH, for light grounds. 38px tall is its natural size beside the others.
 - `arah-logo-reversed.svg`: ARAH, for dark grounds.
-- `airov-logo.svg`: AIROV, for light grounds. 22px tall on the gateway.
+- `airov-logo.svg`: AIROV, for light grounds. 22px tall is its natural size beside the others.
 - `airov-logo-reversed.svg`: AIROV, for dark grounds.
 - `seabedai-logo.svg`: SeabedAI, for light grounds.
-- `seabedai-logo-reversed.svg`: SeabedAI, for dark grounds, and its band. 25px tall on the gateway.
+- `seabedai-logo-reversed.svg`: SeabedAI, for dark grounds, and its band. 25px tall is its natural size beside the others.
 - `sgr-logo.svg`: Smart GeoRisk, for light grounds.
-- `sgr-logo-reversed.svg`: Smart GeoRisk, for dark grounds, and its band. 44px tall on the gateway.
+- `sgr-logo-reversed.svg`: Smart GeoRisk, for dark grounds, and its band. 44px tall is its natural size beside the others.
 
 Use the files as they are: don't stretch, recolour, outline or add effects. The product logos belong to the products; their own design docs have every variant.
+- `arah-symbol.svg`: the ARAH symbol, for light grounds. On the block in the home page's hero.
+- `arah-symbol-reversed.svg`: the ARAH symbol, for dark grounds.
+- `airov-symbol.svg`: the AIROV symbol, for light grounds. On the block in the home page's hero.
+- `airov-symbol-reversed.svg`: the AIROV symbol, for dark grounds.
+- `seabedai-symbol.svg`: the SeabedAI symbol, for light grounds. On the block in the home page's hero.
+- `seabedai-symbol-reversed.svg`: the SeabedAI symbol, for dark grounds.
+- `sgr-symbol.svg`: the Smart GeoRisk symbol, for light grounds. On the block in the home page's hero.
+- `sgr-symbol-reversed.svg`: the Smart GeoRisk symbol, for dark grounds.

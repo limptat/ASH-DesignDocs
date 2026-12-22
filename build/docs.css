@@ -218,7 +218,7 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 /* Overview */
 .hero-art { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: end; overflow: hidden; margin: 0 0 20px; border: 1px solid var(--line); border-radius: var(--radius-2xl); }
 .hero-art svg { grid-column: 2; grid-row: 1; display: block; width: 100%; height: auto; aspect-ratio: 480 / 288; }
-.hero-words { grid-column: 1; grid-row: 1; padding: 28px; }
+.ds-hero-words { grid-column: 1; grid-row: 1; padding: 28px; }
 .hero-name { margin: 0 !important; font-size: clamp(40px, 4.6vw, 68px) !important; line-height: .92 !important; font-weight: 600; letter-spacing: -.025em; font-stretch: 112%; color: var(--color-ice) !important; }
 .hero-tag { margin: 10px 0 0 3px !important; font-size: 14px !important; color: var(--color-mist) !important; }
 .hero-art .signature { fill: var(--color-signature); } .hero-art .sea { fill: var(--color-sea); } .hero-art .electric { fill: var(--color-electric); }
@@ -330,8 +330,14 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
   .families, .cards, .type-row, .pager { grid-template-columns: minmax(0, 1fr); }
   .hero-art { grid-template-columns: minmax(0, 1fr); }
   .hero-art svg { grid-column: 1; grid-row: 1; }
-  .hero-words { grid-row: 2; padding: 20px; }
+  .ds-hero-words { grid-row: 2; padding: 20px; }
   .hero-plain { min-height: 240px; }
   .doc { padding-top: 28px; }
 }
 
+/* The narrowest phones (320 px): a long button wraps, and a component wider than its preview scrolls inside it */
+@media (max-width: 24rem) {
+  main .btn[data-kit] { flex-shrink: 1; height: auto; min-height: 2.5rem; padding-block: .5rem; white-space: normal; }
+  .ex-preview { overflow-x: auto; }
+}
+.asset-art.p-symbol img { height: 56px; width: auto; }

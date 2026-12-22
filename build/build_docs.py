@@ -98,7 +98,7 @@ def for_ded(css):
     return out
 STYLES = for_ded(STYLES)
 
-# The mode script is kept in source/: the gateway has one look and doesn't load it, but ASH's tokens have both modes, for
+# The mode script is kept in source/: the website's own is assets/js/theme.js, and this one does the same, for
 # its next pages and for these docs. It is the products' theme.js, with a framework-neutral header.
 MODE_JS_SRC = (HERE / "source" / "color-mode.js").read_text()
 def js_for_ded(js):
@@ -136,14 +136,15 @@ _cls = lambda t: set(re.findall(r"(?<![\w\\-])\.([a-zA-Z][\w-]*)", re.sub(r"/\*.
 for _c in sorted((_cls((HERE / "docs.css").read_text()) & _cls(site_comp_css)) - SHARED_OK):
     print(f"NOTE  docs.css and website both have .{_c}: website's rule restyles the docs page; rename it in docs.css (ds-{_c})")
 for f in ("archivo-variable.woff2", "jetbrains-mono-variable.woff2"): shutil.copy(FONTS / f, OUT / "fonts" / f)
-LOGOS = ["ash-logo.svg", "ash-logo-reversed.svg"] + [f"{k}-logo{v}.svg" for k in ("arah", "airov", "seabedai", "sgr") for v in ("", "-reversed")]   # ASH and its four products
+LOGOS = ["ash-logo.svg", "ash-logo-reversed.svg"] + [f"{k}-{w}{v}.svg" for w in ("logo", "symbol") for k in ("arah", "airov", "seabedai", "sgr") for v in ("", "-reversed")]   # ASH and its four products
 FROM_LOGOS = ["favicon.svg"]   # made by build_logos.py from the website's file, so not copied here
-IMAGERY = []   # the website has no image files besides the logos; gateway.webp is taken by build_gateway.py
+IMAGERY = []   # the website has no image files besides the logos; gateway.webp, the still of the four product headers, is taken by build_gateway.py
 for f in LOGOS:   # without the metadata some tools add to an SVG
     _svg = re.sub(r"<metadata>.*?</metadata>\s*", "", (SRC / f).read_text(), flags=re.S)
     (OUT / "img" / f).write_text(re.sub(r'\s+xmlns:c2pa="[^"]*"', "", _svg))
 for f in IMAGERY: shutil.copy(SRC / f, OUT / "img" / f)
-for f in sorted(x.name for x in SRC.iterdir() if x.is_file() and x.name not in LOGOS + IMAGERY + FROM_LOGOS and not x.name.startswith(".")):
+STILLS = ("menu-", "block-")   # the website's own stills, made by its build scripts: not published here
+for f in sorted(x.name for x in SRC.iterdir() if x.is_file() and not x.name.startswith(STILLS) and x.name not in LOGOS + IMAGERY + FROM_LOGOS and not x.name.startswith(".")):
     print(f"NOTE  website/assets/img/{f} is new: add it to LOGOS or IMAGERY in build_docs.py (and a note in source/assets) to publish it")   # same flat folder as website, so the stylesheets' ../img/ paths work
 (OUT / "README.md").write_text((HERE / "folder_readme.md").read_text().replace("{DATE}", TODAY_LONG))
 def b64(p): return base64.b64encode(pathlib.Path(p).read_bytes()).decode()
@@ -381,12 +382,12 @@ def sec(pid, title, body, subs=None):
 
 readme = (DS / "README.md").read_text()
 rest = readme[readme.index("## "):]
-LEAD = "ASH, the Advanced Surveillance Hub, is the parent brand of ARAH, AIROV, SeabedAI and Smart GeoRisk. Its website is the gateway: one page that leads to the login page of each product."
+LEAD = "ASH, the Advanced Surveillance Hub, is the parent brand of ARAH, AIROV, SeabedAI and Smart GeoRisk. Its website has a home page and a page for each product, which leads to that product's login page."
 FACTS = [("Name", "ASH, the Advanced Surveillance Hub"), ("Tagline", "From maps to spatial intelligence"),
          ("Products", "ARAH, AIROV, SeabedAI and Smart GeoRisk, always in order of depth"),
-         ("Look", "The four products side by side, each with the moving graphic of its own login page, in order of depth: from the road down to below the seabed"),
+         ("Look", "One block of ground, cut from the road down to below the seabed. Each depth belongs to a product and is drawn in the style of its login page"),
          ("Personality", "Clear, calm, precise, dependable"),
-         ("Modes", "The gateway has one look, from daylight at the top to dark at the bottom. The tokens have a light and a dark set for ASH's next pages")]
+         ("Modes", "Light and dark, on every page. Light is the default; the two deepest grounds and the footer are always dark")]
 FACTS_HTML = '<dl class="facts">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in FACTS) + "</dl>"
 (OUT / "guidelines.md").write_text("# ASH guidelines\n\n" + LEAD + "\n\n" + "\n".join(f"- **{k}:** {v}" for k, v in FACTS) + "\n\n" + rest)
 GUIDE = {m.group(1).strip(): m.group(2) for m in re.finditer(r"^## (.+?)\n(.*?)(?=^## |\Z)", rest, re.S | re.M)}
@@ -394,7 +395,7 @@ GUIDE = {m.group(1).strip(): m.group(2) for m in re.finditer(r"^## (.+?)\n(.*?)(
 # Overview. The cover has the layout of the products' docs: the name large at the bottom left, one line under it. ASH's
 # ground is plain, with no drawing and nothing that moves.
 CARDS = [("colour", "Foundations", "Colour, type, spacing, size and radius, dark and light mode, and shadows."),
-         ("c-band", "Components", "The product band, buttons, icons and every other component, live, with code for every framework in the menu, its Tailwind source and plain CSS."),
+         ("c-band", "Components", "The product header, buttons, icons and every other component, live, with code for every framework in the menu, its Tailwind source and plain CSS."),
          ("claude", "Build with Claude", "Give Claude these docs, then ask for the ASH page you need."),
          ("token-files", "Reference", "Every file in the ASH Design Kit, and which tokens each component class uses.")]
 cards = "".join(f'<a class="card-link" href="#{h}"><span class="card-title">{t}</span><span class="card-text">{d}</span><span class="card-go">{I_RIGHT}</span></a>' for h, t, d in CARDS)
@@ -438,14 +439,14 @@ page("overview", "Getting started", "ASH", LEAD, [
         'See <a href="#colour-mode">Dark and light mode</a>.</li></ol>'
         '<p>Building with Claude? <a href="#claude">Build with Claude</a> shows how to give it these docs and ask for a new page.</p>'),
 ], nav_title="Overview", extra=FACTS_HTML, eyebrow="Overview", hide_title=True,
-     top='<div class="doc-top"><div class="hero-art hero-plain"><div class="hero-words"><p class="hero-name">ASH</p><p class="hero-tag">Advanced Surveillance Hub</p></div></div></div>')
+     top='<div class="doc-top"><div class="hero-art hero-plain"><div class="ds-hero-words"><p class="hero-name">ASH</p><p class="hero-tag">Advanced Surveillance Hub</p></div></div></div>')
 
 # Dark and light mode
 FORCED = '<div class="panel p-5">\n  <!-- Follows the page: light or dark -->\n  <div data-color-mode="dark" class="rounded-xl bg-abyss p-4 text-ice">\n    <!-- Always dark -->\n  </div>\n</div>'
 forced_preview = ('<div class="ds-stage"><div class="panel" style="padding:20px"><p class="panel-title" style="margin:0 0 4px">Products</p>'
                   '<p class="mode-note">This panel follows the page.</p><div data-color-mode="dark" class="forced-demo"><span class="pill pill-live"><span class="live-dot"></span>4 available</span>'
                   '<span class="mode-note">This area stays dark in both modes.</span></div></div></div>')
-page("colour-mode", "Foundations", "Dark and light mode", "ASH's tokens have a light and a dark set, like the products'. The gateway has one look and no switch: it uses the light set, and the dark one on its two deep bands. ASH's next pages can offer both.", [
+page("colour-mode", "Foundations", "Dark and light mode", "ASH's tokens have a light and a dark set, like the products'. Every page has a switch, and light is the default. The two deepest grounds and the footer stay dark in both modes.", [
     sec("colour-mode", "How it works", "<ul><li>An attribute on <code>&lt;html&gt;</code> sets the mode: <code>data-color-mode=\"light\"</code> (the default) or <code>\"dark\"</code>.</li><li>The colour tokens are redefined under that attribute, so every <code>bg-*</code>, <code>text-*</code> and <code>border-*</code> follows on its own.</li><li>The choice is saved in <code>localStorage</code> under <code>ash.colorMode</code> and kept in step across open tabs. Switching is instant: no transitions while the mode changes.</li><li>Token names describe a role, not a hue: in light mode <code>color-ice</code> is the deep navy text and <code>color-abyss</code> the pale sky of the page.</li></ul>"),
     sec("colour-mode", "Keeping an area dark", "<p>Put <code>data-color-mode=\"dark\"</code> on any element to keep it dark inside a light page. Switch modes to see it.</p>"
         f'<figure class="example"><div class="ex-preview stripes">{forced_preview}</div>{code_window([("HTML", "html", FORCED)])}</figure>'),
@@ -570,17 +571,17 @@ page("shadow", "Foundations", "Shadow", md_inline(T["shadow"]["note"]) + " Switc
 
 # Components
 ORDER = ["Band", "Button", "Tooltip", "Toast", "Panel", "Tab", "NavLink", "Field", "Pill", "Dialog", "ModeSwitch", "ProfileDropdown", "Toggle", "ValueBox", "Switch", "Progress", "Range"]
-LABEL = {"Band": "Product band", "ModeSwitch": "Mode switch", "ValueBox": "Value box", "NavLink": "Nav link", "ProfileDropdown": "Profile dropdown"}
+LABEL = {"Band": "Product header", "ModeSwitch": "Mode switch", "ValueBox": "Value box", "NavLink": "Nav link", "ProfileDropdown": "Profile dropdown"}
 KEYS = {"Band": [".band"], "Switch": [".switch", ".group-label"], "Progress": [".progress"], "Range": [".range"], "Button": [".btn"], "Toggle": [".toggle", ".toggle-knob", ".toggle-on", ".toggle-off"], "ModeSwitch": [".mode-switch"], "Field": [".field", ".field-label", ".field-hint", ".field-error"],
         "ValueBox": [".value-box"], "Pill": [".pill", ".pill-live", ".live-dot", "ash-beacon"], "Toast": [".toast"], "NavLink": [".nav-link"], "Tab": [".tab"],
         "ProfileDropdown": [".user-chip", ".menu", ".menu-item", ".avatar"], "Panel": [".panel", ".panel-title", ".eyebrow-stat"], "Dialog": [".dialog"], "Tooltip": ["[data-tip]"]}
-TWKEYS = {"Band": [".band", ".band-road", ".band-water", ".band-seabed", ".band-subsurface", ".band-view", ".band-body", ".band-logo", ".band-about", ".band-go"],
+TWKEYS = {"Band": [".band", ".band-road", ".band-water", ".band-seabed", ".band-subsurface", ".band-view", ".band-body", ".band-logo", ".band-about", ".btn-depth"],
           "Switch": [".switch", ".group-label"], "Progress": [".progress"], "Range": [".range"], "Button": [".btn", ".btn-sm", ".btn-lg", ".btn-icon", ".btn-primary", ".btn-secondary", ".btn-ghost", ".btn-danger"],
           "Toggle": [".toggle", ".toggle-knob", ".toggle-on", ".toggle-off"], "ModeSwitch": [".mode-switch", ".mode-switch-compact"],
           "Field": [".field", ".field-label"], "ValueBox": [".value-box"], "Pill": [".pill", ".pill-live", ".pill-idle", ".pill-warn", ".pill-alert", ".pill-info", ".live-dot"],
           "NavLink": [".nav-link"], "Tab": [".tab"], "ProfileDropdown": [".user-chip", ".chevron", ".menu", ".menu-item"],
           "Panel": [".panel", ".panel-title", ".eyebrow-stat"], "Dialog": [".dialog"], "Tooltip": ["[data-tip]"]}
-HINT = {"Band": "Hover or tab through the bands to see the arrow. The graphics are left out here: see <a href=\"#login-graphics\">Login graphics</a>.", "Switch": "Click a row to turn it on or off.", "Progress": "Each tone shows a different state.", "Range": "Drag the thumb, or use the arrow keys.", "Button": "Hover, press and tab through the buttons.", "Toggle": "Click a switch to turn it on or off.", "ModeSwitch": "Click the sun or the moon: it switches this whole page.",
+HINT = {"Band": "Switch modes: ARAH and AIROV follow the page, the two deep ones stay dark. The headers are shorter here, and the graphics are left out: see <a href=\"#login-graphics\">Login graphics</a>.", "Switch": "Click a row to turn it on or off.", "Progress": "Each tone shows a different state.", "Range": "Drag the thumb, or use the arrow keys.", "Button": "Hover, press and tab through the buttons.", "Toggle": "Click a switch to turn it on or off.", "ModeSwitch": "Click the sun or the moon: it switches this whole page.",
         "Field": "Click into a field to see its focus ring.", "ValueBox": "Hover the icon buttons to see their tooltips.", "Pill": "The live dot pulses unless reduced motion is on.",
         "NavLink": "Hover a link, or click one to make it current.", "Tab": "Click a tab to select it.", "ProfileDropdown": "Click the button to close and open the menu.", "Tooltip": "Both tooltips are shown open here.",
         "Dialog": "Shown in place here; in the app it opens over a dimmed page."}
@@ -623,6 +624,10 @@ LOGO_GROUPS = [
                        ("airov-logo", "AIROV", "ground-white", "p-airov"), ("airov-logo-reversed", "AIROV, reversed", "ground-abyss", "p-airov"),
                        ("seabedai-logo", "SeabedAI", "ground-white", "p-seabedai"), ("seabedai-logo-reversed", "SeabedAI, reversed", "ground-signature", "p-seabedai"),
                        ("sgr-logo", "Smart GeoRisk", "ground-white", "p-sgr"), ("sgr-logo-reversed", "Smart GeoRisk, reversed", "ground-abyss", "p-sgr")]),
+    ("Product symbols", [("arah-symbol", "ARAH symbol", "ground-white", "p-symbol"), ("arah-symbol-reversed", "ARAH symbol, reversed", "ground-abyss", "p-symbol"),
+                         ("airov-symbol", "AIROV symbol", "ground-white", "p-symbol"), ("airov-symbol-reversed", "AIROV symbol, reversed", "ground-abyss", "p-symbol"),
+                         ("seabedai-symbol", "SeabedAI symbol", "ground-white", "p-symbol"), ("seabedai-symbol-reversed", "SeabedAI symbol, reversed", "ground-abyss", "p-symbol"),
+                         ("sgr-symbol", "Smart GeoRisk symbol", "ground-white", "p-symbol"), ("sgr-symbol-reversed", "Smart GeoRisk symbol, reversed", "ground-abyss", "p-symbol")]),
 ]
 def logo_tile(base, title, ground, kind):
     svg, png = f"img/{base}.svg", f"img/{base}.png"
@@ -640,28 +645,28 @@ page("states", "Components", "States", "Hover, focus, current, disabled, invalid
     sec("states", "Rules", md(GUIDE["States"])),
     sec("states", "Try them", '<p class="ex-hint">Tab through with the keyboard to see the focus outline.</p><figure class="example"><div class="ex-preview stripes"><div class="ds-stage ds-row"><button type="button" class="btn btn-primary">Request access</button><button type="button" class="btn btn-secondary">Keep access</button><button type="button" class="btn btn-primary" disabled>Publish</button><input class="field" style="width:200px" aria-invalid="true" aria-label="Operator name" placeholder="Operator name"><button type="button" role="switch" aria-checked="true" aria-label="Face detection" class="toggle"><span aria-hidden="true" class="toggle-knob"></span><span class="toggle-off" aria-hidden="true">Off</span><span class="toggle-on" aria-hidden="true">On</span></button></div></div></figure>'),
 ])
-page("logo", "Getting started", "Logo", "The ASH logo, its letters, the app icon and the four product logos, for every ground.", [sec("logo", "Rules", md(GUIDE["Logo"]))] + logo_secs)
+page("logo", "Getting started", "Logo", "The ASH logo, its letters, the app icon, and the four products' logos and symbols, for every ground.", [sec("logo", "Rules", md(GUIDE["Logo"]))] + logo_secs)
 PRODUCTS = [("arah", "ARAH", "Road", "Road navigation and live traffic.", "color-road", "arah-logo"),
             ("airov", "AIROV", "Water", "Run offshore missions from shore.", "color-water", "airov-logo"),
             ("seabedai", "SeabedAI", "Seabed", "Seabed intelligence from every survey line.", "color-seabed", "seabedai-logo-reversed"),
             ("sgr", "Smart GeoRisk", "Below the seabed", "Offshore geohazard risk in one GIS-native platform.", "color-subsurface", "sgr-logo-reversed")]
 product_rows = [[f"<strong>{n}</strong>", d, a, f'<code class="nowrap">--{c}</code>', f'<code class="nowrap">{l}</code>'] for k, n, d, a, c, l in PRODUCTS]
-page("products", "Getting started", "Products", "ASH is the parent of four products. Each one works at its own depth, and that sets its place and its colour on the gateway.", [
-    sec("products", "The four products", table(["Product", "Depth", "The line about it", "Ground", "Logo on its band"], product_rows)
-        + "<p>ARAH and AIROV sit on daylight grounds, SeabedAI and Smart GeoRisk on dark ones, so those two use their reversed logo.</p>"),
+page("products", "Getting started", "Products", "ASH is the parent of four products. Each one works at its own depth, and that sets its place and its colour on the website.", [
+    sec("products", "The four products", table(["Product", "Depth", "The line about it", "Ground", "Logo on its ground"], product_rows)
+        + "<p>ARAH and AIROV follow the page's mode, so they use their colour logo by day and the reversed one at night. SeabedAI and Smart GeoRisk are always on dark ground, so they always use the reversed one.</p>"),
     sec("products", "Rules", md(GUIDE["Products"])),
 ])
-GRAPHICS = [("ARAH", "The city map in a navigation tilt, with its trees and buildings. A train and traffic run; one route after another is drawn from a dot to its pin, then driven by the arrow", "Daylight", "scene-arah.js"),
-            ("AIROV", "The bathymetric contours, revealed by one sonar sweep. One contact at a time pings, and its ship draws itself in beside it", "Daylight", "scene-airov.js"),
+GRAPHICS = [("ARAH", "The city map in a navigation tilt, with its trees and buildings. A train and traffic run; one route after another is drawn from a dot to its pin, then driven by the arrow", "Both modes", "scene-arah.js"),
+            ("AIROV", "The bathymetric contours, revealed by one sonar sweep. One contact at a time pings, and its ship draws itself in beside it", "Both modes", "scene-airov.js"),
             ("SeabedAI", "The rippled seabed floor, with slow light and marine snow. Now and then the sand lifts over a shape hidden beneath it, then settles back", "Night", "scene-seabedai.js"),
             ("Smart GeoRisk", "The seabed relief. Lights run along its profiles, and an offshore structure draws itself where each one stops", "Night", "scene-sgr.js")]
-page("login-graphics", "Components", "Login graphics", "Each band on the gateway carries the moving graphic of its product's login page: the same drawing, colours and movement, cropped to the band.", [
-    sec("login-graphics", "Example", '<p class="ex-hint">A still of the gateway, taken when these docs were built. On the website all four move.</p><figure class="example"><div class="ex-preview picture-frame"><img class="gateway-still" src="img/gateway.webp" width="2160" height="1350" loading="lazy" alt="The gateway: ARAH\'s city map, AIROV\'s contours with a ship, SeabedAI\'s rippled floor with a shape rising and Smart GeoRisk\'s terrain, each beside its product\'s logo"></div></figure>'),
-    sec("login-graphics", "The four graphics", table(["Band", "What it shows", "Colours", "Moved by"], [[f"<strong>{n}</strong>", w, c, f'<code class="nowrap">{j}</code>'] for n, w, c, j in GRAPHICS])),
+page("login-graphics", "Components", "Login graphics", "The header of each product page carries the moving graphic of that product's login page: the same drawing, colours and movement, cropped to the header.", [
+    sec("login-graphics", "Example", '<p class="ex-hint">Stills of the four product headers, taken when these docs were built. On the website all four move.</p><figure class="example"><div class="ex-preview picture-frame"><img class="gateway-still" src="img/gateway.webp" width="2160" height="912" loading="lazy" alt="The four product headers: ARAH\'s city map, AIROV\'s contours with a ship, SeabedAI\'s rippled floor with a shape rising and Smart GeoRisk\'s terrain, each beside its product\'s logo"></div></figure>'),
+    sec("login-graphics", "The four graphics", table(["Product", "What it shows", "Colours", "Moved by"], [[f"<strong>{n}</strong>", w, c, f'<code class="nowrap">{j}</code>'] for n, w, c, j in GRAPHICS])),
     sec("login-graphics", "Rules", md(GUIDE["Login graphics"])),
-    sec("login-graphics", "Keeping them the same", "<p>The products own these graphics; the gateway copies them. After a login graphic changes, run this from anywhere. It only reads the product folders:</p>"
-        + code_window([("Terminal", "bash", "python3 website/build/sync-logins.py")])
-        + "<p>It copies the new drawings into <code>index.html</code>. If a graphic's code or styles changed too, it says which: bring that change over by hand, then run it again with <code>--accept</code>. The top of each <code>scene-*.js</code> file lists what differs from the login page.</p>"),
+    sec("login-graphics", "Keeping them the same", "<p>The products own these graphics; the website copies them. After a login graphic changes, run these from anywhere. The first copies the drawings and only reads the product folders, the second brings them to the block on the home page, and the third takes the stills in the Products menu again:</p>"
+        + code_window([("Terminal", "bash", "python3 website/build/sync-logins.py\npython3 website/build/block-data.py\npython3 website/build/shoot-menu.py")])
+        + "<p>If a graphic's code or styles changed too, it says which: bring that change over by hand, then run it again with <code>--accept</code>. The top of each <code>scene-*.js</code> file lists what differs from the login page.</p>"),
 ])
 ICON_EX = '<button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Copy request ID" data-tip="Copy request ID">\n  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"\n       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>\n    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>\n  </svg>\n</button>'
 page("icons", "Components", "Icons", "Line icons on a 24px grid, drawn inline so they take the text colour.", [sec("icons", "Rules", md(GUIDE["Iconography"])), sec("icons", "Example", code_window([("HTML", "html", ICON_EX)])),
@@ -677,11 +682,11 @@ AI_RULES = f"""- Build screens from ASH's component classes: {COMP_CLASSES}. Use
 - Take every colour from the ASH tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
 - Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
 - Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, coordinates, distances, times, counters.
-- The gateway has one look: light, with its two deep bands dark. On other pages light mode is the default and dark mode swaps the same tokens under `data-color-mode="dark"` on `<html>`, so never write a separate colour for one mode into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark.
+- Every page has light and dark mode. Light is the default, and dark mode swaps the same tokens under `data-color-mode="dark"` on `<html>`, so never write a separate colour for one mode into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark.
 - State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
 - One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
-- The products always go in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk. Each has its own ground (`color-road`, `color-water`, `color-seabed`, `color-subsurface`); use a depth colour only for its product. The seabed and the subsurface are dark in both modes: white text, reversed logo.
-- Match the product logos by eye, not by height: ARAH 56px, AIROV 32px, SeabedAI 36px, Smart GeoRisk 64px look the same size. The ASH logo is larger and comes first.
+- The products always go in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk. Each has its own ground (`color-road`, `color-water`, `color-seabed`, `color-subsurface`); use a depth colour only for its product. The road and the water follow the page's mode. The seabed and the subsurface are dark in both modes: white text, reversed logo.
+- Match the product logos by eye, not by height: ARAH 56px, AIROV 32px, SeabedAI 36px, Smart GeoRisk 64px look the same size. The ASH logo comes first, in the header.
 - Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
 - Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
 - Write the names exactly: ASH, ARAH, AIROV, SeabedAI, Smart GeoRisk. The full name of ASH is Advanced Surveillance Hub.
@@ -766,7 +771,43 @@ page("token-files", "Reference", "Files", "Every file a developer needs, also in
 # Every other class in website's stylesheet, with website's own comment, so nothing in styles.css goes undocumented.
 DOC_CLASSES = {k[1:] for v in TWKEYS.values() for k in v if k.startswith(".")}
 UTILITY = re.compile(r"^(text|bg|border|ring|shadow|font|size|w|h|p[xytrbl]?|m[xytrbl]?)-")
-OTHER_NOTES = {"scroll-thin": "Thin, quiet scrollbar for lists and panels that scroll."}   # for classes website leaves uncommented
+OTHER_NOTES = {"scroll-thin": "Thin, quiet scrollbar for lists and panels that scroll.",
+               "skip-link": "The hidden link to the content, first on every page; it shows on keyboard focus.",
+               "hero": "The top of the home page: the words on the left, the block of ground on the right (under the words below 1024px).",
+               "hero-words": "The headline, the lede and the button in the hero.",
+               "hero-lead": "The sentence under the hero's headline.",
+               "hero-actions": "The hero's buttons.",
+               "sheet": "A full-width section of a page, with the page gutters.",
+               "sheet-how": "The How it works section, on the panel ground.",
+               "sheet-head": "A section's headline with its lede beside it.",
+               "sheet-more": "A section of a product page after its intro.",
+               "block-shot": "The place of the hero's block below 1024px, and the still that stands in for it without WebGL 2.",
+               "has-block": "Set on the page by block.js when the 3D block can be drawn.",
+               "block-stage": "The canvas of the 3D block, from 1024px wide.",
+               "pic-rov": "The ROV in the drawing on AIROV's page.",
+               "pic-thin": "Thin lines in a drawing.",
+               "pic-win": "Windows in a drawing.",
+               "pic-beam": "A beam of light in a drawing.",
+               "step-trace": "In the How it works drawings: a seismic trace.",
+               "step-trace-read": "In the How it works drawings: a trace that has been read.",
+               "step-pick": "In the How it works drawings: a picked layer.",
+               "step-dot": "In the How it works drawings: the points on a picked layer.",
+               "step-find": "In the How it works drawings: a finding.",
+               "step-ok": "In the How it works drawings: the tick on an approved finding.",
+               "step-text": "In the How it works drawings: a label.",
+               "step-on": "In the How it works drawings: a label on a colour.",
+               "step-water": "In the How it works drawings: the water.",
+               "step-sand": "In the How it works drawings: sand.",
+               "step-clay": "In the How it works drawings: clay.",
+               "step-rock": "In the How it works drawings: rock.",
+               "step-gas": "In the How it works drawings: shallow gas.",
+               "step-risk": "In the How it works drawings: the risk line along the seabed.",
+               "step-risk-high": "In the How it works drawings: high risk.",
+               "step-risk-mid": "In the How it works drawings: medium risk.",
+               "step-risk-low": "In the How it works drawings: low risk.",
+               "step-line": "In the How it works drawings: a mooring line.",
+               "step-anchor": "In the How it works drawings: an anchor.",
+               "step-rig": "In the How it works drawings: the rig."}   # for classes website leaves uncommented
 other, note, order, seen, last = {}, "", [], set(), None
 for sel, b, e, text in TW_RULES:
     cm = re.match(r"\s*/\*(.*?)\*/", text, re.S)
@@ -796,7 +837,7 @@ for c in sorted(in_components - DOC_CLASSES - KNOWN_OTHER):
 other_rows = [[" ".join(f"<code>.{esc(c)}</code>" for c in other[k]), md_inline(esc(k))] for k in order]
 page("class-reference", "Reference", "Class reference", "Which tokens each component class uses, and every other class in the stylesheet. Each component class works live on its component page.", [
     sec("class-reference", "Classes", md(CLASSREF)),
-    sec("class-reference", "Other classes", "<p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/ash.css</code>, with what ASH uses them for: the four login graphics on the gateway and small helpers. This list is read from the stylesheet on every update.</p>"
+    sec("class-reference", "Other classes", "<p>The rest of the classes in <code>tailwind/styles.css</code> and <code>css/ash.css</code>, with what ASH uses them for: the site header, the Products menu, the hero's block, the four login graphics and small helpers. This list is read from the stylesheet on every update.</p>"
         + table(["Classes", "What they're for"], other_rows)),
 ])
 

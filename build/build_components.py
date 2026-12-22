@@ -39,81 +39,79 @@ def page(group, height, title, body, script=""):
 
 C = {}
 
-# ── Band: ASH's own component, one product as one link ──
-GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+# ── Band: ASH's own component, the header of a product page ──
 def band(depth, file, name, about, dark):
-    mode = "dark" if dark else "light"   # the gateway has one look, so a preview keeps it in both modes of these docs
-    return (f'<a class="band band-{depth} px-5 sm:px-10" data-color-mode="{mode}" href="#c-band"><span class="band-view" aria-hidden="true"></span><span class="band-body">'
-            f'<span class="band-logo"><img src="img/{file}.svg" alt="{name}"></span><span class="band-about"><span>{about[0]}</span> <span>{about[1]}</span></span>'
-            f'<span class="sr-only">Sign in</span><span class="band-go">{GO}</span></span></a>')
-C["Band"] = (page("Gateway", 620, "Product band", f"""
-<div class="grid auto-rows-fr grid-cols-2 overflow-hidden lg:grid-cols-1">
+    mode = ' data-color-mode="dark"' if dark else ""   # the two deep grounds stay dark; the other two follow the mode
+    img = (f'<img src="img/{file}-reversed.svg" alt="{name}">' if dark else
+           f'<img src="img/{file}.svg" alt="{name}" class="logo-for-light"><img src="img/{file}-reversed.svg" alt="{name}" class="logo-for-dark">')
+    # A preview is shorter than the real thing, and has no site header above it
+    return (f'<section class="band band-{depth}"{mode} aria-label="{name}" style="min-height:0;margin-top:0;padding-top:2.5rem;--foot:2.5rem"><span class="band-view" aria-hidden="true"></span><div class="band-body">'
+            f'<p class="band-logo">{img}</p><p class="band-about"><span>{about[0]}</span> <span>{about[1]}</span></p>'
+            f'<a class="btn btn-lg btn-depth" href="#c-band">Sign in to {name}</a></div></section>')
+C["Band"] = (page("Website", 1180, "Product header", f"""
+<div class="grid grid-cols-1 overflow-hidden">
   {band("road", "arah-logo", "ARAH", ("Road navigation", "and live traffic."), False)}
   {band("water", "airov-logo", "AIROV", ("Run offshore missions", "from shore."), False)}
-  {band("seabed", "seabedai-logo-reversed", "SeabedAI", ("Seabed intelligence", "from every survey line."), True)}
-  {band("subsurface", "sgr-logo-reversed", "Smart GeoRisk", ("Offshore geohazard risk", "in one GIS-native platform."), True)}
+  {band("seabed", "seabedai-logo", "SeabedAI", ("Seabed intelligence", "from every survey line."), True)}
+  {band("subsurface", "sgr-logo", "Smart GeoRisk", ("Offshore geohazard risk", "in one GIS-native platform."), True)}
 </div>
 """), """# Band
 
-One product as one full-width link: its login graphic, its logo and one line about it. The gateway is four bands, stacked in order of depth.
+The header of a product page: the ground of the product's own depth, its login graphic, its logo, one line about it and the button to its login page.
 
 ## When to use
 
-Only on the gateway, one per product. The order is the depth each product works at, so a new product goes where it belongs in that order, not at the end. For a list of anything else, use **Panel**.
+At the top of a product page, once. For a list of products use the Products menu or the block on the home page; for anything else, use **Panel**.
 
 ## Markup
 
 ```html
-<nav class="grid flex-1 auto-rows-fr grid-cols-2 lg:grid-cols-1" aria-label="ASH products">
-  <a class="band band-seabed px-5 sm:px-10 lg:px-14 xl:px-20" data-color-mode="dark" href="…the product's login page…">
-    <!-- The ground, cut to a wave at the top, and the login graphic on it -->
-    <span class="band-view" aria-hidden="true">
-      <span class="scene scene-seabedai">…</span>
-    </span>
-    <span class="band-body">
-      <span class="band-logo"><img src="/img/seabedai-logo-reversed.svg" alt="SeabedAI"></span>
-      <span class="band-about"><span>Seabed intelligence</span> <span>from every survey line.</span></span>
-      <span class="sr-only">Sign in</span>
-      <span class="band-go"><svg …>…</svg></span>
-    </span>
-  </a>
-</nav>
+<section class="band band-seabed" data-color-mode="dark" aria-label="SeabedAI">
+  <!-- The ground and the login graphic on it -->
+  <span class="band-view" aria-hidden="true">
+    <span class="scene scene-seabedai">…</span>
+  </span>
+  <div class="band-body">
+    <h1 class="band-logo"><img src="/img/seabedai-logo-reversed.svg" alt="SeabedAI"></h1>
+    <p class="band-about"><span>Seabed intelligence</span> <span>from every survey line.</span></p>
+    <a class="btn btn-lg btn-depth" href="…the product's login page…">Sign in to SeabedAI</a>
+  </div>
+</section>
 ```
 
-Put `data-color-mode="dark"` on the two deep bands. The first two take the page's light mode.
+Put `data-color-mode="dark"` on the two deep ones. The first two follow the page: place both logos and swap them with `.logo-for-light` and `.logo-for-dark`.
 
 ## Depths
 
 | Class | Product | Ground | Logo file | Logo height |
 | --- | --- | --- | --- | --- |
-| `band-road` | ARAH | `color-road` | `arah-logo` | 38px |
-| `band-water` | AIROV | `color-water` | `airov-logo` | 22px |
+| `band-road` | ARAH | `color-road` | `arah-logo`, `arah-logo-reversed` | 38px |
+| `band-water` | AIROV | `color-water` | `airov-logo`, `airov-logo-reversed` | 22px |
 | `band-seabed` | SeabedAI | `color-seabed` | `seabedai-logo-reversed` | 25px |
 | `band-subsurface` | Smart GeoRisk | `color-subsurface` | `sgr-logo-reversed` | 44px |
 
-The logos have different shapes, so each depth sets its own height in `--logo` to make them look the same size (80% of it on phones, below 640px). Never give them all one height: AIROV, the widest, would look much bigger than the rest.
+The logos have different shapes, so each depth sets its own height in `--logo` to make them look the same size. The header shows them at 170% of it, 125% below 1024px. Never give them all one height: AIROV, the widest, would look much bigger than the rest.
 
 ## Look
 
-**From 1024px wide**, four full-width rows. The words sit on the right, in a column of the same width on every band, so the four logos line up on their left edge; the login graphic is on the left and fades out before the logo. A row is at least 140px tall.
+**From 1024px wide** the words sit on the right, in a column of the same width on every page, so the four logos start on the same line; the login graphic is on the left and fades out before the logo.
 
-**Below 1024px**, two rows of two: ARAH and AIROV, then SeabedAI and Smart GeoRisk. The graphic fills the tile and fades out above the words, which sit at the bottom: the logo, then the line. A tile is at least 240px tall (216px on a phone held sideways). One curve cuts the second row, half of it on each tile.
+**Below 1024px** the graphic fills the header and fades out above the words, which sit at the bottom: the logo, the line, then the button. The header is never under 448px tall, so the graphic still shows on a phone held sideways.
 
-At every size the four share the height of the window equally.
+It starts at the top of the page, behind the site header (`--header`), and the next section laps over it with a soft wave.
 
-The line of text is always two rows, one `<span>` each, broken where the sentence pauses. It scales with the window (`--about`): 13 to 14px on a phone, up to 17px on a tablet, then 16px at 1024px to 18px at 1920px.
+The line of text is always two rows, one `<span>` each, broken where the sentence pauses. It scales with the window (`--about`): 20px on a phone to 24px on a large screen.
 
 ## States
 
-- **At rest** a band shows only its logo and its line. There is no button and no arrow.
-- **Hover, focus and tap**: the ground lifts one step (350ms) and the arrow fades in, in a filled circle in the ASH logo's colours: white on `color-sea` for the two light bands, `color-signature` on `color-electric` for the two dark ones. It sits at the end of the line, or beside the logo in a tile. Its place is always kept, so nothing moves.
-- **Focus** also shows a 2px `color-electric` outline around the logo and text, 8px out.
+- The button is the only control. `btn-depth` takes the ASH logo's colours: white on `color-sea` by day, `color-signature` on `color-electric` on dark ground. Hover lifts it one step.
+- **Focus** shows a 2px outline in the header's own text colour.
 
 ## The consumer provides
 
-The link, the logo with the product's name as its `alt`, and one line of up to about 50 characters: the first sentence of the product's login page, with its full stop. Keep the hidden *Sign in*: it tells screen readers where the link leads. The whole band is the link, so nothing inside it can be a button or another link.
+The product's logo with its name as the `alt`, one line of up to about 50 characters (the first sentence of the product's login page, with its full stop), and the address of its login page.
 
-Contrast: all text on the bands is at least 7:1.
+Contrast: all text is at least 7:1.
 """)
 
 # ── Button ──────────────────────────────────────────────────────────────────
@@ -434,7 +432,7 @@ The main navigation in the app header: full-height links, the current page in fu
 
 ## When to use
 
-Only for the top-level areas of a site with more than one page (Products, Access and Support here are examples). The gateway is one page, so it has no navigation. Use the short labels at every width. For switching views inside a page, use **Tab**.
+Only for the top-level areas of a site with more than one page (Products, Access and Support here are examples). On the ASH website the current link is a filled pill, inside the header's own pill. Use the short labels at every width. For switching views inside a page, use **Tab**.
 
 ## Markup
 

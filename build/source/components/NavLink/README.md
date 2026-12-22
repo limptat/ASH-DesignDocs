@@ -4,7 +4,7 @@ The main navigation in the app header: full-height links, the current page in fu
 
 ## When to use
 
-Only for the top-level areas of a site with more than one page (Products, Access and Support here are examples). The gateway is one page, so it has no navigation. Use the short labels at every width. For switching views inside a page, use **Tab**.
+Only for the top-level areas of a site with more than one page (Products, Access and Support here are examples). On the ASH website the current link is a filled pill, inside the header's own pill. Use the short labels at every width. For switching views inside a page, use **Tab**.
 
 ## Markup
 

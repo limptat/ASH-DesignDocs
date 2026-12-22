@@ -14,7 +14,7 @@ Everything on this page is ready to copy. The values match `website/src/styles.c
 | Fonts | `project/fonts/archivo-variable.woff2`, `project/fonts/jetbrains-mono-variable.woff2` (both SIL Open Font License) |
 | Logos | The **Assets** page → Logos |
 
-Colour mode is an attribute on `<html>`: `data-color-mode="light"` (the gateway's) or `"dark"`. Put `data-color-mode="dark"` on any element to keep it dark inside a light page.
+Colour mode is an attribute on `<html>`: `data-color-mode="light"` (the default) or `"dark"`. Put `data-color-mode="dark"` on any element to keep it dark inside a light page.
 
 ## Tailwind v4 (`src/styles.css`)
 
@@ -47,8 +47,8 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-abyss: #10253A;      /* page background */
   --color-trench: #142C44;     /* panels, dialogs */
   --color-hull: #1A3650;       /* menus, toasts, raised controls */
-  --color-road: #F4F8FA;       /* first depth: ARAH */
-  --color-water: #CDEAF7;      /* second depth: AIROV */
+  --color-road: #10253A;       /* first depth: ARAH */
+  --color-water: #0C3350;      /* second depth: AIROV */
   --color-seabed: #03253F;     /* third depth: SeabedAI */
   --color-subsurface: #100A07; /* fourth depth: Smart GeoRisk */
   --color-ok: #4ADE80;         /* done, valid, approved */
@@ -78,6 +78,8 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
     --color-abyss: #F4F8FA;
     --color-trench: #FFFFFF;
     --color-hull: #FFFFFF;
+    --color-road: #F4F8FA;
+    --color-water: #CDEAF7;
     --color-ok: #15803D;
     --color-warn: #B45309;
     --color-alert: #C8323F;
@@ -97,6 +99,8 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
     --color-abyss: #10253A;
     --color-trench: #142C44;
     --color-hull: #1A3650;
+    --color-road: #10253A;
+    --color-water: #0C3350;
     --color-ok: #4ADE80;
     --color-warn: #FBBF24;
     --color-alert: #F87171;
@@ -126,8 +130,8 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-abyss: #10253A;      /* page background */
   --color-trench: #142C44;     /* panels, dialogs */
   --color-hull: #1A3650;       /* menus, toasts, raised controls */
-  --color-road: #F4F8FA;       /* first depth: ARAH */
-  --color-water: #CDEAF7;      /* second depth: AIROV */
+  --color-road: #10253A;       /* first depth: ARAH */
+  --color-water: #0C3350;      /* second depth: AIROV */
   --color-seabed: #03253F;     /* third depth: SeabedAI */
   --color-subsurface: #100A07; /* fourth depth: Smart GeoRisk */
   --color-ok: #4ADE80;         /* done, valid, approved */
@@ -154,6 +158,8 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-abyss: #F4F8FA;
   --color-trench: #FFFFFF;
   --color-hull: #FFFFFF;
+  --color-road: #F4F8FA;
+  --color-water: #CDEAF7;
   --color-ok: #15803D;
   --color-warn: #B45309;
   --color-alert: #C8323F;
@@ -221,8 +227,8 @@ export const ASH_COLORS = {
     abyss: '#10253A',
     trench: '#142C44',
     hull: '#1A3650',
-    road: '#F4F8FA',
-    water: '#CDEAF7',
+    road: '#10253A',
+    water: '#0C3350',
     seabed: '#03253F',
     subsurface: '#100A07',
     ok: '#4ADE80',
@@ -284,8 +290,8 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "abyss": { "$type": "color", "$value": "#10253A" },
       "trench": { "$type": "color", "$value": "#142C44" },
       "hull": { "$type": "color", "$value": "#1A3650" },
-      "road": { "$type": "color", "$value": "#F4F8FA" },
-      "water": { "$type": "color", "$value": "#CDEAF7" },
+      "road": { "$type": "color", "$value": "#10253A" },
+      "water": { "$type": "color", "$value": "#0C3350" },
       "seabed": { "$type": "color", "$value": "#03253F" },
       "subsurface": { "$type": "color", "$value": "#100A07" },
       "ok": { "$type": "color", "$value": "#4ADE80" },

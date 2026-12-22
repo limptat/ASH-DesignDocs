@@ -1,6 +1,6 @@
 # ASH Design Kit
 
-> Design tokens, components and guidelines for building ASH screens. ASH, the Advanced Surveillance Hub, is the parent brand of ARAH, AIROV, SeabedAI and Smart GeoRisk. Its website is the gateway: one page that leads to the login page of each product.
+> Design tokens, components and guidelines for building ASH screens. ASH, the Advanced Surveillance Hub, is the parent brand of ARAH, AIROV, SeabedAI and Smart GeoRisk. Its website has a home page and a page for each product, which leads to that product's login page.
 
 Build ASH screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/ash.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Light mode is the default; dark mode is the same tokens under `data-color-mode="dark"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
 

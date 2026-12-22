@@ -11,8 +11,8 @@
   --color-abyss: #10253A;      /* page background */
   --color-trench: #142C44;     /* panels, dialogs */
   --color-hull: #1A3650;       /* menus, toasts, raised controls */
-  --color-road: #F4F8FA;       /* first depth: ARAH */
-  --color-water: #CDEAF7;      /* second depth: AIROV */
+  --color-road: #10253A;       /* first depth: ARAH */
+  --color-water: #0C3350;      /* second depth: AIROV */
   --color-seabed: #03253F;     /* third depth: SeabedAI */
   --color-subsurface: #100A07; /* fourth depth: Smart GeoRisk */
   --color-ok: #4ADE80;         /* done, valid, approved */
@@ -39,6 +39,8 @@
   --color-abyss: #F4F8FA;
   --color-trench: #FFFFFF;
   --color-hull: #FFFFFF;
+  --color-road: #F4F8FA;
+  --color-water: #CDEAF7;
   --color-ok: #15803D;
   --color-warn: #B45309;
   --color-alert: #C8323F;

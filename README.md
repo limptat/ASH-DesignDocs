@@ -30,7 +30,7 @@ designDocs/
 │  └─ tokens.dtcg.json      W3C design-token format (Tokens Studio for Figma)
 ├─ fonts/                   Archivo and JetBrains Mono, variable woff2 (SIL Open Font License)
 ├─ img/                     the ASH logo, letters and app icon (SVG and PNG), the favicon and the product logos (SVG),
-│                            and a still of the gateway
+│                            and a still of the product headers
 └─ build/                   for maintainers: the scripts that make everything above (see build/README.md). Leave it out of the upload.
 ```
 
