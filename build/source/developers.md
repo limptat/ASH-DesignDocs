@@ -49,7 +49,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-hull: #1A3650;       /* menus, toasts, raised controls */
   --color-road: #F4F8FA;       /* first depth: ARAH */
   --color-water: #CDEAF7;      /* second depth: AIROV */
-  --color-seabed: #00338F;     /* third depth: SeabedAI */
+  --color-seabed: #03253F;     /* third depth: SeabedAI */
   --color-subsurface: #100A07; /* fourth depth: Smart GeoRisk */
   --color-ok: #4ADE80;         /* done, valid, approved */
   --color-warn: #FBBF24;       /* needs attention, waiting */
@@ -128,7 +128,7 @@ Paste after `@import "tailwindcss";`. This gives you `bg-sea`, `text-ice/70`, `b
   --color-hull: #1A3650;       /* menus, toasts, raised controls */
   --color-road: #F4F8FA;       /* first depth: ARAH */
   --color-water: #CDEAF7;      /* second depth: AIROV */
-  --color-seabed: #00338F;     /* third depth: SeabedAI */
+  --color-seabed: #03253F;     /* third depth: SeabedAI */
   --color-subsurface: #100A07; /* fourth depth: Smart GeoRisk */
   --color-ok: #4ADE80;         /* done, valid, approved */
   --color-warn: #FBBF24;       /* needs attention, waiting */
@@ -223,7 +223,7 @@ export const ASH_COLORS = {
     hull: '#1A3650',
     road: '#F4F8FA',
     water: '#CDEAF7',
-    seabed: '#00338F',
+    seabed: '#03253F',
     subsurface: '#100A07',
     ok: '#4ADE80',
     warn: '#FBBF24',
@@ -247,7 +247,7 @@ export const ASH_COLORS = {
     hull: '#FFFFFF',
     road: '#F4F8FA',
     water: '#CDEAF7',
-    seabed: '#00338F',
+    seabed: '#03253F',
     subsurface: '#100A07',
     ok: '#15803D',
     warn: '#B45309',
@@ -286,7 +286,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "hull": { "$type": "color", "$value": "#1A3650" },
       "road": { "$type": "color", "$value": "#F4F8FA" },
       "water": { "$type": "color", "$value": "#CDEAF7" },
-      "seabed": { "$type": "color", "$value": "#00338F" },
+      "seabed": { "$type": "color", "$value": "#03253F" },
       "subsurface": { "$type": "color", "$value": "#100A07" },
       "ok": { "$type": "color", "$value": "#4ADE80" },
       "warn": { "$type": "color", "$value": "#FBBF24" },
@@ -312,7 +312,7 @@ For Style Dictionary, or Tokens Studio if the team ever wants the same values in
       "hull": { "$type": "color", "$value": "#FFFFFF" },
       "road": { "$type": "color", "$value": "#F4F8FA" },
       "water": { "$type": "color", "$value": "#CDEAF7" },
-      "seabed": { "$type": "color", "$value": "#00338F" },
+      "seabed": { "$type": "color", "$value": "#03253F" },
       "subsurface": { "$type": "color", "$value": "#100A07" },
       "ok": { "$type": "color", "$value": "#15803D" },
       "warn": { "$type": "color", "$value": "#B45309" },

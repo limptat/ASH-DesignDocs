@@ -6,6 +6,7 @@ Developers: the **For developers** section has every token as copy-ready Tailwin
 
 - Always list the products in order of depth: **ARAH** on the road, **AIROV** in the water, **SeabedAI** on the seabed, **Smart GeoRisk** below it.
 - Write the names exactly like that: ARAH and AIROV in capitals, SeabedAI as one word, Smart GeoRisk as two. Don't shorten Smart GeoRisk to SGR on screen; `sgr` is for file names and code.
+- The line beside a product's logo is the first sentence of its login page, word for word, with its full stop. When the login page changes, change it here too.
 - ASH and a product never share a line as equals: ASH is the parent, so its logo sits at the top of the page and is the larger one.
 - Each product has its own login page, accounts, colour mode and design docs. ASH doesn't sign anyone in; it leads to the right place.
 - All five brands share Signature Blue, Sea Blue, Electric Cyan and Aqua Teal, the two typefaces, the status colours and the component classes. Each has its own surfaces and its own login graphic.

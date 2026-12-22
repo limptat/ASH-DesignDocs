@@ -14,7 +14,7 @@ Many settings in one list, each taking effect at once, such as the products a pe
           aria-labelledby="product-arah" aria-describedby="product-arah-hint"></button>
   <span class="min-w-0 flex-1 leading-tight">
     <span id="product-arah" class="block truncate text-sm font-medium">ARAH</span>
-    <span id="product-arah-hint" class="mt-0.5 block truncate text-xs text-ice/50">Road navigation and live traffic</span>
+    <span id="product-arah-hint" class="mt-0.5 block truncate text-xs text-ice/50">Road navigation and live traffic.</span>
   </span>
   <span class="shrink-0 font-mono text-xs text-ice/55">42</span>
 </div>

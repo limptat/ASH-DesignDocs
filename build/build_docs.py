@@ -641,17 +641,17 @@ page("states", "Components", "States", "Hover, focus, current, disabled, invalid
     sec("states", "Try them", '<p class="ex-hint">Tab through with the keyboard to see the focus outline.</p><figure class="example"><div class="ex-preview stripes"><div class="ds-stage ds-row"><button type="button" class="btn btn-primary">Request access</button><button type="button" class="btn btn-secondary">Keep access</button><button type="button" class="btn btn-primary" disabled>Publish</button><input class="field" style="width:200px" aria-invalid="true" aria-label="Operator name" placeholder="Operator name"><button type="button" role="switch" aria-checked="true" aria-label="Face detection" class="toggle"><span aria-hidden="true" class="toggle-knob"></span><span class="toggle-off" aria-hidden="true">Off</span><span class="toggle-on" aria-hidden="true">On</span></button></div></div></figure>'),
 ])
 page("logo", "Getting started", "Logo", "The ASH logo, its letters, the app icon and the four product logos, for every ground.", [sec("logo", "Rules", md(GUIDE["Logo"]))] + logo_secs)
-PRODUCTS = [("arah", "ARAH", "Road", "Road navigation and live traffic", "color-road", "arah-logo"),
-            ("airov", "AIROV", "Water", "Remote ROV operations, live from shore", "color-water", "airov-logo"),
-            ("seabedai", "SeabedAI", "Seabed", "Seabed survey interpretation", "color-seabed", "seabedai-logo-reversed"),
-            ("sgr", "Smart GeoRisk", "Below the seabed", "Offshore geohazard risk and marine operations", "color-subsurface", "sgr-logo-reversed")]
+PRODUCTS = [("arah", "ARAH", "Road", "Road navigation and live traffic.", "color-road", "arah-logo"),
+            ("airov", "AIROV", "Water", "Run offshore missions from shore.", "color-water", "airov-logo"),
+            ("seabedai", "SeabedAI", "Seabed", "Seabed intelligence from every survey line.", "color-seabed", "seabedai-logo-reversed"),
+            ("sgr", "Smart GeoRisk", "Below the seabed", "Offshore geohazard risk in one GIS-native platform.", "color-subsurface", "sgr-logo-reversed")]
 product_rows = [[f"<strong>{n}</strong>", d, a, f'<code class="nowrap">--{c}</code>', f'<code class="nowrap">{l}</code>'] for k, n, d, a, c, l in PRODUCTS]
 page("products", "Getting started", "Products", "ASH is the parent of four products. Each one works at its own depth, and that sets its place and its colour on the gateway.", [
     sec("products", "The four products", table(["Product", "Depth", "The line about it", "Ground", "Logo on its band"], product_rows)
         + "<p>ARAH and AIROV sit on daylight grounds, SeabedAI and Smart GeoRisk on dark ones, so those two use their reversed logo.</p>"),
     sec("products", "Rules", md(GUIDE["Products"])),
 ])
-GRAPHICS = [("ARAH", "The city map in a navigation tilt. Traffic glides; one route after another is drawn from a dot to its pin, then driven by the arrow", "Daylight", "scene-arah.js"),
+GRAPHICS = [("ARAH", "The city map in a navigation tilt, with its trees and buildings. A train and traffic run; one route after another is drawn from a dot to its pin, then driven by the arrow", "Daylight", "scene-arah.js"),
             ("AIROV", "The bathymetric contours, revealed by one sonar sweep. One contact at a time pings, and its ship draws itself in beside it", "Daylight", "scene-airov.js"),
             ("SeabedAI", "The rippled seabed floor, with slow light and marine snow. Now and then the sand lifts over a shape hidden beneath it, then settles back", "Night", "scene-seabedai.js"),
             ("Smart GeoRisk", "The seabed relief. Lights run along its profiles, and an offshore structure draws itself where each one stops", "Night", "scene-sgr.js")]

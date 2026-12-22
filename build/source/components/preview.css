@@ -44,7 +44,7 @@
     --color-hull: #1A3650;
     --color-road: #F4F8FA;
     --color-water: #CDEAF7;
-    --color-seabed: #00338F;
+    --color-seabed: #03253F;
     --color-subsurface: #100A07;
     --color-ok: #4ADE80;
     --color-warn: #FBBF24;
@@ -3004,6 +3004,11 @@
 :is(.pill-live, .text-ok) .live-dot:not(.text-abyss):where([data-color-mode="light"] *):not(:where([data-color-mode="dark"] *)), .live-dot.text-ok:where([data-color-mode="light"] *):not(:where([data-color-mode="dark"] *)) {
   color: var(--color-ok-mark);
 }
+@property --now {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #F4F8FA;
+}
 @layer components {
   .band {
     position: relative;
@@ -3029,6 +3034,7 @@
     --melt: 5rem;
     padding-bottom: var(--foot);
     --now: var(--ground);
+    transition: --now 0.35s;
     --focus: var(--color-electric);
     --go: var(--color-sea);
     --on-go: #FFFFFF;
@@ -3050,7 +3056,7 @@
   .band-seabed {
     --logo: 1.54rem;
     --ground: var(--color-seabed);
-    --ground-hover: #003CA6;
+    --ground-hover: #053152;
     --ink: #FFFFFF;
     --soft: #D3E3F5;
   }
@@ -3093,7 +3099,7 @@
   @media (min-width: 64rem) {
     .band {
       --about: clamp(1rem, 0.86rem + 0.225vw, 1.125rem);
-      --body: calc(14.5rem + 14.25 * var(--about));
+      --body: calc(14.5rem + 15.3 * var(--about));
       --foot: 0px;
       --words: 0px;
     }
@@ -3105,7 +3111,9 @@
     top: -39px;
     background: var(--now);
     clip-path: var(--wave);
-    transition: background-color 0.35s;
+  }
+  .band-seabed .band-view {
+    background: linear-gradient(to bottom, #0B4F79 0%, #073B60 38%, var(--now) 78%);
   }
   .band-road .band-view {
     --head: 0px;
@@ -3191,15 +3199,14 @@
       min-height: 2.75em;
     }
   }
-  @media (min-width: 56rem) {
+  @media (min-width: 58rem) {
     .band-about {
       min-height: 0;
     }
   }
   @media (min-width: 64rem) {
     .band-about {
-      width: 14.25em;
-      text-wrap: wrap;
+      width: 15.3em;
     }
   }
   .band-go {
@@ -3278,8 +3285,8 @@
   }
 }
 .scene-arah {
-  --pan-x: 31;
-  --pan-y: 31.8;
+  --pan-x: 33.5;
+  --pan-y: 32;
   --over: var(--head);
 }
 @media (min-width: 40rem) {
@@ -3290,7 +3297,7 @@
 @media (min-width: 64rem) {
   .scene-arah {
     --pan-x: 18;
-    --pan-y: 42.4;
+    --pan-y: 45;
   }
   .scene-arah > svg {
     width: max(122%, 40rem);
@@ -3304,9 +3311,9 @@
     width: 100%;
   }
 }
-@media (min-width: 110rem) {
+@media (min-width: 130rem) {
   .scene-arah {
-    --pan-y: 43.3;
+    --pan-y: 46;
   }
 }
 .scene-arah {
@@ -3344,6 +3351,15 @@
   stroke-opacity: 0.5;
   stroke-width: 0.8;
 }
+.roads .channel {
+  fill: #026BE3;
+  fill-opacity: 0.03;
+}
+.roads .ripple {
+  stroke: #026BE3;
+  stroke-opacity: 0.16;
+  stroke-width: 0.6;
+}
 .roads .pond {
   fill: #026BE3;
   fill-opacity: 0.12;
@@ -3360,11 +3376,63 @@
   stroke-width: 0.7;
   stroke-dasharray: 2 3;
 }
-.roads .foot {
+.roads .land {
   fill: var(--roads-line);
-  fill-opacity: 0.04;
+  fill-opacity: 0.01;
+}
+.roads .green {
+  fill: var(--roads-line);
+  fill-opacity: 0.025;
+  stroke-opacity: 0.12;
+  stroke-width: 0.6;
+}
+.roads .glow {
+  stroke: #026BE3;
+  stroke-opacity: 0.015;
+  stroke-width: 11;
+}
+.roads .contour {
+  stroke-opacity: 0.13;
+  stroke-width: 0.7;
+}
+.roads .tree {
+  stroke-opacity: 0.17;
+  stroke-width: 2.6;
+}
+.roads .tree-far {
+  stroke-opacity: 0.15;
+  stroke-width: 1.7;
+}
+.roads .wall {
+  fill: color-mix(in srgb, #00338F 8%, #EFF4F8);
   stroke-opacity: 0.09;
   stroke-width: 0.5;
+}
+.roads .roof {
+  fill: color-mix(in srgb, #00338F 3.5%, #EFF4F8);
+  stroke-opacity: 0.1;
+  stroke-width: 0.5;
+}
+.roads .lit {
+  stroke-opacity: 0.2;
+  stroke-width: 0.8;
+  stroke-linecap: butt;
+}
+.roads .roof-line {
+  stroke-opacity: 0.28;
+  stroke-width: 0.7;
+}
+.roads .pitch {
+  stroke-opacity: 0.3;
+  stroke-width: 0.8;
+}
+.roads .station {
+  fill: var(--roads-line);
+  @supports (color: color-mix(in lab, red, red)) {
+    fill: color-mix(in srgb, var(--roads-line) 5.5%, var(--color-abyss));
+  }
+  stroke-opacity: 0.3;
+  stroke-width: 0.7;
 }
 .roads .minor {
   stroke-opacity: 0.15;
@@ -3384,6 +3452,12 @@
   stroke-opacity: 0.16;
   stroke-width: 0.7;
   stroke-dasharray: 3 4;
+}
+.roads .zebra {
+  stroke-opacity: 0.28;
+  stroke-width: 3;
+  stroke-linecap: butt;
+  stroke-dasharray: 1.2 1.3;
 }
 .roads .rail {
   stroke-opacity: 0.3;
@@ -3425,6 +3499,15 @@
     transform: translateY(14px);
   }
 }
+.roads, .roads-live {
+  will-change: transform;
+}
+.roads-live .train {
+  fill: none;
+  stroke: var(--roads-line);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
 .roads-live .traffic {
   fill: var(--roads-line);
 }
@@ -3447,10 +3530,18 @@
 }
 .roads-live .pin {
   fill: var(--roads-accent);
-  opacity: 0;
+  stroke: var(--color-abyss);
+  stroke-width: 2;
+  paint-order: stroke;
 }
 .roads-live .pin-hole {
-  fill: var(--color-abyss);
+  fill: #FFFFFF;
+}
+.roads-live .pin-up {
+  fill: #026BE3;
+}
+.roads-live .pin-down {
+  fill: #00CCFF;
 }
 .roads-live .eta {
   fill: var(--roads-accent);
@@ -3726,7 +3817,7 @@
   --floor-form-alpha: 0.9;
 }
 .floor-sky {
-  background: radial-gradient(60% 40% at 55% -8%, rgb(0 204 255 / 0.10), transparent 70%), radial-gradient(80% 45% at 50% 30%, rgb(2 107 227 / 0.10), transparent 70%), radial-gradient(100% 60% at 30% 115%, rgb(0 51 143 / 0.40), transparent 70%);
+  background: radial-gradient(60% 40% at 55% -8%, rgb(0 204 255 / 0.14), transparent 70%);
 }
 .floor-lines, .floor-light {
   opacity: 0;
@@ -3790,7 +3881,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .band * {
+  .band, .band * {
     transition: none !important;
   }
   .roads .city, .scene-airov > .bathymetry, .sonar-sweep > span, .relief .profile {
@@ -3990,6 +4081,9 @@
 }
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    :root, :host {
+      --now: #F4F8FA;
+    }
     *, ::before, ::after, ::backdrop {
       --tw-border-style: solid;
       --tw-leading: initial;

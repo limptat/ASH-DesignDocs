@@ -42,6 +42,7 @@ This file is for Claude and other AI coding tools: everything in ASH Design Docs
 
 - Always list the products in order of depth: **ARAH** on the road, **AIROV** in the water, **SeabedAI** on the seabed, **Smart GeoRisk** below it.
 - Write the names exactly like that: ARAH and AIROV in capitals, SeabedAI as one word, Smart GeoRisk as two. Don't shorten Smart GeoRisk to SGR on screen; `sgr` is for file names and code.
+- The line beside a product's logo is the first sentence of its login page, word for word, with its full stop. When the login page changes, change it here too.
 - ASH and a product never share a line as equals: ASH is the parent, so its logo sits at the top of the page and is the larger one.
 - Each product has its own login page, accounts, colour mode and design docs. ASH doesn't sign anyone in; it leads to the right place.
 - All five brands share Signature Blue, Sea Blue, Electric Cyan and Aqua Teal, the two typefaces, the status colours and the component classes. Each has its own surfaces and its own login graphic.
@@ -136,7 +137,7 @@ The ASH gateway uses the light values, and the dark ones on its two deep bands. 
 
 | Token | Dark | Light | Tailwind | Use |
 | --- | --- | --- | --- | --- |
-| `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | Signature Blue, shared by every ASH product: large brand moments. It is the seabed band, the descriptor in the ASH logo and large mono readouts on `color-trench` (11.23:1). Never text in dark mode (1.27:1 on `color-trench`). |
+| `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | Signature Blue, shared by every ASH product: large brand moments. It is the descriptor in the ASH logo, the arrow on the two dark bands and large mono readouts on `color-trench` (11.23:1). Never text in dark mode (1.27:1 on `color-trench`). |
 | `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, the ASH letters by day. Fills of primary buttons (white label, 4.98:1), avatars and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the routes and lights of the login graphics by day. Not text in dark mode (2.86:1 on `color-trench`). |
 | `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan, the ASH letters at night. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and the lights of the login graphics at night. As text it reads on every surface in both modes (4.57:1 on `color-abyss` by day). The two deep bands are always in dark mode, so they use the bright value. |
 | `--color-aqua` | #45D6C5 | #00857A | `bg-aqua text-aqua border-aqua` | Aqua Teal, an ASH brand colour shared by every product. A brand colour only: never a status. Done, approved and healthy are `color-ok`. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light); in light mode it misses 4.5:1 on `color-abyss` (4.24:1), so keep it off the page ground there. |
@@ -146,7 +147,7 @@ The ASH gateway uses the light values, and the dark ones on its two deep bands. 
 | `--color-hull` | #1A3650 | #FFFFFF | `bg-hull text-hull border-hull` | Raised layers: menus, toasts, raised controls. |
 | `--color-road` | #F4F8FA | #F4F8FA | `bg-road text-road border-road` | The first depth, **ARAH**: daylight. The same value as `color-abyss` by day, so the header and the first band are one. The four depths have one value in both modes, because the gateway has one look. |
 | `--color-water` | #CDEAF7 | #CDEAF7 | `bg-water text-water border-water` | The second depth, **AIROV**: the water. |
-| `--color-seabed` | #00338F | #00338F | `bg-seabed text-seabed border-seabed` | The third depth, **SeabedAI**: the seabed, in Signature Blue. It takes white text and the reversed logo. |
+| `--color-seabed` | #03253F | #03253F | `bg-seabed text-seabed border-seabed` | The third depth, **SeabedAI**: the seabed, in the deep ocean blue of its login page. The band is lighter at the top, where the light comes down. It takes white text and the reversed logo. |
 | `--color-subsurface` | #100A07 | #100A07 | `bg-subsurface text-subsurface border-subsurface` | The fourth depth, **Smart GeoRisk**: below the seabed, in the dark chocolate of its login page. It takes white text and the reversed logo. |
 | `--color-ok` | #4ADE80 | #15803D | `bg-ok text-ok border-ok` | Green: done, valid, approved, live. `.pill-live`, `.callout-ok`, the switched-on `.toggle` (80% fill at night, solid by day) and the success toast's tick. A system colour: never swap in a brand colour (Aqua Teal, Sea Blue, Electric Cyan) for it. Text reads on every surface in both modes (at least 7.14:1 dark, 4.69:1 light). By day it is 4.39:1 on its own 10% pill tint over white, just under 4.5:1: kept and flagged. |
 | `--color-warn` | #FBBF24 | #B45309 | `bg-warn text-warn border-warn` | Amber: needs attention, waiting, caution (`.pill-warn`, `.callout-warn`, a figure in a summary card that needs a look). Text reads on every surface in both modes (at least 7.45:1 dark, 4.70:1 light). By day it is 4.38:1 on its own 10% pill tint over white, just under 4.5:1: kept and flagged. |
@@ -264,7 +265,7 @@ Only on the gateway, one per product. The order is the depth each product works 
     </span>
     <span class="band-body">
       <span class="band-logo"><img src="/img/seabedai-logo-reversed.svg" alt="SeabedAI"></span>
-      <span class="band-about">Seabed survey interpretation</span>
+      <span class="band-about">Seabed intelligence from every survey line.</span>
       <span class="sr-only">Sign in</span>
       <span class="band-go"><svg …>…</svg></span>
     </span>
@@ -303,7 +304,7 @@ The line of text scales with the window (`--about`): 14px on a phone to 17px on 
 
 #### The consumer provides
 
-The link, the logo with the product's name as its `alt`, and one line of up to about 45 characters. Keep the hidden *Sign in*: it tells screen readers where the link leads. The whole band is the link, so nothing inside it can be a button or another link.
+The link, the logo with the product's name as its `alt`, and one line of up to about 50 characters: the first sentence of the product's login page, with its full stop. Keep the hidden *Sign in*: it tells screen readers where the link leads. The whole band is the link, so nothing inside it can be a button or another link.
 
 Contrast: all text on the bands is at least 7:1.
 
@@ -741,7 +742,7 @@ Many settings in one list, each taking effect at once, such as the products a pe
           aria-labelledby="product-arah" aria-describedby="product-arah-hint"></button>
   <span class="min-w-0 flex-1 leading-tight">
     <span id="product-arah" class="block truncate text-sm font-medium">ARAH</span>
-    <span id="product-arah-hint" class="mt-0.5 block truncate text-xs text-ice/50">Road navigation and live traffic</span>
+    <span id="product-arah-hint" class="mt-0.5 block truncate text-xs text-ice/50">Road navigation and live traffic.</span>
   </span>
   <span class="shrink-0 font-mono text-xs text-ice/55">42</span>
 </div>
@@ -854,9 +855,9 @@ A slider for a value on a scale, such as the text size of a page. A 6px track fi
 - `.empty`, `.empty-icon`: Empty state
 - `.drawer`: Right-hand drawer
 - `.scene`: The box a login graphic lives in. In a tile it is the whole tile, and it fades out above the words. From lg up it runs from the left edge of the page to the logo and fades out before it: --clear is how far it is at full strength, in percent of the box. The scene-*.js files read --clear and where the words are, so nothing important happens in the fade. A drawing is wider than its box, and never under 640px. --pan-x and --pan-y say which point of it sits in the top left corner of the band, in percent of the drawing; --over is how far the box runs up past the band.
-- `.scene-arah`: ── ARAH's login graphic: the city ───────────────────────────────────────── Copied from arah/platform/src/styles.css ("Login: the city"), daylight values. The map is drawn in a navigation tilt; over it, traffic glides and one route after another is drawn and driven (scene-arah.js).
-- `.roads-glow`, `.roads`, `.roads-live`, `.city`, `.river`, `.bank`, `.pond`, `.park`, `.dot`, `.park-path`, `.foot`, `.minor`, `.road`, `.deck`, `.lane`, `.rail`, `.rail-ties`, `.truss`, `.express`, `.median`, `.pylon`, `.cable`: Under the header it fades in, as the map does towards its horizon; from lg up it runs up behind the header, and stays faint there so the ASH logo is clear
-- `.traffic`, `.route`, `.here`, `.here-ring`, `.pin`, `.pin-hole`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.arrow-halo`, `.ping`: Over the map: the traffic, and one route at a time (the line, the start dot and its ring, the pin, the time and distance, the fading trail, the arrow and its halo, and the ping at the end)
+- `.scene-arah`: ── ARAH's login graphic: the city ───────────────────────────────────────── Copied from arah/platform/src/styles.css ("Login: the city"), daylight values. The map is drawn in a navigation tilt; over it, a train runs, traffic glides and one route after another is drawn and driven (scene-arah.js).
+- `.roads-glow`, `.roads`, `.roads-live`, `.city`, `.river`, `.bank`, `.channel`, `.ripple`, `.pond`, `.park`, `.dot`, `.park-path`, `.land`, `.green`, `.glow`, `.contour`, `.tree`, `.tree-far`, `.wall`, `.roof`, `.lit`, `.roof-line`, `.pitch`, `.station`, `.minor`, `.road`, `.deck`, `.lane`, `.zebra`, `.rail`, `.rail-ties`, `.truss`, `.express`, `.median`, `.pylon`, `.cable`: Under the header it fades in, as the map does towards its horizon; from lg up it runs up behind the header, and stays faint there so the ASH logo is clear
+- `.train`, `.traffic`, `.route`, `.here`, `.here-ring`, `.pin`, `.pin-hole`, `.pin-up`, `.pin-down`, `.eta`, `.trail`, `.trail-grad`, `.arrow`, `.arrow-halo`, `.ping`: Over the map: the train, the traffic, and one route at a time (the line, the start dot and its ring, the pin, the time and distance, the fading trail, the arrow and its halo, and the ping at the end)
 - `.scene-airov`: ── AIROV's login graphic: the contours and the sonar contacts ───────────── Copied from airov/platform/src/styles.css ("Login: …"), daylight values. One sonar sweep from the first contact reveals the contours on load (--reveal); then scene-airov.js pings one contact at a time, and its ship draws itself in beside it.
 - `.sonar-field`, `.brand-depth`, `.bathymetry`, `.contour-minor`, `.contour-major`: Where the contacts are: clear of the wavy edge, of the next band and of the words
 - `.sonar-sweep`: The two rings of the sweep that reveals the contours

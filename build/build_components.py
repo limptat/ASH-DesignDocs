@@ -48,10 +48,10 @@ def band(depth, file, name, about, dark):
             f'<span class="sr-only">Sign in</span><span class="band-go">{GO}</span></span></a>')
 C["Band"] = (page("Gateway", 620, "Product band", f"""
 <div class="grid auto-rows-fr grid-cols-2 overflow-hidden lg:grid-cols-1">
-  {band("road", "arah-logo", "ARAH", "Road navigation and live traffic", False)}
-  {band("water", "airov-logo", "AIROV", "Remote ROV operations, live from shore", False)}
-  {band("seabed", "seabedai-logo-reversed", "SeabedAI", "Seabed survey interpretation", True)}
-  {band("subsurface", "sgr-logo-reversed", "Smart GeoRisk", "Offshore geohazard risk and marine operations", True)}
+  {band("road", "arah-logo", "ARAH", "Road navigation and live traffic.", False)}
+  {band("water", "airov-logo", "AIROV", "Run offshore missions from shore.", False)}
+  {band("seabed", "seabedai-logo-reversed", "SeabedAI", "Seabed intelligence from every survey line.", True)}
+  {band("subsurface", "sgr-logo-reversed", "Smart GeoRisk", "Offshore geohazard risk in one GIS-native platform.", True)}
 </div>
 """), """# Band
 
@@ -72,7 +72,7 @@ Only on the gateway, one per product. The order is the depth each product works 
     </span>
     <span class="band-body">
       <span class="band-logo"><img src="/img/seabedai-logo-reversed.svg" alt="SeabedAI"></span>
-      <span class="band-about">Seabed survey interpretation</span>
+      <span class="band-about">Seabed intelligence from every survey line.</span>
       <span class="sr-only">Sign in</span>
       <span class="band-go"><svg …>…</svg></span>
     </span>
@@ -111,7 +111,7 @@ The line of text scales with the window (`--about`): 14px on a phone to 17px on 
 
 ## The consumer provides
 
-The link, the logo with the product's name as its `alt`, and one line of up to about 45 characters. Keep the hidden *Sign in*: it tells screen readers where the link leads. The whole band is the link, so nothing inside it can be a button or another link.
+The link, the logo with the product's name as its `alt`, and one line of up to about 50 characters: the first sentence of the product's login page, with its full stop. Keep the hidden *Sign in*: it tells screen readers where the link leads. The whole band is the link, so nothing inside it can be a button or another link.
 
 Contrast: all text on the bands is at least 7:1.
 """)
@@ -749,12 +749,12 @@ C["Switch"] = (page("Actions", 300, "Switch", """
     <p class="group-label px-2 pt-2 pb-1">Products</p>
     <div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]" data-row>
       <button type="button" role="switch" aria-checked="true" class="switch" aria-labelledby="sw-arah" aria-describedby="sw-arah-hint"></button>
-      <span class="min-w-0 flex-1 leading-tight"><span id="sw-arah" class="block truncate text-sm font-medium">ARAH</span><span id="sw-arah-hint" class="mt-0.5 block truncate text-xs text-ice/50">Road navigation and live traffic</span></span>
+      <span class="min-w-0 flex-1 leading-tight"><span id="sw-arah" class="block truncate text-sm font-medium">ARAH</span><span id="sw-arah-hint" class="mt-0.5 block truncate text-xs text-ice/50">Road navigation and live traffic.</span></span>
       <span class="shrink-0 font-mono text-xs text-ice/55">42</span>
     </div>
     <div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]" data-row>
       <button type="button" role="switch" aria-checked="true" class="switch" aria-labelledby="sw-seabed" aria-describedby="sw-seabed-hint"></button>
-      <span class="min-w-0 flex-1 leading-tight"><span id="sw-seabed" class="block truncate text-sm font-medium">SeabedAI</span><span id="sw-seabed-hint" class="mt-0.5 block truncate text-xs text-ice/50">Seabed survey interpretation</span></span>
+      <span class="min-w-0 flex-1 leading-tight"><span id="sw-seabed" class="block truncate text-sm font-medium">SeabedAI</span><span id="sw-seabed-hint" class="mt-0.5 block truncate text-xs text-ice/50">Seabed intelligence from every survey line.</span></span>
       <span class="shrink-0 font-mono text-xs text-ice/55">17</span>
     </div>
     <p class="group-label px-2 pt-2 pb-1">Messages</p>
@@ -787,7 +787,7 @@ Many settings in one list, each taking effect at once, such as the products a pe
           aria-labelledby="product-arah" aria-describedby="product-arah-hint"></button>
   <span class="min-w-0 flex-1 leading-tight">
     <span id="product-arah" class="block truncate text-sm font-medium">ARAH</span>
-    <span id="product-arah-hint" class="mt-0.5 block truncate text-xs text-ice/50">Road navigation and live traffic</span>
+    <span id="product-arah-hint" class="mt-0.5 block truncate text-xs text-ice/50">Road navigation and live traffic.</span>
   </span>
   <span class="shrink-0 font-mono text-xs text-ice/55">42</span>
 </div>

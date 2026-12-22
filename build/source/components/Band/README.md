@@ -17,7 +17,7 @@ Only on the gateway, one per product. The order is the depth each product works 
     </span>
     <span class="band-body">
       <span class="band-logo"><img src="/img/seabedai-logo-reversed.svg" alt="SeabedAI"></span>
-      <span class="band-about">Seabed survey interpretation</span>
+      <span class="band-about">Seabed intelligence from every survey line.</span>
       <span class="sr-only">Sign in</span>
       <span class="band-go"><svg …>…</svg></span>
     </span>
@@ -56,6 +56,6 @@ The line of text scales with the window (`--about`): 14px on a phone to 17px on 
 
 ## The consumer provides
 
-The link, the logo with the product's name as its `alt`, and one line of up to about 45 characters. Keep the hidden *Sign in*: it tells screen readers where the link leads. The whole band is the link, so nothing inside it can be a button or another link.
+The link, the logo with the product's name as its `alt`, and one line of up to about 50 characters: the first sentence of the product's login page, with its full stop. Keep the hidden *Sign in*: it tells screen readers where the link leads. The whole band is the link, so nothing inside it can be a button or another link.
 
 Contrast: all text on the bands is at least 7:1.

@@ -16,7 +16,7 @@ TODAY = datetime.date.today().isoformat()
 # {mode:colour/ground@10} puts the colour on its own 10% tint over the ground (a pill).
 COLORS = [
     ("color-signature", "#00338f", "#00338f",
-     "Signature Blue, shared by every ASH product: large brand moments. It is the seabed band, the descriptor in the ASH logo and large mono readouts on `color-trench` ({light:color-signature/color-trench}). Never text in dark mode ({dark:color-signature/color-trench} on `color-trench`)."),
+     "Signature Blue, shared by every ASH product: large brand moments. It is the descriptor in the ASH logo, the arrow on the two dark bands and large mono readouts on `color-trench` ({light:color-signature/color-trench}). Never text in dark mode ({dark:color-signature/color-trench} on `color-trench`)."),
     ("color-sea", "#026be3", "#026be3",
      "Sea Blue, the ASH letters by day. Fills of primary buttons (white label, 4.98:1), avatars and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the routes and lights of the login graphics by day. Not text in dark mode ({dark:color-sea/color-trench} on `color-trench`)."),
     ("color-electric", "#00ccff", "#0079a8",
@@ -35,8 +35,8 @@ COLORS = [
      "The first depth, **ARAH**: daylight. The same value as `color-abyss` by day, so the header and the first band are one. The four depths have one value in both modes, because the gateway has one look."),
     ("color-water", "#cdeaf7", "#cdeaf7",
      "The second depth, **AIROV**: the water."),
-    ("color-seabed", "#00338f", "#00338f",
-     "The third depth, **SeabedAI**: the seabed, in Signature Blue. It takes white text and the reversed logo."),
+    ("color-seabed", "#03253f", "#03253f",
+     "The third depth, **SeabedAI**: the seabed, in the deep ocean blue of its login page. The band is lighter at the top, where the light comes down. It takes white text and the reversed logo."),
     ("color-subsurface", "#100a07", "#100a07",
      "The fourth depth, **Smart GeoRisk**: below the seabed, in the dark chocolate of its login page. It takes white text and the reversed logo."),
     ("color-ok", "#4ade80", "#15803d",
@@ -125,7 +125,7 @@ TYPE_GROUPS = [
            "A page's headline, at font-stretch 125%. The gateway has none. Fluid on the page: clamp(1.75rem, 2.8vw, 2.75rem); 2.75rem is its largest size.", ls="-0.025em"),
         st("type-page-title", "2rem", 1.25, 600, "No requests yet",
            "The one headline of a page or empty state, at font-stretch 112%.", ls="-0.01em"),
-        st("type-brand-title", "1.8rem", 1.25, 600, "ARAH Platform",
+        st("type-brand-title", "1.8rem", 1.25, 600, "ARAH",
            "A product's name at the top of its login page, at font-stretch 112%. The gateway itself doesn't use it.", ls="-0.01em"),
     ]},
     {"name": "Headings", "family": "sans", "styles": [
@@ -134,7 +134,7 @@ TYPE_GROUPS = [
         st("type-title", "16px", "24px", 600, "Choose a product", "`.panel-title`: panel and step headings."),
     ]},
     {"name": "Text", "family": "sans", "styles": [
-        st("type-lead", "17px", 1.375, 400, "Road navigation and live traffic",
+        st("type-lead", "17px", 1.375, 400, "Road navigation and live traffic.",
            "The line about a product on its band (`.band-about`), at 1440px wide. Fluid on the page (`--about`): 14px on a phone to 18px on a large screen; in the band's `--soft` text colour."),
         st("type-body-lg", "16px", 1.625, 400, "One page that leads to every ASH product.",
            "Paragraph under a page title, `color-ice` at 65%."),

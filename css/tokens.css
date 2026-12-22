@@ -13,7 +13,7 @@
   --color-hull: #1A3650;       /* menus, toasts, raised controls */
   --color-road: #F4F8FA;       /* first depth: ARAH */
   --color-water: #CDEAF7;      /* second depth: AIROV */
-  --color-seabed: #00338F;     /* third depth: SeabedAI */
+  --color-seabed: #03253F;     /* third depth: SeabedAI */
   --color-subsurface: #100A07; /* fourth depth: Smart GeoRisk */
   --color-ok: #4ADE80;         /* done, valid, approved */
   --color-warn: #FBBF24;       /* needs attention, waiting */
