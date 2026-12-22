@@ -11,10 +11,10 @@ esc = html.escape
 # ── The facts these docs are built from ────────────────────────────────────
 # One line for each platform, in order of depth: key, name, depth, its line, natural logo height, its Design Docs
 PLATFORMS = [
-    ("arah", "ARAH", "On the road", "Road navigation and live traffic", 38, "https://claude.ai/artifact/79FxuhRQQEmoEjo1Zr1fVH", "land"),
-    ("airov", "AIROV", "In the water", "Offshore missions, run from shore", 22, "https://claude.ai/artifact/Vntz3W8HJbRuU3WrD8CQJq", "water"),
-    ("seabedai", "SeabedAI", "On the seabed", "Seabed intelligence from every survey line", 25, "https://claude.ai/artifact/NayLEBr7x5KTgUX1mfWRFR", "seabed"),
-    ("sgr", "Smart GeoRisk", "Below the seabed", "Offshore geohazard risk in one platform", 44, "https://claude.ai/artifact/Sf42pTRpzm11b7ZXMoMoCf", "ground"),
+    ("arah", "ARAH", "On the road", "Road navigation and live traffic", 38, "https://limptat.github.io/Arah-DesignDocs/", "land"),
+    ("airov", "AIROV", "In the water", "Offshore missions, run from shore", 22, "https://limptat.github.io/AIROV-DesignDocs/", "water"),
+    ("seabedai", "SeabedAI", "On the seabed", "Seabed intelligence from every survey line", 25, "https://limptat.github.io/SeabedAI-DesignDocs/", "seabed"),
+    ("sgr", "Smart GeoRisk", "Below the seabed", "Offshore geohazard risk in one platform", 44, "https://limptat.github.io/SmartGeoRisk-DesignDocs/", "ground"),
 ]
 ADDRESS = ["Level G, CoPlace 8,", "Jalan Usahawan,", "63000 Cyberjaya, Selangor"]
 EMAIL = "hi@ash.io"
@@ -269,7 +269,7 @@ def _():
 def _():
     shot = lambda f, alt, c: figure(both(f, alt, "", "webp", "-dark", width=1800, height=1125), "tile full", c)
     return ('<div class="tiles t2">' + shot("site-home", "The home page: the headline on the left, the block on the right", "<strong>Home page</strong>The block and the tagline") + shot("site-platform", "SeabedAI's page: its logo, one line and the Explore button over its seabed", "<strong>A platform's page</strong>The platform's own picture on top") + "</div>"
-            '<p class="row-links"><a class="btn btn-brand" href="https://claude.ai/artifact/GRJ9GNTMh8mghjnmC9hrt7" target="_blank" rel="noopener">Open the website ' + svg('<path d="M5 12h14M13 6l6 6-6 6"/>') + "</a></p>")
+            '<p class="row-links"><a class="btn btn-brand" href="https://limptat.github.io/ASH/" target="_blank" rel="noopener">Open the website ' + svg('<path d="M5 12h14M13 6l6 6-6 6"/>') + "</a></p>")
 @V("social")
 def _():
     return ('<div class="social desk">' + figure(f'<div class="ava">{img("ash-letters-reversed.svg", "ASH")}</div>', "tile bare", "<strong>Profile picture</strong>Signature Blue")

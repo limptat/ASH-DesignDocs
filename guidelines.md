@@ -11,10 +11,10 @@ The corporate identity of ASH: how the company looks and sounds, on paper, on sc
 
 The Design Docs of the four platforms:
 
-- ARAH: https://claude.ai/artifact/79FxuhRQQEmoEjo1Zr1fVH
-- AIROV: https://claude.ai/artifact/Vntz3W8HJbRuU3WrD8CQJq
-- SeabedAI: https://claude.ai/artifact/NayLEBr7x5KTgUX1mfWRFR
-- Smart GeoRisk: https://claude.ai/artifact/Sf42pTRpzm11b7ZXMoMoCf
+- ARAH: https://limptat.github.io/Arah-DesignDocs/
+- AIROV: https://limptat.github.io/AIROV-DesignDocs/
+- SeabedAI: https://limptat.github.io/SeabedAI-DesignDocs/
+- Smart GeoRisk: https://limptat.github.io/SmartGeoRisk-DesignDocs/
 
 ## About ASH
 Who ASH is, what it does, and how the four platforms belong to it.

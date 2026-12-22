@@ -77,7 +77,7 @@
   function carry(href, always = false) {
     let url;
     try { url = new URL(href, location.href); } catch { return href; }
-    const family = /^https:\/\/claude\.ai\/(code\/)?artifact\//.test(url.href);
+    const family = /^https:\/\/(limptat\.github\.io|claude\.ai\/(code\/)?artifact)\//.test(url.href);
     const page = url.protocol === location.protocol && url.host === location.host && url.pathname + url.search !== location.pathname + location.search && /(\/|\.html)$/.test(url.pathname);
     if (!family && !page) return href;
     if (!chosen && !family && !always) return href;
