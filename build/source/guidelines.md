@@ -1,0 +1,214 @@
+## About ASH {#about Brand}
+Who ASH is, what it does, and how the four platforms belong to it.
+
+### Who we are
+ASH is short for **Advanced Surveillance Hub**. It brings geospatial data, advanced analysis and operational decisions together in one connected ecosystem, from the road down to below the seabed. ASH is part of AFED Digital.
+
+- **What we do.** We turn survey and field data into intelligence you can trace, and into decisions a person approves.
+- **Who we work for.** Energy and oil and gas operators, marine contractors, survey companies, engineering and EPC teams, and the fleets that use ARAH on the road.
+- **Tagline.** *Intelligence beyond the surface*
+
+### Personality
+{{personality}}
+
+### How the brand is built
+ASH is the company. The four platforms are its work: each has its own logo, its own look and its own Design Docs. The order never changes. It follows depth, from the road down.
+
+{{architecture}}
+
+- ASH and a platform never share a line as equals. ASH signs first (the header, the letterhead, the first slide); the platforms follow, side by side.
+- Don't use the ASH logo as a platform's logo, and don't list ASH as a fifth platform.
+- Colours, logos and screens of a platform come from that platform's Design Docs. These docs are for ASH, the company.
+
+## Logo {#logo Identity}
+Three joined letters with the full name beside them. Use the files below; never redraw the logo.
+
+### The parts
+{{logo-parts}}
+
+### Clear space
+Keep a space of half the logo's height free on all four sides. No text, picture edge or other logo goes inside it.
+
+{{clear-space}}
+
+### Smallest size
+{{min-size}}
+
+### Which logo on which ground
+Pick the file for the ground. Don't put a box behind the logo to make the wrong one work.
+
+{{grounds}}
+
+### Don't
+{{misuse}}
+
+### Beside the platform logos
+The four platform logos have different shapes, so match them by eye, not by height. At these sizes they look equal: ARAH 38, AIROV 22, SeabedAI 25, Smart GeoRisk 44. Keep the proportions at any size, and keep the order.
+
+{{platform-row}}
+
+### Beside a partner's logo
+Put ASH first, then a thin line, then the partner. The gap on each side of the line is the logo's clear space. Match the partner's logo to the height of the ASH letters, by eye.
+
+{{partner}}
+
+## Colour {#colour Identity}
+Four blues and greens from the water, and five quiet grounds. Click a value to copy it.
+
+### Brand colours
+{{brand-colours}}
+
+### Grounds and text
+{{neutral-colours}}
+
+### How much of each
+White and Daylight do most of the work. Signature Blue is the colour people should remember. Sea Blue, Electric Cyan and Aqua Teal are small accents.
+
+{{proportions}}
+
+### Text on colour
+Text needs a contrast of at least 4.5 to 1, or 3 to 1 for headlines of 24px (18pt) and up. These pairs pass.
+
+{{pairs}}
+
+### Rules
+- Covers and signs are Signature Blue with white text. Buttons on the website are Sea Blue with white text.
+- Electric Cyan and Aqua Teal belong on dark grounds. On white they are too pale for text.
+- Green, amber and red mean a status in the platforms. Don't use them as ASH's colours.
+- No gradients in the logo, in text or on buttons.
+
+### In print
+The CMYK values are for coated paper (FOGRA39). Signature Blue and Electric Cyan are brighter on a screen than ink can be, so ask the printer for a proof. Set small text in 100% black, not in Ink. For signs and large runs, a spot colour matches better: **the Pantone numbers still have to be chosen from a swatch book.**
+
+## Typography {#typography Identity}
+One family, Archivo, for everything ASH writes. It is free for print, screen and office use.
+
+### Archivo
+{{type-family}}
+
+### Styles
+{{type-styles}}
+
+### Rules
+- Headlines are SemiBold at a width of 112%. The wider letters echo the logo. Everything else is at the normal width.
+- Use sentence case: *Four platforms, one view*, not *Four Platforms, One View*. Capitals are for ASH, ARAH and AIROV only.
+- Set text flush left. Keep a line to about 65 characters.
+- Two weights on a page are enough: SemiBold to lead, Regular to read.
+
+### When Archivo isn't there
+In Word, PowerPoint, Google Docs and email, install Archivo from Google Fonts first. Where that isn't possible, use **Arial**. Don't pick another font by eye.
+
+### JetBrains Mono
+Only for measurements in a drawing, such as a depth or a time on a map. Never for headlines or text.
+
+## Graphics {#graphics Identity}
+ASH shows one picture: the ground, cut open. Everything else is taken from it.
+
+### The block
+One block of ground with the four platforms at their own depth: ARAH on the land, AIROV on the water, SeabedAI on the seabed and Smart GeoRisk below it. It is the first picture people see on the website, on a cover or on a stand.
+
+{{block}}
+
+- Show it whole, with its shadow, on Daylight or on Night. Give it room and let nothing touch it.
+- Always from this angle. Don't flip it, tilt it or change its colours.
+- One block to a page. On the website it moves; anywhere else it is a still.
+- The symbols on it are optional. If you use them, use all four.
+
+### Close-ups
+When the block is too much, use one detail. Each depth has its own.
+
+{{details}}
+
+### Depth lines
+The layers on the cut face, as a flat pattern. Use it large, on Signature Blue or Night, running off the edge. Text stays clear of the busiest part.
+
+{{depth-lines}}
+
+### Survey grid
+Thin lines, a small cross where they meet, and coordinates off the coast of Terengganu. It stays so pale that you notice it last. Use it behind a cover or a hero, never behind body text.
+
+{{survey-grid}}
+
+### Icons
+Line icons from [Lucide](https://lucide.dev), 24px grid, 2px line, round ends. One colour, the same as the text beside them.
+
+{{icons}}
+
+### Photographs
+There are none in the identity yet. If you need one, show real work: vessels, survey teams, roads and control rooms, in daylight and without filters. No stock handshakes, no glowing globes.
+
+## Writing {#writing Identity}
+ASH sounds like a good survey report: clear, calm and exact.
+
+### Voice
+{{voice}}
+
+### Names
+| Write | Not |
+| --- | --- |
+| ASH, or Advanced Surveillance Hub | Ash, A.S.H., ASH Gateway |
+| ARAH | Arah |
+| AIROV | Airov, AiROV |
+| SeabedAI | Seabed AI, SeaBedAI |
+| Smart GeoRisk | SGR, SmartGeoRisk, Smart Georisk |
+
+- Write the full name once, then ASH: *ASH, the Advanced Surveillance Hub, …*
+- List the platforms in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk.
+- `sgr` is for file names only.
+
+### Contact details
+Write them like this, everywhere.
+
+{{contact}}
+
+## Stationery {#stationery Applications}
+Quiet, white and well spaced. The logo leads and Signature Blue is the only strong colour.
+
+### Business card
+{{card}}
+
+- 90 × 54 mm, 350 gsm or heavier, uncoated or soft-touch. Add 3 mm of bleed.
+- Margins 7 mm. The logo is 8 mm tall. Name 10 pt SemiBold; the rest 7 pt Regular.
+
+### Letterhead
+{{letterhead}}
+
+- A4, margins 25 mm on the left, 20 mm on the right. The logo is 11 mm tall.
+- Text in Archivo Regular 10 pt with 15 pt between lines. The address stands at the foot, 7.5 pt.
+
+### Email signature
+{{signature}}
+
+- Live text, not a picture, with the logo as the only image (32px tall). No quote, no banner, no second logo.
+
+## Presentations {#presentations Applications}
+A widescreen slide, 16 to 9. One idea on each slide, and room around it.
+
+### The slides
+{{slides}}
+
+### Rules
+- The logo stands top left on the first and the last slide, and nowhere between.
+- Titles say the point: *Fewer days offshore*, not *Benefits*. 32 to 40 pt, two lines at most.
+- Text is 18 pt or more. If it doesn't fit, it is two slides.
+- Dark slides open, divide and close. Content slides are white.
+- A platform's own deck follows that platform's Design Docs, with ASH on the last slide.
+
+## Website and social {#website Applications}
+The website is where most people meet ASH first.
+
+### The website
+{{website}}
+
+- Every page has the same header, menus and footer, with the ASH logo top left.
+- The home page opens on the block and the tagline. Then the four platforms, two by two.
+- A platform's page opens with the picture and colours of that platform's own login page. Below it, the page is ASH's again.
+- The main button is a pill in Sea Blue. One to a view.
+- Every page works by day and at night. The website always opens by day, and a visitor's choice holds for that visit.
+- *Explore* on a platform's page opens that platform's login page in a new tab. The login pages always open at night.
+
+### Social profiles
+{{social}}
+
+- Profile picture: the letters, never the full logo. The circle cuts nothing off.
+- Posts carry one message, one picture and the letters in a corner.

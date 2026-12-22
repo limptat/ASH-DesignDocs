@@ -1,30 +1,11 @@
 {
   const root = document.documentElement;
-  const KEY = 'ash.colorMode';
-  const THEME_COLOR = { dark: '#020A1C', light: '#EAF2F5' };
   const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
-  /* ── Colour mode (same attribute and storage key as the ASH app) ── */
-  const mode = () => (root.dataset.colorMode === 'light' ? 'light' : 'dark');
-  function syncMode() {
-    const m = mode();
-    $$('[data-set-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setMode === m)));
-    const meta = $('meta[name="theme-color"]');
-    if (meta) meta.content = THEME_COLOR[m];
-  }
-  function setMode(m) {
-    if (m === mode()) return;
-    root.classList.add('mode-switching');
-    root.dataset.colorMode = m;
-    try { localStorage.setItem(KEY, m); } catch (e) {}
-    syncMode();
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('mode-switching')));
-  }
-  window.addEventListener('storage', (e) => {
-    if (e.key === KEY && e.newValue) { root.dataset.colorMode = e.newValue === 'light' ? 'light' : 'dark'; syncMode(); }
-  });
+  /* ── Colour mode ── js/color-mode.js does all of it: build_docs.py puts that script in the <head> of this page,
+        so the docs keep, carry and switch the mode the same way as every other page of the ASH family. */
 
   /* ── Copy ── */
   const outlet = $('.toast-outlet');
@@ -84,12 +65,11 @@
       }
     } catch (e) {}
     const kit = JSON.parse($('#kit-data').textContent);
-    const enc = new TextEncoder();
-    const entries = Object.entries(kit.texts).map(([name, text]) => ({ name: kit.root + name, data: enc.encode(text) }));
-    for (const f of kit.files) {
-      const res = await fetch(f);
+    const entries = [];
+    for (const [file, name] of kit.files) {
+      const res = await fetch(file);
       if (!res.ok) throw { code: 'fetch' };
-      entries.push({ name: kit.root + f, data: new Uint8Array(await res.arrayBuffer()) });
+      entries.push({ name: kit.root + name, data: new Uint8Array(await res.arrayBuffer()) });
     }
     return zipStore(entries);
   }
@@ -141,12 +121,6 @@
       hideDownloads(); toast('Downloads aren’t available here: use Open instead');
     }
   });
-
-  /* ── Build with Claude: once the site is online, show its own llms.txt address ── */
-  if (!viewer() && /^https?:$/.test(location.protocol)) {
-    const llms = new URL('llms.txt', location.href).href;
-    $$('[data-llms-url]').forEach((el) => { el.textContent = llms; });
-  }
 
   /* ── Pages: one per hash ── */
   const pages = $$('[data-page]');
@@ -213,7 +187,7 @@
     return DATA.map((d) => {
       const t = d.t.toLowerCase(), s = (d.s + ' ' + d.k).toLowerCase();
       if (!words.every((w) => t.includes(w) || s.includes(w))) return null;
-      const score = (t === q ? 8 : 0) + (t.startsWith(q) ? 4 : 0) + (t.includes(q) ? 2 : 0) + (t.replace(/^--color-|^--/, '').startsWith(q) ? 3 : 0);
+      const score = (t === q ? 8 : 0) + (t.startsWith(q) ? 4 : 0) + (t.includes(q) ? 2 : 0) ;
       return { d, score };
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 30).map((x) => x.d);
   }
@@ -259,84 +233,12 @@
   document.addEventListener('click', (e) => {
     const t = e.target;
     const b = t.closest('[data-set-mode]');
-    if (b) { setMode(b.dataset.setMode); return; }
+    if (b) return;   // color-mode.js
     if (t.closest('[data-open-search]')) { openSearch(); return; }
     if (t.closest('.menu-btn')) { openNav(); return; }
     if (t.closest('[data-close-nav]')) { closeNav(); menuBtn.focus(); return; }
     const c = t.closest('[data-copy]');
     if (c) { copy(c.dataset.copy, c); return; }
-    const cc = t.closest('.cw-copy');
-    if (cc) {
-      const win = cc.closest('.code-window');
-      const pane = $$('.cw-pane', win).find((p) => !p.hidden);
-      const version = $$('.cw-variant', pane).find((v) => !v.hidden);
-      copy((version || pane).textContent, cc, 'Code copied');
-      return;
-    }
-    const ct = t.closest('.cw-tabs [role="tab"]');
-    if (ct) { selectCodeTab(ct); return; }
-    /* Make the component previews respond like the real thing */
-    if (!t.closest('.ex-preview')) return;
-    const link = t.closest('a[href="#"]');
-    if (link) {
-      e.preventDefault();
-      if (link.classList.contains('nav-link')) $$('.nav-link', link.parentElement).forEach((o) => (o === link ? o.setAttribute('aria-current', 'page') : o.removeAttribute('aria-current')));
-      return;
-    }
-    const sw = t.closest('[role="switch"]');
-    if (sw) { sw.setAttribute('aria-checked', String(sw.getAttribute('aria-checked') !== 'true')); return; }
-    const tab = t.closest('[role="tab"]');
-    if (tab) { $$('[role="tab"]', tab.closest('[role="tablist"]')).forEach((o) => o.setAttribute('aria-selected', String(o === tab))); return; }
-    const chip = t.closest('.user-chip');
-    if (chip) {
-      const open = chip.getAttribute('aria-expanded') !== 'true';
-      chip.setAttribute('aria-expanded', String(open));
-      const menu = document.getElementById(chip.getAttribute('aria-controls') || '');
-      if (menu && menu.closest('.ex-preview')) menu.hidden = !open;   // the Profile dropdown example opens and closes its menu
-      return;
-    }
-    const pressed = t.closest('[aria-pressed]');
-    if (pressed) pressed.setAttribute('aria-pressed', String(pressed.getAttribute('aria-pressed') !== 'true'));
   });
-  $$('.ex-preview form').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()));
-
-  /* ── Code window tabs ── */
-  function selectCodeTab(tab) {
-    const list = tab.closest('[role="tablist"]'), win = tab.closest('.code-window');
-    $$('[role="tab"]', list).forEach((o) => {
-      const on = o === tab;
-      o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1;
-      const pane = document.getElementById(o.getAttribute('aria-controls'));
-      if (pane) pane.hidden = !on;
-    });
-    const picker = $('[data-fw-select]', win);
-    if (picker) picker.hidden = document.getElementById(picker.dataset.pane).hidden;   // the menu only applies to the markup tab
-    return win;
-  }
-  document.addEventListener('keydown', (e) => {
-    const tab = e.target.closest && e.target.closest('.cw-tabs [role="tab"]');
-    if (!tab || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-    const tabs = $$('[role="tab"]', tab.parentElement);
-    const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-    selectCodeTab(next); next.focus(); e.preventDefault();
-  });
-
-  /* ── Framework picker: one choice for every code example, remembered ── */
-  const FW_KEY = 'ash.docs.framework';
-  function setFramework(fw, save) {
-    if (!$(`.cw-variant[data-fw="${fw}"]`)) fw = 'html';
-    $$('[data-fw-select]').forEach((s) => { s.value = fw; });
-    $$('.cw-variant').forEach((v) => { v.hidden = v.dataset.fw !== fw; });
-    if (save) { try { localStorage.setItem(FW_KEY, fw); } catch (e) {} }
-  }
-  document.addEventListener('change', (e) => {
-    const s = e.target.closest && e.target.closest('[data-fw-select]');
-    if (s) { setFramework(s.value, true); toast('Showing code for ' + s.options[s.selectedIndex].text); }
-  });
-  let savedFw = null;
-  try { savedFw = localStorage.getItem(FW_KEY); } catch (e) {}
-  setFramework(savedFw || 'html', false);
-
-  syncMode();
   show(location.hash.slice(1), false);
 }

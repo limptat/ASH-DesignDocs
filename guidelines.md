@@ -1,103 +1,243 @@
-# ASH guidelines
+# ASH corporate identity
 
-ASH, the Advanced Surveillance Hub, is the parent brand of ARAH, AIROV, SeabedAI and Smart GeoRisk. Its website has a home page and a page for each product, which leads to that product's login page.
+The corporate identity of ASH: how the company looks and sounds, on paper, on screen and on a slide.
 
 - **Name:** ASH, the Advanced Surveillance Hub
-- **Tagline:** From maps to spatial intelligence
-- **Products:** ARAH, AIROV, SeabedAI and Smart GeoRisk, always in order of depth
-- **Look:** One block of ground, cut from the road down to below the seabed. Each depth belongs to a product and is drawn in the style of its login page
+- **Tagline:** Intelligence beyond the surface
 - **Personality:** Clear, calm, precise, dependable
-- **Modes:** Light and dark, on every page. Light is the default; the two deepest grounds and the footer are always dark
+- **Colours:** Signature Blue leads, with Sea Blue, Electric Cyan and Aqua Teal
+- **Typeface:** Archivo
+- **Contact:** hi@ash.io
 
-## Products
+The Design Docs of the four platforms:
 
-- Always list the products in order of depth: **ARAH** on the road, **AIROV** in the water, **SeabedAI** on the seabed, **Smart GeoRisk** below it.
-- Write the names exactly like that: ARAH and AIROV in capitals, SeabedAI as one word, Smart GeoRisk as two. Don't shorten Smart GeoRisk to SGR on screen; `sgr` is for file names and code.
-- The line beside a product's logo is the first sentence of its login page, word for word, with its full stop, always on two rows. When the login page changes, change it here too.
-- ASH and a product never share a line as equals: ASH is the parent, so its logo sits in the header, at the top of every page.
-- Each product has its own page on the website, and its own login page, accounts, colour mode and design docs. ASH doesn't sign anyone in: the button on a product's page, *Sign in to* and its name, leads to its login page.
-- All five brands share Signature Blue, Sea Blue, Electric Cyan and Aqua Teal, the two typefaces, the status colours and the component classes. Each has its own surfaces and its own login graphic.
+- ARAH: https://claude.ai/artifact/79FxuhRQQEmoEjo1Zr1fVH
+- AIROV: https://claude.ai/artifact/Vntz3W8HJbRuU3WrD8CQJq
+- SeabedAI: https://claude.ai/artifact/NayLEBr7x5KTgUX1mfWRFR
+- Smart GeoRisk: https://claude.ai/artifact/Sf42pTRpzm11b7ZXMoMoCf
 
-## Colour
+## About ASH
+Who ASH is, what it does, and how the four platforms belong to it.
 
-- Every page has a light and a dark mode; light is the default. Both swap the same tokens under `data-color-mode` on `<html>`, so never write a separate colour for one mode into a component. The two deepest grounds and the footer keep `data-color-mode="dark"` in both modes.
-- Token names describe a **role**, not a hue: `color-ice` is the text colour (deep navy in light mode, near-white in dark), `color-abyss` is the page (a pale daylight sky in light, an evening sky in dark).
-- Grounds, from back to front: `color-abyss` page → `color-trench` panels and dialogs → `color-hull` menus, toasts and raised controls.
-- **The four depths** are `color-road`, `color-water`, `color-seabed` and `color-subsurface`. They get darker from top to bottom. The road and the water follow the page's mode; the seabed and the subsurface are the same dark ground in both. Use them only for the depth they name, in that order, never as general surfaces.
-- Text on the seabed and the subsurface is white, and logos are reversed.
-- Text is `color-ice`. Secondary text is `color-ice` at reduced opacity: 70% for supporting lines, 60–65% for paragraphs, 50–55% for metadata. In light mode, use 72% or more for anything under 24px so it stays at least 4.5:1. On a product header, use its own soft text colour.
-- Hairlines and tints are `color-ice` at low opacity, never a grey: 7% panel borders, 8–10% control borders, 14% field borders; 3–6% fills on quiet buttons, 10% when pressed.
-- One primary action per view, in `color-sea` with a white label.
-- The logo's colours are the brand: **Sea Blue** (`color-sea`) letters with a **Signature Blue** (`color-signature`) descriptor by day, **Electric Cyan** (`#00CCFF`) letters with a near-white descriptor at night.
-- **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours never show a status.
-- Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
-- Status pills put the status colour on a 10% tint of itself with a 30% border (`.pill-live`, `.pill-warn`, `.pill-alert`, `.pill-info`).
-- Tables never alternate row colours: rows are split by a hairline, and only hover and the selected row get a tint.
+### Who we are
+ASH is short for **Advanced Surveillance Hub**. It brings geospatial data, advanced analysis and operational decisions together in one connected ecosystem, from the road down to below the seabed. ASH is part of AFED Digital.
 
-## Type
+- **What we do.** We turn survey and field data into intelligence you can trace, and into decisions a person approves.
+- **Who we work for.** Energy and oil and gas operators, marine contractors, survey companies, engineering and EPC teams, and the fleets that use ARAH on the road.
+- **Tagline.** *Intelligence beyond the surface*
 
-- Two families, the same as every product: **Archivo** (`--font-sans`) for everything, **JetBrains Mono** (`--font-mono`) for machine values: IDs, keys, coordinates, depths, distances and times. Both are variable fonts in `fonts/`.
-- Archivo's width axis echoes the wide ASH letters: set `type-display` at `font-stretch: 125%`, `type-page-title` and `type-brand-title` at 112%. Everything else stays at 100%.
-- Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
-- Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
-- The home page has one headline, in the hero: 40px on a phone to 72px on a large screen, at `font-stretch: 112%`. A product page has none at the top: the product's logo is its title.
-- UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. In a product header, the line about the product scales with the window, from 20px on a phone to 24px on a large screen. Paragraphs of explanation take line height 1.625.
-- A note (information that isn't an action) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
-- Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
-- Dates always carry the year: *22 Dec 2026, 10:40*. Times are 24-hour.
+### Personality
+- **Clear.** We say what a thing does before we say how it works.
+- **Calm.** Big risks, quiet voice. Room on the page, no noise.
+- **Precise.** A number has a unit and a source. A line means something.
+- **Dependable.** We show our evidence, and a person has the last word.
 
-## Space, size and shape
+### How the brand is built
+ASH is the company. The four platforms are its work: each has its own logo, its own look and its own Design Docs. The order never changes. It follows depth, from the road down.
 
-- Everything sits on a 4px grid (the `space-*` tokens are Tailwind's steps).
-- From 1024px wide the hero fills the window, with the words on the left and the block on the right; below that the block goes under the words. In a product header the graphic is on the left and the words on the right, and below 1024px the graphic goes above the words. A product header is never under 448px tall, so its graphic still shows on a phone held sideways.
-- Page gutters grow with the window: 20px on phones, 40px from 640px, 56px from 1024px, 80px from 1280px.
-- Controls share fixed heights: `size-control` 40px for buttons, fields, value boxes and tabs; `size-control-sm` 32px in dense toolbars; `size-control-lg` 48px for the one main action of a form or an empty state.
-- Panels pad `space-5`; dialogs `space-6`.
-- Corners grow with the size of the surface: `radius-md` small controls and tooltips, `radius-lg` buttons and fields, `radius-xl` menus and toasts, `radius-2xl` panels and dialogs, `radius-full` pills, toggles, avatars and dots. The site header is a pill. Product headers have no corners: they run from edge to edge.
-- The layout works from 320px wide, upright and sideways, in Chrome, Safari and Firefox. On touch screens text fields are 16px, or Safari on iPhone zooms the page in, and small links and switches take a tap up to 8px around them.
-
-## Surfaces and elevation
-
-- On a product header, depth is the ground itself: no panels, borders or shadows. It ends in a soft wave, not a line.
-- The site header is one see-through pill with a blur, so the page shows behind it. Over dark ground it takes the dark colours.
-- On other pages in dark mode, depth comes from the three grounds and hairlines, not shadows. Panels have a 7% `color-ice` border and no shadow.
-- Only floating layers cast shadows: `shadow-tip`, `shadow-menu`, `shadow-toast`, `shadow-dialog`. In light mode panels get the faint `shadow-panel`.
-- Dialogs dim the page with a 4px blur (deep navy at 72% in dark mode, 32% in light).
-- Toasts and a sticky header are slightly translucent (`color-hull` at 95%, `color-abyss` at 85%) with a backdrop blur.
-
-## States
-
-- **Focus**: every interactive element shows a solid 2px `color-electric` outline with a 2px offset on keyboard focus (`:focus-visible`). Fields show focus with a `color-electric` border and a 4px ring at 15%.
-- **Hover**: raise the fill or text one step (`color-ice` 6% → 10% fill; 60% → 100% text). In the Products menu, a product's picture grows a little and its arrow shows. On the block, the depth you point at comes forward and the others fade. Primary buttons go to `#0A78F2` on hover and `#0560C9` when pressed.
-- **Current / selected**: full-strength text plus a 2px underline, `color-electric` in dark mode and `color-sea` in light (`.nav-link`, `.tab`).
-- **Disabled**: 50% opacity and a not-allowed cursor. A disabled button shows no tooltip.
-- **Invalid**: `color-alert` border and ring, with the message in words below the field.
-- **On / off**: `.toggle` turns `color-ok` with the knob on the right.
+- ASH and a platform never share a line as equals. ASH signs first (the header, the letterhead, the first slide); the platforms follow, side by side.
+- Don't use the ASH logo as a platform's logo, and don't list ASH as a fifth platform.
+- Colours, logos and screens of a platform come from that platform's Design Docs. These docs are for ASH, the company.
 
 ## Logo
+Three joined letters with the full name beside them. Use the files below; never redraw the logo.
 
-- Use the files on this page; never redraw or recolour them yourself. On white and light grounds use the colour logo `ash-logo` (Sea Blue letters, Signature Blue descriptor); on Signature Blue and dark grounds the reversed one, `ash-logo-reversed` (Electric Cyan letters, near-white descriptor).
-- The logo is one piece: the three joined letters with *Advanced Surveillance Hub* beside them in three lines. On the website it is 27px tall in the header (22px on tablets, 19px on phones) and 40px in the footer. Under 32px the descriptor gets hard to read, so give the logo more room wherever you can.
-- Smaller than that, use the letters alone (`ash-letters`, `ash-letters-reversed`): in these docs' top bar, for example.
-- Use the one-colour logos only where colour isn't possible: `ash-logo-black` on light grounds, `ash-logo-white` on dark grounds and photos.
-- **To confirm:** ASH has no symbol of its own yet, so the app icon and the favicon use the letters. Replace the `ash-icon` files and `favicon.svg` when there is one.
-- Don't add a circle or rounded corners to the `ash-icon` files; the app store, the OS or the avatar slot applies its own shape.
-- Every ASH file comes as SVG (for screens and code) and PNG (for documents, slides and places that don't take SVG).
-- Swap logos with the mode by placing both and toggling with `.logo-for-dark` / `.logo-for-light`.
-- **Product logos** have different shapes, so match them by eye, not by height: ARAH 38px, AIROV 22px, SeabedAI 25px and Smart GeoRisk 44px look the same size. A product header shows them at 170% of that (125% below 1024px), the Products menu at 95%. Keep these proportions at any size.
+### The parts
+- **The letters:** Sea Blue by day, Electric Cyan at night
+- **The full name:** Signature Blue by day, near-white at night
 
-## Login graphics
+### Clear space
+Keep a space of half the logo's height free on all four sides. No text, picture edge or other logo goes inside it.
 
-- The header of each product page shows the graphic behind the headline of that product's login page. Use the product's own drawing, colours and movement; never redraw it or make up a new one for ASH.
-- ARAH and AIROV follow the light and dark switch. SeabedAI and Smart GeoRisk always use their night colours.
-- Only the crop changes. From 1024px wide the graphic is on the left and fades out before the logo; on smaller screens it fills the header and fades out above the words. What moves stays inside the clear part.
-- The block on the home page brings the four together in 3D: ARAH's city on the land, AIROV's contours on the water, SeabedAI's sand on the seabed and Smart GeoRisk's relief on the cut face. Each depth carries its product's symbol, which links to that product's page.
-- The graphics carry no information that isn't in words too, so they are hidden from screen readers. With reduced motion they hold still.
-- The graphics belong on the website. The cover of these docs is plain.
+### Smallest size
+- **Full logo:** 32px, 8 mm. Under this the full name is hard to read.
+- **Letters alone:** 12px, 3 mm.
+- One exception: in the header of the website the full logo is 27px tall, and 19px on phones.
 
-## Iconography
+### Which logo on which ground
+Pick the file for the ground. Don't put a box behind the logo to make the wrong one work.
 
-- Line icons on a 24px grid, 2px stroke, round caps and joins, no fill, drawn inline as SVG with `stroke="currentColor"` so they take the text colour. They come from Lucide (lucide.dev, ISC License): take any new icon from Lucide, so it matches.
-- Default size 16px (`size-4`) beside 13–14px text, 20px (`size-5`) beside 16px text and in large buttons. A confirmation tick uses a 2.5px stroke.
-- Icon-only buttons always have an `aria-label` and a tooltip with the same words (`data-tip`).
-- In the Products menu a product shows an arrow on hover and focus: it leads to another page. Buttons that act in place take no arrow.
+- **White and Daylight:** the colour logo (`ash-logo`)
+- **Signature Blue:** the reversed logo (`ash-logo-reversed`)
+- **Night:** the reversed logo (`ash-logo-reversed`)
+- **Sea Blue, or any other colour:** the white logo (`ash-logo-white`)
+- **One colour, light ground:** the black logo (`ash-logo-black`)
+- **A dark picture:** the white logo, on a calm part (`ash-logo-white`)
+
+### Don't
+- Stretch or squeeze it
+- Change its colours
+- Use the colour logo on a dark ground
+- Add a shadow, an outline or a glow
+- Turn it
+- Put it on a busy picture
+
+### Beside the platform logos
+The four platform logos have different shapes, so match them by eye, not by height. At these sizes they look equal: ARAH 38, AIROV 22, SeabedAI 25, Smart GeoRisk 44. Keep the proportions at any size, and keep the order.
+
+### Beside a partner's logo
+Put ASH first, then a thin line, then the partner. The gap on each side of the line is the logo's clear space. Match the partner's logo to the height of the ASH letters, by eye.
+
+## Colour
+Four blues and greens from the water, and five quiet grounds.
+
+### Brand colours
+- **Signature Blue**: #00338F · CMYK 99 85 0 5. The full name in the logo, covers and signs. The colour of ASH.
+- **Sea Blue**: #026BE3 · CMYK 82 57 0 0. The letters of the logo by day. Buttons, links and small accents.
+- **Electric Cyan**: #00CCFF · CMYK 63 2 4 0. The letters of the logo at night. Lines and light on dark grounds.
+- **Aqua Teal**: #45D6C5 · CMYK 56 0 33 0. A second accent in charts and drawings, on dark grounds.
+- **White**: #FFFFFF · CMYK 0 0 0 0. Paper, slides and sections of the website.
+- **Daylight**: #F4F8FA · CMYK 5 3 3 0. The light ground: the website by day, behind the block.
+- **Haze**: #E6F1F8 · CMYK 10 5 5 0. One step deeper, for a panel on white or Daylight.
+- **Ink**: #0A1A25 · CMYK 89 61 40 88. All text on light grounds.
+- **Night**: #020A1C · CMYK 91 72 33 93. The dark ground: the website at night, dark slides.
+
+### How much of each
+White and Daylight do most of the work. Signature Blue is the colour people should remember. Sea Blue, Electric Cyan and Aqua Teal are small accents.
+
+- White and Daylight: 60%
+- Signature Blue: 20%
+- Ink and Night: 12%
+- Sea Blue: 4%
+- Electric Cyan: 2.5%
+- Aqua Teal: 1.5%
+
+### Text on colour
+Text needs a contrast of at least 4.5 to 1, or 3 to 1 for headlines of 24px (18pt) and up. These pairs pass.
+
+- Ink on White: 17.7 to 1
+- Signature Blue on White: 11.2 to 1
+- Sea Blue on White: 5.0 to 1
+- White on Signature Blue: 11.2 to 1
+- White on Sea Blue: 5.0 to 1
+- White on Night: 19.8 to 1
+- Electric Cyan on Night: 10.4 to 1
+- Electric Cyan on Signature Blue: 5.9 to 1
+- Aqua Teal on Night: 11.0 to 1
+
+### Rules
+- Covers and signs are Signature Blue with white text. Buttons on the website are Sea Blue with white text.
+- Electric Cyan and Aqua Teal belong on dark grounds. On white they are too pale for text.
+- Green, amber and red mean a status in the platforms. Don't use them as ASH's colours.
+- No gradients in the logo, in text or on buttons.
+
+### In print
+The CMYK values are for coated paper (FOGRA39). Signature Blue and Electric Cyan are brighter on a screen than ink can be, so ask the printer for a proof. Set small text in 100% black, not in Ink. For signs and large runs, a spot colour matches better: **the Pantone numbers still have to be chosen from a swatch book.**
+
+## Typography
+One family, Archivo, for everything ASH writes. It is free for print, screen and office use.
+
+### Archivo
+Regular for reading, Medium for labels and captions, SemiBold for headlines, names and buttons. From Google Fonts: https://fonts.google.com/specimen/Archivo
+
+### Styles
+- **Headline:** SemiBold, width 112%, spacing −2%. Screen 32 to 48px, 72px on the home page, print 24 pt and up, line height 100 to 106%
+- **Heading:** SemiBold. Screen 20 to 24px, print 12 to 14 pt, line height 130%
+- **Lead:** Regular. Screen 18px, print 11 pt, line height 155%
+- **Text:** Regular. Screen 16px, print 9 to 10 pt, line height 150%
+- **Caption:** Medium. Screen 13px, print 7 pt, line height 140%
+
+### Rules
+- Headlines are SemiBold at a width of 112%. The wider letters echo the logo. Everything else is at the normal width.
+- Use sentence case: *Four platforms, one view*, not *Four Platforms, One View*. Capitals are for ASH, ARAH and AIROV only.
+- Set text flush left. Keep a line to about 65 characters.
+- Two weights on a page are enough: SemiBold to lead, Regular to read.
+
+### When Archivo isn't there
+In Word, PowerPoint, Google Docs and email, install Archivo from Google Fonts first. Where that isn't possible, use **Arial**. Don't pick another font by eye.
+
+### JetBrains Mono
+Only for measurements in a drawing, such as a depth or a time on a map. Never for headlines or text.
+
+## Graphics
+ASH shows one picture: the ground, cut open. Everything else is taken from it.
+
+### The block
+One block of ground with the four platforms at their own depth: ARAH on the land, AIROV on the water, SeabedAI on the seabed and Smart GeoRisk below it. It is the first picture people see on the website, on a cover or on a stand.
+
+- Show it whole, with its shadow, on Daylight or on Night. Give it room and let nothing touch it.
+- Always from this angle. Don't flip it, tilt it or change its colours.
+- One block to a page. On the website it moves; anywhere else it is a still.
+- The symbols on it are optional. If you use them, use all four.
+
+### Close-ups
+When the block is too much, use one detail. Each depth has its own.
+
+### Depth lines
+The layers on the cut face, as a flat pattern. Use it large, on Signature Blue or Night, running off the edge. Text stays clear of the busiest part.
+
+### Survey grid
+Thin lines, a small cross where they meet, and coordinates off the coast of Terengganu. It stays so pale that you notice it last. Use it behind a cover or a hero, never behind body text.
+
+### Icons
+Line icons from [Lucide](https://lucide.dev), 24px grid, 2px line, round ends. One colour, the same as the text beside them.
+
+### Photographs
+There are none in the identity yet. If you need one, show real work: vessels, survey teams, roads and control rooms, in daylight and without filters. No stock handshakes, no glowing globes.
+
+## Writing
+ASH sounds like a good survey report: clear, calm and exact.
+
+### Voice
+- **Clear.** *See every delay while there is still time to act*, not *Unlock next-generation mobility synergies*
+- **Calm.** *Fewer specialist-days offshore*, not *The revolution in offshore is here!*
+- **Precise.** *Water depth 62 m, surveyed 14 November 2026*, not *Quite deep water, recently checked*
+- **Dependable.** *AI proposes, specialists approve*, not *Fully automated decisions you can trust*
+- British spelling, sentence case, the active voice. Short sentences, one idea in each. No exclamation marks, no superlatives, no buzzwords.
+
+### Names
+| Write | Not |
+| --- | --- |
+| ASH, or Advanced Surveillance Hub | Ash, A.S.H., ASH Gateway |
+| ARAH | Arah |
+| AIROV | Airov, AiROV |
+| SeabedAI | Seabed AI, SeaBedAI |
+| Smart GeoRisk | SGR, SmartGeoRisk, Smart Georisk |
+
+- Write the full name once, then ASH: *ASH, the Advanced Surveillance Hub, …*
+- List the platforms in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk.
+- `sgr` is for file names only.
+
+### Contact details
+Write them like this, everywhere.
+
+Advanced Surveillance Hub, Level G, CoPlace 8, Jalan Usahawan, 63000 Cyberjaya, Selangor, hi@ash.io
+
+## Stationery
+Quiet, white and well spaced. The logo leads and Signature Blue is the only strong colour.
+
+### Business card
+- 90 × 54 mm, 350 gsm or heavier, uncoated or soft-touch. Add 3 mm of bleed.
+- Margins 7 mm. The logo is 8 mm tall. Name 10 pt SemiBold; the rest 7 pt Regular.
+
+### Letterhead
+- A4, margins 25 mm on the left, 20 mm on the right. The logo is 11 mm tall.
+- Text in Archivo Regular 10 pt with 15 pt between lines. The address stands at the foot, 7.5 pt.
+
+### Email signature
+- Live text, not a picture, with the logo as the only image (32px tall). No quote, no banner, no second logo.
+
+## Presentations
+A widescreen slide, 16 to 9. One idea on each slide, and room around it.
+
+### Rules
+- The logo stands top left on the first and the last slide, and nowhere between.
+- Titles say the point: *Fewer days offshore*, not *Benefits*. 32 to 40 pt, two lines at most.
+- Text is 18 pt or more. If it doesn't fit, it is two slides.
+- Dark slides open, divide and close. Content slides are white.
+- A platform's own deck follows that platform's Design Docs, with ASH on the last slide.
+
+## Website and social
+The website is where most people meet ASH first.
+
+### The website
+- Every page has the same header, menus and footer, with the ASH logo top left.
+- The home page opens on the block and the tagline. Then the four platforms, two by two.
+- A platform's page opens with the picture and colours of that platform's own login page. Below it, the page is ASH's again.
+- The main button is a pill in Sea Blue. One to a view.
+- Every page works by day and at night. The website always opens by day, and a visitor's choice holds for that visit.
+- *Explore* on a platform's page opens that platform's login page in a new tab. The login pages always open at night.
+
+### Social profiles
+- Profile picture: the letters, never the full logo. The circle cuts nothing off.
+- Posts carry one message, one picture and the letters in a corner.

@@ -1,9 +1,9 @@
 """Make every logo file the Logo page offers, from the website's own logo SVGs, as SVG and PNG.
 
 From website/assets/img (ash-logo.svg, ash-logo-reversed.svg):
-- the letters alone, without the descriptor, for small sizes (colour and reversed)
+- the letters alone, without the full name, for small sizes (colour, reversed, black and white)
 - the logo in one colour: black and white
-- app icon / avatar: the letters centred on a transparent square, in the same four colourways as the logo
+- site icon / profile picture: the letters centred on a transparent square, in the same four colourways as the logo
   (colour, reversed, black, white). ASH has no symbol yet; when it has one, use it here.
 - favicon: the website's favicon as it is, the letters on a Signature Blue tile
 - a PNG of every ASH file (logos 1648px wide, letters 1024px wide, icons 1024 x 1024), all transparent
@@ -74,6 +74,8 @@ MADE = {
     "ash-logo-white.svg": mono(logo, MONO_WHITE),
     "ash-letters.svg": mark,
     "ash-letters-reversed.svg": mark_rev,
+    "ash-letters-black.svg": mono(mark, MONO_BLACK),
+    "ash-letters-white.svg": mono(mark, MONO_WHITE),
     "ash-icon.svg": icon(mark),
     "ash-icon-reversed.svg": icon(mark_rev),
     "ash-icon-black.svg": icon(mono(mark, MONO_BLACK)),
@@ -93,7 +95,7 @@ for base in RETIRED:
 
 # PNG of every logo file: (svg, png, width in px)
 PNG = [("ash-logo.svg", 1648), ("ash-logo-reversed.svg", 1648), ("ash-logo-black.svg", 1648), ("ash-logo-white.svg", 1648),
-       ("ash-letters.svg", 1024), ("ash-letters-reversed.svg", 1024),
+       ("ash-letters.svg", 1024), ("ash-letters-reversed.svg", 1024), ("ash-letters-black.svg", 1024), ("ash-letters-white.svg", 1024),
        ("ash-icon.svg", 1024), ("ash-icon-reversed.svg", 1024), ("ash-icon-black.svg", 1024), ("ash-icon-white.svg", 1024), ("favicon.svg", 512)]
 def svg_text(name):
     return MADE[name] if name in MADE else clean((SRC / name).read_text())
