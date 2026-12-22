@@ -1,0 +1,894 @@
+# ASH Design Kit: full reference
+
+> Design tokens, components and guidelines for building ASH screens. ASH, the Advanced Surveillance Hub, is the parent brand of ARAH, AIROV, SeabedAI and Smart GeoRisk. Its website is the gateway: one page that leads to the login page of each product.
+
+This file is for Claude and other AI coding tools: everything in ASH Design Docs as plain text. Follow the rules first; the rest is the reference.
+
+## Rules for building ASH screens
+
+- Build screens from ASH's component classes: `.band`, `.btn`, `[data-tip]`, `.toast`, `.panel`, `.tab`, `.nav-link`, `.field`, `.pill`, `.dialog`, `.mode-switch`, `.user-chip`, `.menu`, `.toggle`, `.value-box`, `.switch`, `.progress`, `.range`. Use the markup each component gives, add its variant class where it has them (for example `btn-primary`), and don't restyle the classes or rebuild them from utilities.
+- Take every colour from the ASH tokens: as Tailwind utilities (`bg-abyss`, `bg-trench`, `text-ice/70`, `border-ice/10`, `bg-sea`) or as CSS variables (`var(--color-trench)`). Never use Tailwind's default palette (`blue-500`, `gray-800`) or a hex value of your own.
+- Spacing, sizes and corners use Tailwind's standard scale on a 4px grid, as the tokens list. Controls are 40px tall (`h-10`), 32px in dense toolbars, 48px only for the one main action of an empty state.
+- Archivo (`font-sans`) for everything you read; JetBrains Mono (`font-mono`) for machine values: IDs, keys, coordinates, distances, times, counters.
+- Light mode is the default. Dark mode swaps the same tokens under `data-color-mode="dark"` on `<html>`, so never write a separate colour for one mode into a component. Load `js/color-mode.js` in the `<head>`, before the stylesheet. Put `data-color-mode="dark"` on an area that must stay dark.
+- State lives in attributes, and the styles follow them: `aria-checked` on switches, `aria-selected` on tabs, `aria-current="page"` on nav links, `aria-pressed` on toggle buttons, `aria-invalid` on fields, and `disabled`. Bind your framework's state to these attributes.
+- One primary button (`btn-primary`) per view. `btn-danger` is only for stop and delete, behind a confirmation dialog.
+- The products always go in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk. Each has its own ground (`color-road`, `color-water`, `color-seabed`, `color-subsurface`); use a depth colour only for its product. The seabed and the subsurface are dark in both modes: white text, reversed logo.
+- Match the product logos by eye, not by height: ARAH 56px, AIROV 32px, SeabedAI 36px, Smart GeoRisk 64px look the same size. The ASH logo is larger and comes first.
+- Icon-only buttons need an `aria-label` and a `data-tip` tooltip with the same words. Keep the visible focus outline on everything interactive.
+- Icons come from Lucide (lucide.dev, ISC License): inline SVG line icons on a 24px grid, 2px stroke, `stroke="currentColor"`. Take any new icon from Lucide, so it matches.
+- Write the names exactly: ASH, ARAH, AIROV, SeabedAI, Smart GeoRisk. The full name of ASH is Advanced Surveillance Hub.
+- ASH doesn't sign anyone in. Each product has its own login page; link to it.
+
+## Set up
+
+1. Download the ASH Design Kit (`ash-design-kit.zip`) and unzip it.
+2. With Tailwind CSS v4, use `tailwind/styles.css` as the main CSS file: it already imports Tailwind. Without Tailwind, link `css/ash.css` instead.
+3. Put `fonts/` and `img/` in the static folder (`public/` in most frameworks).
+4. Load `js/color-mode.js` in the `<head>`, before the stylesheet, so the page never flashes the wrong mode.
+
+## Brand
+
+- **Name:** ASH, the Advanced Surveillance Hub
+- **Tagline:** From maps to spatial intelligence
+- **Products:** ARAH, AIROV, SeabedAI and Smart GeoRisk, always in order of depth
+- **Look:** A cross-section: from the road, down through the water and the seabed, to the layers below it, with each product at the depth it works at
+- **Personality:** Clear, calm, precise, dependable
+- **Modes:** Light by default, with a dark mode
+
+## Guidelines
+
+### Products
+
+- Always list the products in order of depth: **ARAH** on the road, **AIROV** in the water, **SeabedAI** on the seabed, **Smart GeoRisk** below it.
+- Write the names exactly like that: ARAH and AIROV in capitals, SeabedAI as one word, Smart GeoRisk as two. Don't shorten Smart GeoRisk to SGR on screen; `sgr` is for file names and code.
+- ASH and a product never share a line as equals: ASH is the parent, so its logo sits at the top of the page and is the larger one.
+- Each product has its own login page, accounts, colour mode and design docs. ASH doesn't sign anyone in; it leads to the right place.
+- All five brands share Signature Blue, Sea Blue, Electric Cyan and Aqua Teal, the two typefaces, the status colours and the component classes. Each has its own surfaces and its own picture.
+
+### Colour
+
+- Light mode is the default on the ASH website. Dark mode swaps the same tokens under `data-color-mode="dark"` on `<html>`; never write a separate colour for one mode into a component.
+- Token names describe a **role**, not a hue: `color-ice` is the text colour (deep navy in light mode, near-white in dark), `color-abyss` is the page (a pale daylight sky in light, an evening sky in dark).
+- Grounds, from back to front: `color-abyss` page → `color-trench` panels and dialogs → `color-hull` menus, toasts and raised controls.
+- **The four depths** are `color-road`, `color-water`, `color-seabed` and `color-subsurface`. They get darker from top to bottom in both modes. Use them only for the depth they name, in that order, never as general surfaces.
+- The seabed and the subsurface are dark in both modes. Text on them is white, logos are reversed, and the focus outline is the bright `#00CCFF`.
+- Text is `color-ice`. Secondary text is `color-ice` at reduced opacity: 70% for supporting lines, 60–65% for paragraphs, 50–55% for metadata. In light mode, use 72% or more for anything under 24px so it stays at least 4.5:1. On a band, use its own soft text colour.
+- Hairlines and tints are `color-ice` at low opacity, never a grey: 7% panel borders, 8–10% control borders, 14% field borders; 3–6% fills on quiet buttons, 10% when pressed.
+- One primary action per view, in `color-sea` with a white label.
+- The logo's colours are the brand: **Sea Blue** (`color-sea`) letters with a **Signature Blue** (`color-signature`) descriptor by day, **Electric Cyan** (`#00CCFF`) letters with a near-white descriptor at night.
+- **System colours are not brand colours.** Status uses only the four system colours: `color-ok` (green: done, valid, approved), `color-warn` (amber: needs attention, waiting), `color-alert` (red: blocked, missing, errors, destructive) and `color-info` (indigo: information, in review), plus grey for not started and a hatched fill for unknown. The brand colours never show a status.
+- Solid state marks (`.state-done`, `.state-attention`, `.state-blocked`) use the brighter `color-*-mark` fills with a `color-on-mark` icon; the amber mark always takes an ink icon, never white.
+- Status pills put the status colour on a 10% tint of itself with a 30% border (`.pill-live`, `.pill-warn`, `.pill-alert`, `.pill-info`).
+- Tables never alternate row colours: rows are split by a hairline, and only hover and the selected row get a tint.
+
+### Type
+
+- Two families, the same as every product: **Archivo** (`--font-sans`) for everything, **JetBrains Mono** (`--font-mono`) for machine values: IDs, keys, coordinates, depths, distances and times. Both are variable fonts in `fonts/`.
+- Archivo's width axis echoes the wide ASH letters: set `type-display` at `font-stretch: 125%`, `type-page-title` and `type-brand-title` at 112%. Everything else stays at 100%.
+- Weights: 400 for reading, 500 for labels and navigation, 600 for buttons and headings.
+- Headlines tighten slightly (`-0.01em`; `-0.025em` for `type-display`) and use line height 1.25 or less.
+- The gateway has no headline: the ASH logo is its title, and the picture says the rest. Use `type-display` for the headline of a page that needs one.
+- UI text is 14px (`type-body`); labels and pills 13px; metadata 12px. On the bands, the line about a product is 17px and *Sign in* 16px. Paragraphs of explanation take line height 1.625.
+- A note (information that isn't an action) starts with **Note:** and stays in the caption size and colour (`.note`; the word *Note:* in `.note-label`, medium weight).
+- Mono values are never truncated silently: wrap keys with `break-all` or truncate with a copy button next to them.
+- Dates always carry the year: *22 Dec 2026, 10:40*. Times are 24-hour.
+
+### Space, size and shape
+
+- Everything sits on a 4px grid (the `space-*` tokens are Tailwind's steps).
+- The gateway fills the window: the header takes what it needs and the four bands share the rest equally. From 1024px wide it is never shorter than 720px, like the products' login pages; a shorter window scrolls.
+- Page gutters grow with the window: 20px on phones, 40px from 640px, 56px from 1024px, 80px from 1280px.
+- Controls share fixed heights: `size-control` 40px for buttons, fields, value boxes and tabs; `size-control-sm` 32px in dense toolbars; `size-control-lg` 48px for the one main action of a form or an empty state.
+- Panels pad `space-5`; dialogs `space-6`.
+- Corners grow with the size of the surface: `radius-md` small controls and tooltips, `radius-lg` buttons and fields, `radius-xl` menus and toasts, `radius-2xl` panels and dialogs, `radius-full` pills, toggles, avatars and dots. The bands have no corners: they run from edge to edge.
+- The layout works from 360px wide.
+
+### Surfaces and elevation
+
+- On the gateway, depth is the ground itself: no panels, borders or shadows. A band ends in a soft wave, not a line.
+- On other pages in dark mode, depth comes from the three grounds and hairlines, not shadows. Panels have a 7% `color-ice` border and no shadow.
+- Only floating layers cast shadows: `shadow-tip`, `shadow-menu`, `shadow-toast`, `shadow-dialog`. In light mode panels get the faint `shadow-panel`.
+- Dialogs dim the page with a 4px blur (deep navy at 72% in dark mode, 32% in light).
+- Toasts and a sticky header are slightly translucent (`color-hull` at 95%, `color-abyss` at 85%) with a backdrop blur.
+
+### States
+
+- **Focus**: every interactive element shows a solid 2px `color-electric` outline with a 2px offset on keyboard focus (`:focus-visible`). A band shows it 8px around its logo and text. Fields show focus with a `color-electric` border and a 4px ring at 15%.
+- **Hover**: raise the fill or text one step (`color-ice` 6% → 10% fill; 60% → 100% text). A band lifts its ground one step and underlines *Sign in*. Primary buttons go to `#0A78F2` on hover and `#0560C9` when pressed.
+- **Current / selected**: full-strength text plus a 2px underline, `color-electric` in dark mode and `color-sea` in light (`.nav-link`, `.tab`).
+- **Disabled**: 50% opacity and a not-allowed cursor. A disabled button shows no tooltip.
+- **Invalid**: `color-alert` border and ring, with the message in words below the field.
+- **On / off**: `.toggle` turns `color-ok` with the knob on the right.
+
+### Logo
+
+- Use the files in `img/`; never redraw or recolour them yourself. On white and light grounds use the colour logo `ash-logo` (Sea Blue letters, Signature Blue descriptor); on Signature Blue and dark grounds the reversed one, `ash-logo-reversed` (Electric Cyan letters, near-white descriptor).
+- The logo is one piece: the three joined letters with *Advanced Surveillance Hub* beside them in three lines. On the gateway it is top left, 46px tall (36px on phones). Don't go under 32px, where the descriptor stops being readable.
+- Smaller than that, use the letters alone (`ash-letters`, `ash-letters-reversed`): in these docs' top bar, for example.
+- Use the one-colour logos only where colour isn't possible: `ash-logo-black` on light grounds, `ash-logo-white` on dark grounds and photos.
+- **To confirm:** ASH has no symbol of its own yet, so the app icon and the favicon use the letters. Replace the `ash-icon` files and `favicon.svg` when there is one.
+- Don't add a circle or rounded corners to the `ash-icon` files; the app store, the OS or the avatar slot applies its own shape.
+- Every ASH file comes as SVG (for screens and code) and PNG (for documents, slides and places that don't take SVG).
+- Swap logos with the mode by placing both and toggling with `.logo-for-dark` / `.logo-for-light`.
+- **Product logos** have different shapes, so match them by eye, not by height: ARAH 56px, AIROV 32px, SeabedAI 36px and Smart GeoRisk 64px look the same size. Keep these proportions at any size.
+
+### The picture
+
+- One continuous cross-section, on the left of the gateway. Each band shows what its product does: the road and a route to its pin (ARAH); a ship and an ROV on its cable (AIROV); a survey vehicle that finds a boulder (SeabedAI); sediment layers, a fault, a gas pocket and a borehole (Smart GeoRisk).
+- Flat shapes and lines in the brand's own blues. No outlines around filled shapes, no gradients except light (the ROV's lamp, the survey beam), no photos, no people.
+- Things cross from one band to the next on purpose: the ship floats on the water's edge, its cable reaches the ROV, the rig stands on the seabed and its borehole goes below. That is what makes four products one picture.
+- `#00CCFF` marks what a product finds or lights up. Sea Blue and white are for equipment.
+- Motion is slow and has a reason: something travels, drifts or is found. Nothing blinks or bounces, and nothing moves faster than the eye can follow. With reduced motion the picture is still.
+- The picture never carries information that isn't in words too, so it is hidden from screen readers.
+- The scenes share one box and one scale (820 × 200 units each). Keep new parts on the outer 300 units, which are all a phone shows.
+
+### Iconography
+
+- Line icons on a 24px grid, 2px stroke, round caps and joins, no fill, drawn inline as SVG with `stroke="currentColor"` so they take the text colour. They come from Lucide (lucide.dev, ISC License): take any new icon from Lucide, so it matches.
+- Default size 16px (`size-4`) beside 13–14px text, 20px (`size-5`) beside 16px text and in large buttons. A confirmation tick uses a 2.5px stroke.
+- Icon-only buttons always have an `aria-label` and a tooltip with the same words (`data-tip`).
+- *Sign in* on a band ends in an arrow: it leads somewhere else. Buttons that act in place take no arrow.
+
+## Tokens
+
+### Colour
+
+Light is the default mode on the ASH website. Names match the Tailwind v4 theme in `tailwind/styles.css`, so `--color-sea` here is `bg-sea` there. Names describe a role, so in light mode `color-ice` is the dark text colour and `color-abyss` the light page.
+
+| Token | Dark | Light | Tailwind | Use |
+| --- | --- | --- | --- | --- |
+| `--color-signature` | #00338F | #00338F | `bg-signature text-signature border-signature` | Signature Blue, shared by every ASH product: large brand moments. By day it is the seabed band, the descriptor in the ASH logo and large mono readouts on `color-trench` (11.23:1). Never text in dark mode (1.27:1 on `color-trench`). |
+| `--color-sea` | #026BE3 | #026BE3 | `bg-sea text-sea border-sea` | Sea Blue, the ASH letters by day. Fills of primary buttons (white label, 4.98:1), avatars and the pressed mode switch in light mode; the current-page underline of `.nav-link` and `.tab` in light mode; the slider fill; the route and the ROV in the gateway's picture. Not text in dark mode (2.86:1 on `color-trench`). |
+| `--color-electric` | #00CCFF | #0079A8 | `bg-electric text-electric border-electric` | Electric Cyan, the ASH letters at night. Focus outline on every control, selection, the current-page underline in dark mode, signal text, and what the picture detects or lights up. As text it reads on every surface in both modes (4.57:1 on `color-abyss` by day). On the two dark bands use the bright value, `#00CCFF`, in both modes. |
+| `--color-aqua` | #45D6C5 | #00857A | `bg-aqua text-aqua border-aqua` | Aqua Teal, an ASH brand colour shared by every product. A brand colour only: never a status. Done, approved and healthy are `color-ok`. Text reads on `color-trench` and `color-hull` in both modes (4.53:1 light); in light mode it misses 4.5:1 on `color-abyss` (4.24:1), so keep it off the page ground there. |
+| `--color-ice` | #EDF3F8 | #0A1A25 | `bg-ice text-ice border-ice` | Near-white in dark mode, deep navy in light: the text and icon colour on `color-abyss`, `color-trench` and `color-hull` (at least 11.13:1 in both modes). At low opacity it draws every hairline (7–15%) and tint (3–10%). Secondary text is this at 55–80%. |
+| `--color-abyss` | #10253A | #F4F8FA | `bg-abyss text-abyss border-abyss` | Page background: an evening sky in dark mode, a pale daylight sky in light. Lighter at night than any product's page, because ASH stands above them. Also the text colour on light fills: tooltips (on `color-ice`) and the switched-on toggle. |
+| `--color-trench` | #142C44 | #FFFFFF | `bg-trench text-trench border-trench` | Panels, dialogs and cards (`.panel`, `.dialog`). |
+| `--color-hull` | #1A3650 | #FFFFFF | `bg-hull text-hull border-hull` | Raised layers: menus, toasts, raised controls. |
+| `--color-road` | #10253A | #F4F8FA | `bg-road text-road border-road` | The first depth, **ARAH**: the sky above the road. The same value as `color-abyss`, so the header and the first band are one sky. |
+| `--color-water` | #0A2E4C | #CDEAF7 | `bg-water text-water border-water` | The second depth, **AIROV**: the water, from the surface down. |
+| `--color-seabed` | #001F5C | #00338F | `bg-seabed text-seabed border-seabed` | The third depth, **SeabedAI**: the seabed. Dark in both modes (Signature Blue by day), so it always takes white text and the reversed logo. |
+| `--color-subsurface` | #030D14 | #04111A | `bg-subsurface text-subsurface border-subsurface` | The fourth depth, **Smart GeoRisk**: the layers below the seabed. Dark in both modes, so it always takes white text and the reversed logo. |
+| `--color-ok` | #4ADE80 | #15803D | `bg-ok text-ok border-ok` | Green: done, valid, approved, live. `.pill-live`, `.callout-ok`, the switched-on `.toggle` (80% fill at night, solid by day) and the success toast's tick. A system colour: never swap in a brand colour (Aqua Teal, Sea Blue, Electric Cyan) for it. Text reads on every surface in both modes (at least 7.14:1 dark, 4.69:1 light). By day it is 4.39:1 on its own 10% pill tint over white, just under 4.5:1: kept and flagged. |
+| `--color-warn` | #FBBF24 | #B45309 | `bg-warn text-warn border-warn` | Amber: needs attention, waiting, caution (`.pill-warn`, `.callout-warn`, a figure in a summary card that needs a look). Text reads on every surface in both modes (at least 7.45:1 dark, 4.70:1 light). By day it is 4.38:1 on its own 10% pill tint over white, just under 4.5:1: kept and flagged. |
+| `--color-alert` | #F87171 | #C8323F | `bg-alert text-alert border-alert` | Red: blocked, missing, errors and destructive actions (`.btn-danger`, `.pill-alert`, `.callout-alert`, invalid fields, a summary card that needs action). Text reads on every surface in both modes (at least 4.50:1 dark, 4.93:1 light). |
+| `--color-info` | #A5B4FC | #4F46E5 | `bg-info text-info border-info` | Indigo: information and in review (`.pill-info`, `.callout-info`, the info toast's icon). A system colour, kept apart from the brand blues so information never reads as a brand moment or a selection. Text reads on every surface in both modes (at least 6.24:1 dark, 5.88:1 light). |
+| `--color-ok-mark` | #4ADE80 | #16A34A | `bg-ok-mark text-ok-mark border-ok-mark` | Solid green mark: the `.state-done` circle, the done tone of `.progress` and live dots by day. Brighter than text-safe `color-ok` by day, because it is a shape, not text: 3.30:1 on white. Its icon is `color-on-mark`. |
+| `--color-warn-mark` | #FBBF24 | #F59E0B | `bg-warn-mark text-warn-mark border-warn-mark` | Solid amber mark: the `.state-attention` circle. Its icon is always ink (`#0B1220`), never white. By day the circle itself is 2.15:1 on white, so the icon, not the fill, carries the meaning; never use it without one. |
+| `--color-alert-mark` | #F87171 | #DC2626 | `bg-alert-mark text-alert-mark border-alert-mark` | Solid red mark: the `.state-blocked` circle. 4.83:1 on white by day. Its icon is `color-on-mark`. |
+| `--color-on-mark` | #0B1220 | #FFFFFF | `bg-on-mark text-on-mark border-on-mark` | The icon on a solid green or red mark: ink at night (10.74:1 on `color-ok-mark`), white by day (3.30:1 on `color-ok-mark`, 4.83:1 on `color-alert-mark`). Amber marks always take ink. |
+| `--color-mist` | #9DB0C4 | #566A7A | `bg-mist text-mist border-mist` | Neutral metadata. Text reads on every surface in both modes (at least 5.26:1 by day, 5.59:1 at night). |
+| `--color-shade` | #000000 | rgba(10, 26, 37, 0.4) | `shadow-shade/50` | Drop-shadow colour, used through the `shadow-*` tokens. Light mode: deep navy at 40%. |
+
+### Typography
+
+`--font-sans`: "Archivo", ui-sans-serif, system-ui, sans-serif (Tailwind `font-sans`). `--font-mono`: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace (Tailwind `font-mono`).
+
+| Style | Size / line height / weight | Tailwind | Use |
+| --- | --- | --- | --- |
+| `type-display` | 2.75rem / 1.08 / 600 / -0.025em / width 125% | `text-[clamp(1.75rem,2.8vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.025em] [font-stretch:125%]` | The gateway's headline only, at font-stretch 125%. Fluid on the page: clamp(1.75rem, 2.8vw, 2.75rem); 2.75rem is its largest size. |
+| `type-page-title` | 2rem / 1.25 / 600 / -0.01em / width 112% | `text-[2rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]` | The one headline of a page or empty state, at font-stretch 112%. |
+| `type-brand-title` | 1.8rem / 1.25 / 600 / -0.01em / width 112% | `text-[1.8rem] leading-tight font-semibold tracking-[-0.01em] [font-stretch:112%]` | A product's name at the top of its login page, at font-stretch 112%. The gateway itself doesn't use it. |
+| `type-title-xl` | 20px / 28px / 600 | `text-xl font-semibold` | Heading of a main area of a page. |
+| `type-title-lg` | 18px / 28px / 600 | `text-lg font-semibold` | Dialog titles, state headings, names on cards. |
+| `type-title` | 16px / 24px / 600 | `text-base font-semibold` | `.panel-title`: panel and step headings. |
+| `type-lead` | 17px / 1.375 / 400 | `text-[0.9375rem] leading-snug sm:text-[1.0625rem]` | The line about a product on its band (`.band-about`), 15px on phones; in the band's soft text colour. |
+| `type-body-lg` | 16px / 1.625 / 400 | `text-base leading-relaxed` | Paragraph under a page title, `color-ice` at 65%. |
+| `type-body` | 14px / 20px / 400 | `text-sm` | Default UI text: fields, list rows, menu items (500), toasts. Explanatory paragraphs in panels and dialogs use line height 1.625. |
+| `type-button` | 14px / 20px / 600 | `text-sm font-semibold` | `.btn` labels; `.btn-sm` is 13px, `.btn-lg` 16px. |
+| `type-label` | 13px / 1.5 / 500 | `text-[13px] font-medium` | `.field-label`, `.pill` text, `.btn-sm` labels. |
+| `type-caption` | 12px / 16px / 400 | `text-xs` | Stat labels (`.eyebrow-stat`), definition labels in the account menu, tooltip text (500). |
+| `type-micro` | 11px / 1.5 / 500 | `text-[11px] font-medium` | Toggle labels (`.toggle`). |
+| `type-mono` | 13px / 1.5 / 400 | `font-mono text-[13px]` | Read-only values in `.value-box`: request IDs, addresses, coordinates, API keys. |
+| `type-mono-data` | 18px / 28px / 400 | `font-mono text-lg` | Large counters and readouts (people, products, requests): `color-electric` in dark mode, `color-signature` in light. |
+| `type-mono-overlay` | 11px / 1.5 / 400 | `font-mono text-[11px] sm:text-xs` | Small labels on a map or a picture: depths, distances, confidence. |
+
+### Spacing
+
+Tailwind's 4px scale (`--spacing: 0.25rem`). A token's number is the Tailwind step, with `_` for the point: `space-1_5` is `gap-1.5`, 6px.
+
+| Token | Value | Tailwind | Use |
+| --- | --- | --- | --- |
+| `--space-0_5` | 2px | `p-0.5` | Inset of the mode switch and the account button (`p-0.5`). |
+| `--space-1` | 4px | `p-1` | Value-box inset; gap between nav links. |
+| `--space-1_5` | 6px | `p-1.5` | Icon–label gap in `.btn-sm` and `.tab`; gap from a field label to its field; tooltip offset. |
+| `--space-2` | 8px | `p-2` | Icon–label gap in buttons and pills; gap between header controls on phones. |
+| `--space-2_5` | 10px | `p-2.5` | Menu-item padding and icon gap; toggle label padding. |
+| `--space-3` | 12px | `p-3` | Side padding of fields, `.btn-sm` and nav links; gap between cards and between dialog buttons. |
+| `--space-4` | 16px | `p-4` | Side padding of `.btn` and toasts; page gutter on phones; gap between form rows. |
+| `--space-5` | 20px | `p-5` | Panel padding (`.panel p-5`). |
+| `--space-6` | 24px | `p-6` | Dialog padding; `.btn-lg` side padding; page gutter from 1024px; gap above dialog buttons. |
+| `--space-8` | 32px | `p-8` | Gap between large page blocks. |
+| `--space-10` | 40px | `p-10` | Gap between page sections. |
+| `--space-12` | 48px | `p-12` | Gap from a page intro to its content (`mt-12`). |
+| `--space-14` | 56px | `p-14` | Top and bottom padding of a page section on phones (`py-14`). |
+| `--space-24` | 96px | `p-24` | Top and bottom padding of a page section from 1024px (`lg:py-24`). |
+
+### Size
+
+Fixed heights of controls and the header.
+
+| Token | Value | Tailwind | Use |
+| --- | --- | --- | --- |
+| `--size-toggle` | 24px | `h-6` | Height of `.toggle`. |
+| `--size-pill` | 28px | `h-7` | Height of `.pill`; avatars and mode-switch buttons. |
+| `--size-control-sm` | 32px | `h-8` | Height of `.btn-sm` (and width of `.btn-sm.btn-icon`). |
+| `--size-control` | 40px | `h-10` | Default height of `.btn`, `.field`, `.value-box` and `.tab`. |
+| `--size-control-lg` | 48px | `h-12` | Height of `.btn-lg`: the one main action of an empty state. |
+| `--size-header` | 64px | `h-16` | Height of a page header with navigation. The gateway's own header is open and has no bar. |
+
+### Radius
+
+Tailwind v4's radius scale, same names.
+
+| Token | Value | Tailwind | Use |
+| --- | --- | --- | --- |
+| `--radius-sm` | 4px | `rounded-sm` | Focus outline of the logo link; small inline marks. |
+| `--radius-md` | 6px | `rounded-md` | `.btn-sm`, tooltips, the role chip. |
+| `--radius-lg` | 8px | `rounded-lg` | `.btn`, `.field`, `.value-box`, `.menu-item`, `.nav-link`, the focus outline of a band. |
+| `--radius-xl` | 12px | `rounded-xl` | `.menu` and toasts. |
+| `--radius-2xl` | 16px | `rounded-2xl` | `.panel` and `.dialog`. |
+| `--radius-full` | 9999px | `rounded-full` | `.pill`, `.toggle`, `.mode-switch`, avatars, live dots. |
+
+### Shadow
+
+Only floating layers cast shadows. Shadow colour is `color-shade` at the strength each note gives.
+
+| Token | Dark | Light | Use |
+| --- | --- | --- | --- |
+| `--shadow-panel` | `none` | `0 1px 3px 0 rgba(10, 26, 37, 0.04), 0 1px 2px -1px rgba(10, 26, 37, 0.04)` | `.panel` in light mode (Tailwind `shadow-sm shadow-shade/10`). Dark mode separates panels with a hairline only. |
+| `--shadow-tip` | `0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3)` | `0 10px 15px -3px rgba(10, 26, 37, 0.12), 0 4px 6px -4px rgba(10, 26, 37, 0.12)` | Tooltips (`shadow-lg shadow-shade/30`). |
+| `--shadow-menu` | `0 25px 50px -12px rgba(0, 0, 0, 0.4)` | `0 20px 25px -5px rgba(10, 26, 37, 0.1), 0 8px 10px -6px rgba(10, 26, 37, 0.1)` | `.menu` (dark `shadow-2xl shadow-shade/40`, light `shadow-xl shadow-shade/25`). |
+| `--shadow-toast` | `0 25px 50px -12px rgba(0, 0, 0, 0.4)` | `0 25px 50px -12px rgba(10, 26, 37, 0.16)` | Toasts (`shadow-2xl shadow-shade/40`). |
+| `--shadow-dialog` | `0 25px 50px -12px rgba(0, 0, 0, 0.5)` | `0 25px 50px -12px rgba(10, 26, 37, 0.2)` | `.dialog` (`shadow-2xl shadow-shade/50`). |
+
+## Components
+
+Every component's classes are in `tailwind/styles.css` (with Tailwind) and `css/ash.css` (without).
+
+### Product band
+
+One product as one full-width link: its logo, one line about it and Sign in. The gateway is four bands, stacked in order of depth.
+
+#### When to use
+
+Only on the gateway, one per product. The order is the depth each product works at, so a new product goes where it belongs in the cross-section, not at the end. For a list of anything else, use **Panel**.
+
+#### Markup
+
+```html
+<nav class="flex flex-1 flex-col" aria-label="ASH products">
+  <a class="band band-seabed px-5 sm:px-10 lg:px-14 xl:px-20" href="…the product's login page…">
+    <!-- The wavy top edge; the first band has none -->
+    <svg class="band-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="…"/></svg>
+    <span class="band-ground"></span>
+    <!-- The picture: one .scene per band -->
+    <svg class="scene scene-fade" viewBox="0 0 820 200" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">…</svg>
+    <span class="band-body">
+      <span class="band-logo"><img src="/img/seabedai-logo-reversed.svg" alt="SeabedAI"></span>
+      <span class="band-text">
+        <span class="band-about">Seabed survey interpretation</span>
+        <span class="band-go">Sign in <svg …>…</svg></span>
+      </span>
+    </span>
+  </a>
+</nav>
+```
+
+#### Depths
+
+| Class | Product | Ground | Logo file | Logo height |
+| --- | --- | --- | --- | --- |
+| `band-road` | ARAH | `color-road` | `arah-logo` by day, `arah-logo-reversed` at night | 56px |
+| `band-water` | AIROV | `color-water` | `airov-logo` by day, `airov-logo-reversed` at night | 32px |
+| `band-seabed` | SeabedAI | `color-seabed` | `seabedai-logo-reversed` in both modes | 36px |
+| `band-subsurface` | Smart GeoRisk | `color-subsurface` | `sgr-logo-reversed` in both modes | 64px |
+
+The logos have different shapes, so each depth sets its own height in `--logo` to make them look the same size (78% of it below 1024px). Never give them all one height: AIROV, the widest, would look much bigger than the rest.
+
+#### Look
+
+The body sits on the right, 500px wide from 1024px, so the four logos line up on their left edge; the picture is on the left. Below 1024px the logo moves above its line of text. A band is at least 140px tall (168px below 1024px), and the four share the height of the window equally.
+
+#### States
+
+- **Hover and focus**: the ground lifts one step, *Sign in* gets an underline and its arrow moves 6px. The ground and its edge change together, in 350ms.
+- **Focus**: a 2px outline around the logo and text, 8px out: `color-electric` on the road and the water, `#00CCFF` on the two dark bands.
+
+#### The consumer provides
+
+The link, the logo with the product's name as its `alt`, and one line of up to about 45 characters. The whole band is the link, so nothing inside it can be a button or another link.
+
+Contrast: all text on the bands is at least 7:1 in both modes.
+
+### Button
+
+Buttons start, confirm and cancel things; `.btn` plus one colour variant and, if needed, a size.
+
+#### When to use
+
+- **`btn-primary`** (Sea Blue, white label): the one action the view is for. One per view.
+- **`btn-secondary`**: the other choices beside it, and the safe choice in a confirmation ("Keep access").
+- **`btn-ghost`**: quiet actions in toolbars, panels and value boxes (Copy, Show, Cancel).
+- **`btn-danger`**: actions that delete or withdraw something ("Remove access"). Always behind a confirmation dialog.
+- Sizes: default 40px (`size-control`); `btn-sm` 32px for dense toolbars; `btn-lg` 48px only for the main action of an empty state. `btn-icon` makes it square.
+
+#### Markup
+
+```html
+<button type="button" class="btn btn-primary btn-lg">
+  <svg class="size-5" viewBox="0 0 24 24" …>…</svg>
+  Open ARAH
+</button>
+<button type="button" class="btn btn-secondary">Keep access</button>
+<button type="button" class="btn btn-danger">Remove access</button>
+
+<!-- Icon only: aria-label and a tooltip with the same words -->
+<button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Copy request ID" data-tip="Copy request ID">
+  <svg class="size-4" …>…</svg>
+</button>
+```
+
+#### The consumer provides
+
+A verb-first label in sentence case, an optional 16px icon (20px in `btn-lg`) before it, and `type="button"` unless it submits a form. Icon-only buttons need `aria-label` and `data-tip`. Toggle-style ghost buttons use `aria-pressed`; add `aria-pressed:bg-ice/10 aria-pressed:text-ice` for the pressed look.
+
+#### States
+
+Hover raises the fill one step; primary goes to `#0A78F2`, pressed `#0560C9`. Keyboard focus: 2px `color-electric` outline, 2px offset. Disabled: 50% opacity, not-allowed cursor, no tooltip.
+
+#### Don't
+
+- Don't put two primary buttons in one view, or a primary button inside a dialog that destroys something (use `btn-danger`).
+- Don't use `btn-danger` as a red "primary": it is for stop and delete only.
+
+Contrast: the white label on `#0A78F2` (hover) is 4.22:1, just under 4.5:1. That is the source value, kept; the resting state is 4.98:1.
+
+### Tooltip
+
+A short label that appears under an icon-only control on hover and keyboard focus, written in `data-tip`.
+
+#### When to use
+
+Every icon-only button gets one, with the same words as its `aria-label`. Also for a one-line explanation of a compact control ("Email updates: one message a day"). Never for information the user must read to finish a task.
+
+#### Markup
+
+```html
+<button type="button" class="btn btn-ghost btn-sm btn-icon"
+        aria-label="Copy request ID" data-tip="Copy request ID">…</button>
+
+<!-- Centred under a wide control -->
+<button … data-tip="Change who can sign in" data-tip-center>Edit</button>
+<!-- Opens upwards, for controls near the bottom edge -->
+<button … data-tip="Clear log" data-tip-up>…</button>
+```
+
+#### Look
+
+`color-abyss` text on `color-ice` (light on dark, dark on light), 12px medium, `radius-md`, `shadow-tip`. It opens below the control, aligned to its right edge, 6px away. A disabled control shows no tooltip.
+
+### Toast
+
+A short message that confirms something happened, at the bottom centre of the screen; it leaves by itself after 3.6s.
+
+#### When to use
+
+Results of the user's own actions ("Access approved"), and background events worth a glance. Never for errors that need a decision (use **Dialog**) or that belong to a field (use the field's error).
+
+#### Tones
+
+`toast-info` (`color-info` icon), `toast-success` (`color-ok` tick), `toast-alert` (`color-alert` icon). The text stays `color-ice`; only the icon carries the tone.
+
+#### Markup
+
+```html
+<div class="pointer-events-none fixed inset-x-4 bottom-6 z-[100] flex flex-col items-center gap-2" role="status" aria-live="polite">
+  <div class="flex max-w-md items-start gap-3 rounded-xl border border-ice/10 bg-hull/95 px-4 py-3 text-sm text-ice shadow-2xl shadow-shade/40 backdrop-blur">
+    <svg class="mt-px size-4 shrink-0 text-ok" …>…</svg><span>Access approved</span>
+  </div>
+</div>
+```
+
+#### The consumer provides
+
+One outlet per page (`role="status"`, `aria-live="polite"`) and a `toast(message, { tone, duration })` call: a small toast helper or service in whatever framework you use. Toasts rise 8px and fade in over 300ms.
+
+Toasts are built from utilities only; there is no component class.
+
+### Panel
+
+The basic container: a `color-trench` card with a 7% `color-ice` hairline and `radius-2xl` corners.
+
+#### When to use
+
+Group one topic on a page: a step, a settings block, a person's details, a list of requests. Panels sit on `color-abyss`. Don't nest panels; inside a panel, separate parts with a 1px `color-ice` 7–8% rule.
+
+#### Markup
+
+```html
+<section class="panel p-5">
+  <h2 class="panel-title">Choose a product</h2>
+  <p class="mt-1 text-sm leading-relaxed text-ice/60">Each product has its own login page.</p>
+</section>
+
+<!-- Stat tiles: a small label (.eyebrow-stat) over a value in the logo colours -->
+<dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+  <div class="panel px-4 py-3">
+    <dt class="eyebrow-stat">Products</dt>
+    <dd class="mt-1 font-mono text-lg text-electric light:text-signature">4</dd>
+  </div>
+</dl>
+```
+
+#### The consumer provides
+
+Padding (`p-5`, 20px, is standard; `p-4` in tight side panels), a `.panel-title` heading (16px, 600) and the content. Secondary text inside is `color-ice` at 60–65%.
+
+#### Modes
+
+Dark: border only, no shadow. Light: a 10% border and the faint `shadow-panel`.
+
+### Tab
+
+Switches between views of one panel: a row of text tabs on a hairline, the selected tab underlined.
+
+#### When to use
+
+Views of the same thing: a request's Products, Notes and Audit trail. Not for page navigation (use **NavLink**).
+
+#### Markup
+
+```html
+<div role="tablist" aria-label="Request" class="flex gap-5 border-b border-ice/[0.07] px-4">
+  <button type="button" role="tab" class="tab" aria-selected="false" aria-controls="request-products">Products</button>
+  <button type="button" role="tab" class="tab" aria-selected="true" aria-controls="request-audit">
+    Audit trail <span class="rounded-full bg-ice/10 px-1.5 font-mono text-[11px]">14</span>
+  </button>
+</div>
+<div id="request-audit" role="tabpanel">…</div>
+```
+
+#### The consumer provides
+
+`role="tablist"` with an `aria-label`, `aria-selected` on each tab, the panels, and arrow-key movement between tabs. A count goes in a mono 11px chip after the label.
+
+#### Look
+
+14px medium, `color-ice` at 55% (light 68%); hover and selected at full strength. The selected underline is 2px, `color-electric` in dark mode and `color-sea` in light, sitting on the list's bottom hairline.
+
+### Nav link
+
+The main navigation in the app header: full-height links, the current page in full-strength text with a 2px underline on the header's bottom edge.
+
+#### When to use
+
+Only for the top-level areas of a site with more than one page (Products, Access and Support here are examples). The gateway is one page, so it has no navigation. Use the short labels at every width. For switching views inside a page, use **Tab**.
+
+#### Markup
+
+```html
+<header class="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-ice/[0.07] bg-abyss/85 px-4 backdrop-blur-md sm:gap-6 lg:px-6">
+  <!-- logo -->
+  <nav aria-label="Main" class="flex gap-1 self-stretch">
+    <a href="/" class="nav-link">Products</a>
+    <a href="/access" class="nav-link" aria-current="page">Access</a>
+    <a href="/support" class="nav-link">Support</a>
+  </nav>
+</header>
+```
+
+#### The consumer provides
+
+The header (64px, `size-header`), and `aria-current="page"` on the current link. Most routers can set it for you: React Router `NavLink` and Vue Router `RouterLink` add it on their own, and Angular's `routerLinkActive` does with `ariaCurrentWhenActive="page"`. In SvelteKit, Astro or plain HTML, set it from the current URL.
+
+#### Look
+
+16px medium, `color-ice` at 60% (light 72%). Hover: full text and a 20% underline. Current: full text, underline `color-electric` (dark) or `color-sea` (light). Focus outline sits inside the link.
+
+### Field
+
+A single-line text input: `.field` with a `.field-label` above it, and a hint or an error below.
+
+#### When to use
+
+Any typed value: names, search, email addresses, notes. For a value the user only reads and copies, use **ValueBox**. For on/off, use **Toggle**.
+
+#### Markup
+
+```html
+<label class="field-label" for="fullName">Full name</label>
+<input id="fullName" class="field mt-1.5" autocomplete="off"
+       aria-describedby="fullName-hint fullName-error">
+<p id="fullName-hint" class="mt-2 text-sm text-ice/50">Shown to your administrator.</p>
+
+<!-- On error: set aria-invalid="true" on the input and show the message -->
+<p id="fullName-error" class="mt-2 flex items-center gap-1.5 text-sm text-alert" role="alert">
+  <svg class="size-4 shrink-0" …>…</svg><span>Enter a full name to continue.</span>
+</p>
+```
+
+#### The consumer provides
+
+A visible label (never a placeholder alone), an `id` that ties label, hint and error together, `aria-invalid="true"` when the value is wrong, and an error message that says how to fix it ("Enter a full name to continue.").
+
+#### States
+
+Hover: border to 25% (light 35%). Focus: `color-electric` border plus a 4px ring at 15%. Invalid: `color-alert` border; the ring turns `color-alert` on focus. Placeholder: `color-ice` at 35% (light 55%), for examples only.
+
+#### Notes
+
+- The products' login pages use a larger field: 48px tall, 16px side padding, 16px text (`h-12 px-4 text-base`).
+- The hint and the error message are plain utilities, not component classes.
+
+### Pill
+
+A status label: one or two words on a 10% tint of the status colour, with a 30% border. `.live-dot` adds a pulsing dot.
+
+#### When to use
+
+- **`pill-live`** (`color-ok`): done, approved, healthy, running. Add a `.live-dot` while something is running.
+- **`pill-info`** (`color-info`): information or in review ("In review").
+- **`pill-idle`**: nothing happening yet ("Not set up yet").
+- **`pill-warn`** (`color-warn`): needs attention or waiting ("Awaiting approval").
+- **`pill-alert`** (`color-alert`): blocked, missing or failed ("Unavailable").
+- Status pills use only the system colours (`color-ok`, `color-warn`, `color-alert`, `color-info`), never a brand colour.
+
+#### In use
+
+- **Products**: whether a product is up, beside its name (*SeabedAI* · Maintenance), compact (`h-6 px-2.5 text-xs`).
+- **Requests**: *Awaiting approval*, *Approved* or *Declined*, with the date in its `title`.
+
+#### Markup
+
+```html
+<span class="pill pill-live"><span class="live-dot"></span>Available</span>
+<span class="pill pill-warn">Awaiting approval</span>
+
+<!-- Compact, on a card -->
+<span class="pill pill-alert h-6 px-2.5 text-xs" title="Declined on 22 Dec 2026">Declined</span>
+```
+
+#### Rules
+
+- A pill always has words; colour is never the only signal.
+- The live dot pulses a beacon ring every 2.4s; with reduced motion it stays still.
+- In light mode the dot inside `pill-live` is `color-ok-mark` (`#16A34A`), brighter than the text (it is a mark, not text).
+
+Contrast: in light mode `pill-live` and `pill-warn` text on their own tint over white are 4.39:1 and 4.38:1, just under 4.5:1. Those are the source values, kept and flagged; the other pills pass in both modes.
+
+### Dialog
+
+A modal on `color-trench` (`radius-2xl`, `shadow-dialog`, up to 32rem wide) over a dimmed, blurred page.
+
+#### When to use
+
+Confirm something with consequences ("Remove access to SeabedAI?"), or a short focused task (approve a request with a note). Not for messages that need no decision (use **Toast**).
+
+#### Markup
+
+```html
+<dialog class="dialog" aria-labelledby="end-title">
+  <form method="dialog" class="p-6">
+    <h2 id="end-title" class="text-lg font-semibold">Remove access to SeabedAI?</h2>
+    <p class="mt-2 text-sm leading-relaxed text-ice/65">Aisha Rahman can no longer sign in to SeabedAI. Her work there stays, and you can give access back at any time.</p>
+    <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+      <button value="cancel" class="btn btn-secondary" autofocus>Keep access</button>
+      <button value="end" class="btn btn-danger">Remove access</button>
+    </div>
+  </form>
+</dialog>
+```
+
+#### The consumer provides
+
+Opening it with `showModal()`, a question as the title, the consequence in the body, and two buttons: the safe choice first in the code (it gets `autofocus`, and sits on the left on wide screens, at the bottom on phones), the action last. The native `<dialog>` works in every framework; a framework dialog (Radix, Headless UI, Angular CDK) is fine too.
+
+#### Backdrop
+
+`color-abyss` at 72% with a 4px blur; light mode navy at 32%.
+
+### Mode switch
+
+The light/dark switch: two round icon buttons in a pill, the current mode pressed.
+
+#### When to use
+
+Top right of the page, in line with the ASH logo. One per screen area; any number of switches stay in step.
+
+#### Markup
+
+```html
+<div class="mode-switch mode-switch-compact" role="group" aria-label="Colour mode">
+  <button type="button" data-set-mode="light" aria-pressed="false" aria-label="Light mode" data-tip="Light mode">…sun…</button>
+  <button type="button" data-set-mode="dark" aria-pressed="true" aria-label="Dark mode" data-tip="Dark mode">…moon…</button>
+</div>
+```
+
+#### The consumer provides
+
+Nothing else: `js/color-mode.js` runs every switch on the page. It sets `data-color-mode` on `<html>`, saves the choice (`ash.colorMode`), updates `aria-pressed` on every switch and the `theme-color` meta. See **Dark and light mode**.
+
+#### Look
+
+Dark: the pressed button gets a 10% `color-ice` fill. Light: the pressed button is `color-sea` with a white icon. `mode-switch-compact` (header on phones, under 640px) hides the pressed button, leaving one button for the other mode.
+
+### Profile dropdown
+
+The account button at the right of the app header, and the menu it opens with the user's name, role and Sign out. The button shows an initials avatar, the user's name and a chevron. The menu (`role="menu"`) sits on `color-hull` with `radius-xl` and `shadow-menu`, and fades and drops 4px into place in 150ms.
+
+#### Markup
+
+```html
+<div class="relative">
+  <button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="user-menu">
+    <span class="grid size-7 place-items-center rounded-full bg-sea text-xs font-semibold text-white" aria-hidden="true">AR</span>
+    <span class="hidden max-w-32 truncate text-sm font-medium md:block">Aisha Rahman</span>
+    <span class="sr-only md:hidden">Account menu</span>
+    <svg class="chevron hidden size-4 text-ice/50 sm:block" …>…</svg>
+  </button>
+  <div id="user-menu" class="menu absolute top-full right-0 z-50 mt-2 w-64" role="menu" aria-label="Account" tabindex="-1" hidden>
+    <dl class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 pt-3.5 pb-3">…</dl>
+    <div class="h-px bg-ice/[0.08]" role="separator"></div>
+    <div class="p-1.5">
+      <button type="button" role="menuitem" class="menu-item"><svg class="size-4" …>…</svg>Sign out</button>
+    </div>
+  </div>
+</div>
+```
+
+#### The consumer provides
+
+The user's initials, name and role; `aria-expanded` on the button kept in step with the menu; and keyboard behaviour: arrow keys move between items, Escape and an outside click close the menu and return focus to the button. Any headless menu does this for you: Radix or Headless UI (React), Headless UI (Vue), Angular CDK Menu, or a few lines of plain JavaScript.
+
+#### Responsive
+
+The button is the same height as the mode switch (34px). Under 768px only the avatar shows (the name moves into the menu); the chevron hides under 640px. The chevron turns 180° while the menu is open.
+
+#### Menu items
+
+`.menu-item`: 14px medium, `color-ice` at 80% (light 85%), a 16px icon first, 6% fill on hover, 8% on keyboard focus. Keep the menu to a handful of items.
+
+#### Other dropdowns
+
+The same `.menu` and `.menu-item` classes make any other dropdown, such as a product picker or a filter. For a choice inside one, use `role="menuitemradio"` (one of several) or `role="menuitemcheckbox"` (any number) with `aria-checked`, and show the state with a tick that is only visible when checked:
+
+```html
+<button type="button" role="menuitemradio" aria-checked="true" class="menu-item">
+  <svg class="size-4 shrink-0 text-electric light:text-sea" …>…tick…</svg>
+  <span class="truncate">All products</span>
+</button>
+<button type="button" role="menuitemradio" aria-checked="false" class="menu-item">
+  <svg class="invisible size-4 shrink-0 text-electric light:text-sea" …>…tick…</svg>
+  <span class="truncate">Only mine</span>
+</button>
+```
+
+### Toggle
+
+An on/off switch with its label inside: a 24px pill whose knob slides across and turns `color-ok` when on.
+
+#### When to use
+
+A setting that takes effect at once: Email updates On/Off, Auto. For choices that need a Save, use a checkbox in a form instead.
+
+#### Markup
+
+```html
+<!-- On / Off label -->
+<button type="button" role="switch" aria-checked="false" aria-label="Email updates" class="toggle">
+  <span aria-hidden="true" class="toggle-knob"></span>
+  <span class="toggle-off" aria-hidden="true">Off</span><span class="toggle-on" aria-hidden="true">On</span>
+</button>
+
+<!-- Named setting, explained by a tooltip -->
+<button type="button" role="switch" aria-checked="true" aria-label="Follow the system's mode" class="toggle"
+        data-tip="Auto: follow this device's light or dark mode">
+  <span aria-hidden="true" class="toggle-knob"></span>Auto
+</button>
+```
+
+#### The consumer provides
+
+`role="switch"`, `aria-checked`, an accessible name (`aria-label` when the visible label is just On/Off), and the click handler that flips `aria-checked`.
+
+Contrast: the "On" label (`color-abyss` on `color-ok`) is 4.58:1 in light mode and 7.6:1 in dark mode.
+
+### Value box
+
+A read-only machine value in mono type, with ghost icon buttons to copy or reveal it.
+
+#### When to use
+
+Request IDs, addresses, coordinates, API keys: anything the user copies into another tool. Never for editable input (use **Field**).
+
+#### Markup
+
+```html
+<span class="field-label" id="key-label">API key</span>
+<div class="value-box mt-1.5">
+  <span class="min-w-0 flex-1 break-all" aria-labelledby="key-label">…</span>
+  <button type="button" class="btn btn-ghost btn-sm btn-icon" aria-pressed="false"
+          aria-label="Show API key" data-tip="Show key">…eye icon…</button>
+  <button type="button" class="btn btn-ghost btn-sm btn-icon"
+          aria-label="Copy API key" data-tip="Copy API key">…copy icon…</button>
+</div>
+```
+
+#### The consumer provides
+
+A label, the value, and the buttons. Secrets (API keys) are hidden by default with a Show button (`aria-pressed`). Long keys wrap with `break-all`; addresses truncate. After a copy, the icon turns into a `color-ok` tick for 1.6s and the label and tooltip say "Copied".
+
+### Switch
+
+A compact on/off control for a list of settings: a 32 × 18 track whose knob slides right and turns the track `color-sea` when on. The row's own text names it.
+
+#### When to use
+
+Many settings in one list, each taking effect at once, such as the products a person can open. For a single live setting with its state written inside (On/Off), use **Toggle**, which turns green (`color-ok`). For a choice that waits for Save, use a checkbox in a form.
+
+#### Markup
+
+```html
+<div class="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-ice/[0.04]">
+  <button type="button" role="switch" aria-checked="true" class="switch"
+          aria-labelledby="product-arah" aria-describedby="product-arah-hint"></button>
+  <span class="min-w-0 flex-1 leading-tight">
+    <span id="product-arah" class="block truncate text-sm font-medium">ARAH</span>
+    <span id="product-arah-hint" class="mt-0.5 block truncate text-xs text-ice/50">Road navigation and live traffic</span>
+  </span>
+  <span class="shrink-0 font-mono text-xs text-ice/55">42</span>
+</div>
+```
+
+Group rows under a `.group-label` (11px, uppercase, `color-ice` at 45%). The hint says what the setting does. A count on the right is optional.
+
+#### The consumer provides
+
+`role="switch"`, `aria-checked` kept in step, the name through `aria-labelledby` (and a hint through `aria-describedby`), and the click handler. Let the whole row toggle the switch, not only the track. Remember the choices if they should outlast the visit.
+
+#### Look
+
+Off: a 10% `color-ice` track with a 15% border and an 80% `color-ice` knob. On: `color-sea` track and border with a white knob; hover lightens the blue. The knob slides in 150ms (none with reduced motion). Focus shows the 2px Electric Cyan outline.
+
+### Progress
+
+A 6px bar that fills to show how far something has got: documents uploading, a report exporting.
+
+#### Markup
+
+```html
+<div class="progress" role="progressbar" aria-label="Uploading documents"
+     aria-valuemin="0" aria-valuemax="100" aria-valuenow="64">
+  <span style="width: 64%"></span>
+</div>
+
+<!-- Finished, paused or failed -->
+<div class="progress" data-tone="done">…</div>
+<div class="progress" data-tone="warn">…</div>
+<div class="progress" data-tone="alert">…</div>
+```
+
+#### Tones
+
+| Tone | Fill | Means |
+| --- | --- | --- |
+| (none) | `color-electric` (dark), `color-sea` (light) | In progress |
+| `done` | `color-ok-mark` | Complete, up to date |
+| `warn` | `color-warn` | Paused or waiting |
+| `alert` | `color-alert` | Failed |
+
+#### The consumer provides
+
+The width of the inner `span` (0–100%), `aria-valuenow` kept in step, and an accessible name. Put the number or state in text beside the bar too, such as *Uploading · 64%*: the bar alone isn't enough. The fill eases to its new width over 700ms (none with reduced motion).
+
+### Range
+
+A slider for a value on a scale, such as the text size of a page. A 6px track filled in `color-sea` up to the thumb, and a 16px Sea Blue thumb with a white ring.
+
+#### Markup
+
+```html
+<label class="flex items-center gap-3 text-xs text-ice/60">
+  <span class="shrink-0">Text size</span>
+  <input type="range" class="range" min="10" max="100" step="5" value="70"
+         style="--value: 66.7%" aria-label="Text size" />
+  <span class="w-9 shrink-0 text-right font-mono text-ice/70">70%</span>
+</label>
+```
+
+#### The consumer provides
+
+`--value`, the filled share of the track, kept in step on `input`: `(value − min) / (max − min) × 100%`. Show the current value as text beside the slider, in mono. The native input gives keyboard support (arrow keys, Home, End).
+
+## Class reference
+
+### Which class uses which token
+
+| Class | Uses |
+| --- | --- |
+| `.band` | `color-road`, `color-water`, `color-seabed` or `color-subsurface` as its ground, from `.band-road`, `.band-water`, `.band-seabed`, `.band-subsurface` |
+| `.btn-primary` | `color-sea` fill, white label; hover `#0A78F2`, pressed `#0560C9` |
+| `.btn-secondary` | `color-ice` at 6% fill, 10% border (light: `color-trench` fill, 15% border) |
+| `.btn-ghost` | `color-ice` at 70% text (light 80%); 6% fill on hover |
+| `.btn-danger` | `color-alert` text, 10% fill, 35% border |
+| `.panel` | `color-trench`, `radius-2xl`, `color-ice` 7% border, `shadow-panel` |
+| `.field` | `color-abyss` at 70%, `radius-lg`, `size-control`; focus `color-electric` border + 4px ring at 15% |
+| `.pill-live` / `-warn` / `-alert` / `-info` | `color-ok` / `color-warn` / `color-alert` / `color-info` as text, 10% fill, 30% border |
+| `.nav-link`, `.tab` | current item underline `color-electric` (dark) / `color-sea` (light) |
+| `.toggle` | on: `color-ok` fill (80% at night), `color-abyss` label |
+| `.state-done` / `-attention` / `-blocked` | `color-ok-mark` / `color-warn-mark` / `color-alert-mark` fill; icon `color-on-mark` (always ink on amber) |
+| `.callout-ok` / `-warn` / `-info` / `-alert` | a soft fill of that status colour, no border; `.callout-alert` is warmed toward `color-warn` |
+| `.menu`, toast | `color-hull`, `radius-xl`, `shadow-menu` / `shadow-toast` |
+| `.dialog` | `color-trench`, `radius-2xl`, `shadow-dialog` |
+| Focus (every control) | 2px solid `color-electric` outline, 2px offset |
+
+### Other classes
+
+- `.account-menu`, `.role-group`: Account menu. The demo's Switch role list always shows every role in full, never in a scrolling box. One column while the window is tall enough; in a shorter window the list goes into two columns (and the menu widens) so it still fits. Each role group stays whole in its column. Only in a window too short even for that does the whole menu scroll, so nothing is ever out of reach.
+- `.scroll-thin`: Small helpers
+- `.logo-for-dark`, `.logo-for-light`: Logo that swaps with the mode: <img class="logo-for-dark"> + <img class="logo-for-light">
+- `.page-eyebrow`, `.page-title`, `.page-lede`: Page heading: eyebrow, title, one sentence on what the page is for, actions on the right
+- `.state-mark`: State marks for checks and tasks: the same four everywhere. Colour is never the only cue: each has its own shape.
+- `.state-done`, `.state-attention`, `.state-blocked`, `.state-todo`: Solid marks in the system colours: green with a tick, amber with "!" (always an ink icon, as on a warning sign), red with a lock. Not started stays a dashed ring.
+- `.pill-sm`: Small pills for tables and dense lists
+- `.pill-unknown`: Hatched pill for "no data" and "unknown": never shown in a colour that could read as safe
+- `.panel-head`, `.panel-sub`: Panel header with a title and optional actions
+- `.tbl`, `.num`: Tables
+- `.callout`, `.callout-info`, `.callout-warn`, `.callout-alert`, `.callout-ok`: Callouts: one sentence of what is going on, one of what to do
+- `.chip`: Filter chips (aria-pressed) and segmented controls
+- `.count`, `.chip-count`: Count badge: one filled pill for every count beside a label (tabs, filter chips, panel titles). <span class="count">5</span>. .chip-count is the same badge (older markup).
+- `.kv`: Key–value list in a panel
+- `.stat-value`: Figures in summary tiles
+- `.stat-strip`: Summary cards, with context: each figure out of its total, with a bar (2 of 3, 3 of 9 missing). Label and icon on top, the figure (the count in the card's tone) with "of N", the bar, then a note at the bottom. The bar is green toward done, or amber / red in the card's tone when the figure is a problem: system colours only. A figure with no total has no bar; notes still line up at the bottom.
+- `.stat`, `.stat-icon`, `.stat-of`, `.stat-bar`, `.stat-note`, `.stat-num`: By day: an inset grey card, #E9EEF3, one shade darker than the page, with no outline and no shadow, so the cards read as quiet wells and only the figures and bars carry colour. At night the card stays on the panel colour.
+- `.note`, `.note-label`: Note: one line of information that isn't an action, written "Note: …". Standard caption size and colour (text-xs, ice/55) like every other caption; only "Note:" is medium weight. Used for who does something when it isn't you, when something becomes available, and short hints. Not a callout: callouts are for what blocks the work.
+- `.link`: Inline link
+- `.badge-dot`: Count badge on an icon button
+- `.empty`, `.empty-icon`: Empty state
+- `.drawer`: Right-hand drawer
+- `.scene`: The picture. Every scene has the same box and the same 820 × 200 viewBox, so all four are drawn at one scale and line up from band to band. They hang from the left edge; the logos and the text stay clear on the right. The scenes are drawn facing the other way and mirrored here, so in their own units x runs from right to left.
+- `.scene-fade`: A scene that fades out towards the text
+- `.swell`, `.swell-back`, `.swell-front`: The water surface: one swell behind the ship, one in front of it, drifting slowly past each other
+- `.glint`, `.glint-2`: A light that runs along a sediment layer now and then
+- `.ping`: The ring at the shallow gas pocket
+- `.scene-water`: In a narrow window the ship moves left, clear of the logos, and on a phone it is smaller too. scene.js reads both.
+
+## Dark and light mode
+
+- `data-color-mode="light"` (the default) or `"dark"` on `<html>` sets the mode. The colour tokens are redefined under it, so every `bg-*`, `text-*` and `border-*` follows on its own.
+- `js/color-mode.js` sets the mode before the first paint, saves the choice in `localStorage` under `ash.colorMode` and keeps open tabs in step. From your own code: `ASH.colorMode.set('light')`, `.toggle()`, `.get()`, and `.subscribe(fn)` to redraw canvas drawings when the mode changes.
+- `data-color-mode="dark"` on any element keeps that area dark inside a light page.
+- With Tailwind, the `light:` variant is for the rare change only light mode needs; it skips anything inside a forced-dark area.
+- Canvas, D3 and WebGL drawings can't read CSS variables: import the palette from `tokens/ash-colors.ts` and redraw when the mode changes.
+
+## Open source
+
+Fonts: both free for commercial and personal use; keep the licence with the font files when you share them.
+
+| Font | Made by | Licence | Source |
+| --- | --- | --- | --- |
+| Archivo | Omnibus-Type (Héctor Gatti) | SIL Open Font License 1.1 | https://github.com/Omnibus-Type/Archivo |
+| JetBrains Mono | JetBrains (Philipp Nurullin, Konstantin Bulenkov) | SIL Open Font License 1.1 | https://github.com/JetBrains/JetBrainsMono |
+
+Icons: take any new icon from Lucide. Both licences allow free commercial use; keep the copyright and licence notice with copies of the icons.
+
+| Icons | Made by | Licence | Source |
+| --- | --- | --- | --- |
+| Lucide | Lucide Icons and Contributors | ISC License | https://lucide.dev/license |
+| Feather: a few Lucide icons, including the close (x) icon | Cole Bemis | MIT License | https://lucide.dev/license |
+
+## Files in the ASH Design Kit
+
+- `tailwind/styles.css`: With Tailwind v4: tokens, light mode and every component class, your main CSS file
+- `css/ash.css`: Without Tailwind: the same, compiled to plain CSS (one file to link)
+- `css/tokens.css`: Without Tailwind: the tokens only, as CSS variables
+- `js/color-mode.js`: Dark and light mode: first paint, mode switches, saved choice
+- `tokens/ash-colors.ts`: Colours for canvas, D3 and WebGL, in any framework
+- `tokens/tokens.json`: Every token with its usage note
+- `tokens/tokens.dtcg.json`: W3C design-token JSON (Tokens Studio for Figma)
+- `fonts/`: Archivo and JetBrains Mono, variable woff2 (SIL OFL)
+- `img/`: The ASH logo and app icon (SVG and PNG), the favicon and the product logos (SVG)
+- `guidelines.md`: These guidelines as plain text
+- `CLAUDE.md`: ASH's rules for Claude Code: put it in your project root

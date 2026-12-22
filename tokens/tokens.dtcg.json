@@ -1,0 +1,98 @@
+{
+  "dark": {
+    "color": {
+      "signature": { "$type": "color", "$value": "#00338F" },
+      "sea": { "$type": "color", "$value": "#026BE3" },
+      "electric": { "$type": "color", "$value": "#00CCFF" },
+      "aqua": { "$type": "color", "$value": "#45D6C5" },
+      "ice": { "$type": "color", "$value": "#EDF3F8" },
+      "abyss": { "$type": "color", "$value": "#10253A" },
+      "trench": { "$type": "color", "$value": "#142C44" },
+      "hull": { "$type": "color", "$value": "#1A3650" },
+      "road": { "$type": "color", "$value": "#10253A" },
+      "water": { "$type": "color", "$value": "#0A2E4C" },
+      "seabed": { "$type": "color", "$value": "#001F5C" },
+      "subsurface": { "$type": "color", "$value": "#030D14" },
+      "ok": { "$type": "color", "$value": "#4ADE80" },
+      "warn": { "$type": "color", "$value": "#FBBF24" },
+      "alert": { "$type": "color", "$value": "#F87171" },
+      "info": { "$type": "color", "$value": "#A5B4FC" },
+      "ok-mark": { "$type": "color", "$value": "#4ADE80" },
+      "warn-mark": { "$type": "color", "$value": "#FBBF24" },
+      "alert-mark": { "$type": "color", "$value": "#F87171" },
+      "on-mark": { "$type": "color", "$value": "#0B1220" },
+      "mist": { "$type": "color", "$value": "#9DB0C4" },
+      "shade": { "$type": "color", "$value": "#000000" }
+    }
+  },
+  "light": {
+    "color": {
+      "signature": { "$type": "color", "$value": "#00338F" },
+      "sea": { "$type": "color", "$value": "#026BE3" },
+      "electric": { "$type": "color", "$value": "#0079A8" },
+      "aqua": { "$type": "color", "$value": "#00857A" },
+      "ice": { "$type": "color", "$value": "#0A1A25" },
+      "abyss": { "$type": "color", "$value": "#F4F8FA" },
+      "trench": { "$type": "color", "$value": "#FFFFFF" },
+      "hull": { "$type": "color", "$value": "#FFFFFF" },
+      "road": { "$type": "color", "$value": "#F4F8FA" },
+      "water": { "$type": "color", "$value": "#CDEAF7" },
+      "seabed": { "$type": "color", "$value": "#00338F" },
+      "subsurface": { "$type": "color", "$value": "#04111A" },
+      "ok": { "$type": "color", "$value": "#15803D" },
+      "warn": { "$type": "color", "$value": "#B45309" },
+      "alert": { "$type": "color", "$value": "#C8323F" },
+      "info": { "$type": "color", "$value": "#4F46E5" },
+      "ok-mark": { "$type": "color", "$value": "#16A34A" },
+      "warn-mark": { "$type": "color", "$value": "#F59E0B" },
+      "alert-mark": { "$type": "color", "$value": "#DC2626" },
+      "on-mark": { "$type": "color", "$value": "#FFFFFF" },
+      "mist": { "$type": "color", "$value": "#566A7A" },
+      "shade": { "$type": "color", "$value": "rgba(10, 26, 37, 0.4)" }
+    }
+  },
+  "global": {
+    "spacing": {
+      "0_5": { "$type": "dimension", "$value": "2px" },
+      "1": { "$type": "dimension", "$value": "4px" },
+      "1_5": { "$type": "dimension", "$value": "6px" },
+      "2": { "$type": "dimension", "$value": "8px" },
+      "2_5": { "$type": "dimension", "$value": "10px" },
+      "3": { "$type": "dimension", "$value": "12px" },
+      "4": { "$type": "dimension", "$value": "16px" },
+      "5": { "$type": "dimension", "$value": "20px" },
+      "6": { "$type": "dimension", "$value": "24px" },
+      "8": { "$type": "dimension", "$value": "32px" },
+      "10": { "$type": "dimension", "$value": "40px" },
+      "12": { "$type": "dimension", "$value": "48px" },
+      "14": { "$type": "dimension", "$value": "56px" },
+      "24": { "$type": "dimension", "$value": "96px" }
+    },
+    "radius": {
+      "sm": { "$type": "dimension", "$value": "4px" },
+      "md": { "$type": "dimension", "$value": "6px" },
+      "lg": { "$type": "dimension", "$value": "8px" },
+      "xl": { "$type": "dimension", "$value": "12px" },
+      "2xl": { "$type": "dimension", "$value": "16px" },
+      "full": { "$type": "dimension", "$value": "9999px" }
+    },
+    "size": {
+      "toggle": { "$type": "dimension", "$value": "24px" },
+      "pill": { "$type": "dimension", "$value": "28px" },
+      "control-sm": { "$type": "dimension", "$value": "32px" },
+      "control": { "$type": "dimension", "$value": "40px" },
+      "control-lg": { "$type": "dimension", "$value": "48px" },
+      "header": { "$type": "dimension", "$value": "64px" }
+    },
+    "font": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": ["Archivo", "ui-sans-serif", "system-ui", "sans-serif"]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+/* ASH tokens as CSS variables only, for projects without Tailwind that want the colours, fonts and
+   sizes but not the component classes. Set data-color-mode="light" or "dark" on <html>; without it, the dark values apply. */
+
+:root,
+[data-color-mode="dark"] {
+  --color-signature: #00338F;  /* Signature Blue */
+  --color-sea: #026BE3;        /* Sea Blue: primary actions */
+  --color-electric: #00CCFF;   /* Electric Cyan: focus, selection */
+  --color-aqua: #45D6C5;       /* Aqua Teal: brand, never a status */
+  --color-ice: #EDF3F8;        /* text; hairlines and tints at low opacity */
+  --color-abyss: #10253A;      /* page background */
+  --color-trench: #142C44;     /* panels, dialogs */
+  --color-hull: #1A3650;       /* menus, toasts, raised controls */
+  --color-road: #10253A;       /* first depth: ARAH */
+  --color-water: #0A2E4C;      /* second depth: AIROV */
+  --color-seabed: #001F5C;     /* third depth: SeabedAI */
+  --color-subsurface: #030D14; /* fourth depth: Smart GeoRisk */
+  --color-ok: #4ADE80;         /* done, valid, approved */
+  --color-warn: #FBBF24;       /* needs attention, waiting */
+  --color-alert: #F87171;      /* blocked, errors, destructive actions */
+  --color-info: #A5B4FC;       /* information, in review */
+  --color-ok-mark: #4ADE80;    /* solid mark: done */
+  --color-warn-mark: #FBBF24;  /* solid mark: needs attention */
+  --color-alert-mark: #F87171; /* solid mark: blocked */
+  --color-on-mark: #0B1220;    /* icon on a solid mark */
+  --color-mist: #9DB0C4;       /* neutral metadata */
+  --color-shade: #000000;      /* shadow colour */
+  --shadow-panel: none;
+  --shadow-tip: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --shadow-menu: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  --shadow-toast: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  --shadow-dialog: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+[data-color-mode="light"] {
+  --color-electric: #0079A8;
+  --color-aqua: #00857A;
+  --color-ice: #0A1A25;
+  --color-abyss: #F4F8FA;
+  --color-trench: #FFFFFF;
+  --color-hull: #FFFFFF;
+  --color-road: #F4F8FA;
+  --color-water: #CDEAF7;
+  --color-seabed: #00338F;
+  --color-subsurface: #04111A;
+  --color-ok: #15803D;
+  --color-warn: #B45309;
+  --color-alert: #C8323F;
+  --color-info: #4F46E5;
+  --color-ok-mark: #16A34A;
+  --color-warn-mark: #F59E0B;
+  --color-alert-mark: #DC2626;
+  --color-on-mark: #FFFFFF;
+  --color-mist: #566A7A;
+  --color-shade: rgba(10, 26, 37, 0.4);
+  --shadow-panel: 0 1px 3px 0 rgba(10, 26, 37, 0.04), 0 1px 2px -1px rgba(10, 26, 37, 0.04);
+  --shadow-tip: 0 10px 15px -3px rgba(10, 26, 37, 0.12), 0 4px 6px -4px rgba(10, 26, 37, 0.12);
+  --shadow-menu: 0 20px 25px -5px rgba(10, 26, 37, 0.1), 0 8px 10px -6px rgba(10, 26, 37, 0.1);
+  --shadow-toast: 0 25px 50px -12px rgba(10, 26, 37, 0.16);
+  --shadow-dialog: 0 25px 50px -12px rgba(10, 26, 37, 0.2);
+}
+
+:root {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+  --size-toggle: 24px;
+  --size-pill: 28px;
+  --size-control-sm: 32px;
+  --size-control: 40px;
+  --size-control-lg: 48px;
+  --size-header: 64px;
+  /* spacing: Tailwind's 4px scale; space-1_5 = gap-1.5 = 6px */
+  --space-0_5: 2px;
+  --space-1: 4px;
+  --space-1_5: 6px;
+  --space-2: 8px;
+  --space-2_5: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-24: 96px;
+}

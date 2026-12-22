@@ -1,0 +1,24 @@
+# ASH Design Kit
+
+> Design tokens, components and guidelines for building ASH screens. ASH, the Advanced Surveillance Hub, is the parent brand of ARAH, AIROV, SeabedAI and Smart GeoRisk. Its website is the gateway: one page that leads to the login page of each product.
+
+Build ASH screens with the component classes and tokens in `tailwind/styles.css` (Tailwind CSS v4) or `css/ash.css` (plain CSS). Never invent colours, fonts or sizes: use the tokens. Light mode is the default; dark mode is the same tokens under `data-color-mode="dark"`. Icons come from Lucide (ISC License); the fonts are Archivo and JetBrains Mono (SIL Open Font License 1.1).
+
+## Docs
+
+- [Full reference](llms-full.txt): rules for building ASH screens, the guidelines, every token, every component's markup and rules, and the class reference, in one file. Read this first.
+- [Guidelines](guidelines.md): the design guidelines only.
+
+## Files
+
+- [tailwind/styles.css](tailwind/styles.css): with Tailwind CSS v4, the main CSS file: tokens, light mode and every component class.
+- [css/ash.css](css/ash.css): without Tailwind, the same compiled to plain CSS.
+- [css/tokens.css](css/tokens.css): the tokens only, as CSS variables.
+- [js/color-mode.js](js/color-mode.js): dark and light mode.
+- [tokens/tokens.json](tokens/tokens.json): every token with its usage note.
+- [tokens/ash-colors.ts](tokens/ash-colors.ts): colours for canvas, D3 and WebGL.
+- [ash-design-kit.zip](ash-design-kit.zip): the ASH Design Kit: all of the above, the fonts, the logos, and a CLAUDE.md for Claude Code.
+
+## Optional
+
+- [ASH Design Docs](index.html): the same, for people, with live examples and code for every framework.
