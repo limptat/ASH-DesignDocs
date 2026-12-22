@@ -1,4 +1,4 @@
-"""Photograph the gateway for the Login graphics page: designDocs/img/gateway.webp, a still of website/index.html.
+"""Photograph the gateway for the Login graphics page: designDocs/img/gateway.webp, a still of website/login.html.
 
 Needs Playwright with Chromium (pip install playwright pillow; playwright install chromium). Without it the existing
 picture is kept, and a NOTE says when the website has changed since it was taken."""
@@ -8,7 +8,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 SITE = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent.parent / "website"
 KEEP = HERE / "source" / "assets" / "Imagery"
 SHOT, MARK = KEEP / "gateway.webp", KEEP / "gateway.txt"
-files = [SITE / "index.html", SITE / "assets/css/ash.css", *sorted((SITE / "assets/js").glob("scene-*.js"))]
+files = [SITE / "login.html", SITE / "assets/css/ash.css", *sorted((SITE / "assets/js").glob("scene-*.js"))]
 now = hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:16]
 if not SHOT.exists() or not MARK.exists() or MARK.read_text().strip() != now:
     try:
@@ -17,7 +17,7 @@ if not SHOT.exists() or not MARK.exists() or MARK.read_text().strip() != now:
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1440, "height": 900}, device_scale_factor=1.5)
-            page.goto((SITE / "index.html").as_uri())
+            page.goto((SITE / "login.html").as_uri())
             page.wait_for_timeout(7200)   # a route drawn, a ship pinged, a scan stopped, a structure built
             Image.open(io.BytesIO(page.screenshot())).convert("RGB").save(SHOT, quality=82, method=6)
             browser.close()
