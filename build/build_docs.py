@@ -57,12 +57,11 @@ def with_visuals(text):
     return out
 
 # Overview
-def cover_mark(k, x, y, h): return f'<span class="cover-mark" style="--x:{x}%;--y:{y}%;--h:{h}">{both(k + "-symbol")}</span>'
-css = (SITE / "src/styles.css").read_text()   # where the symbols stand on the still, as on the website
-where = {k: re.search(r"\.mark-%s \{[^}]*--x: ([\d.]+)%%; --y: ([\d.]+)%%" % k, css).groups() for k, *_ in PLATFORMS}
-COVER = ('<div class="doc-top"><div class="hero-art hero-cover"><div class="ds-hero-words"><p class="hero-name">ASH</p><p class="hero-tag">Advanced Surveillance Hub</p></div>'
-         '<div class="cover-block" role="img" aria-label="The block of ground: a city on the land, ships on the water, the seabed and the layers under it, each with the symbol of its platform">'
-         + both("block-home", "", "", "webp", "-dark", width=1400, height=1120) + "".join(cover_mark(k, *where[k], h) for k, h in (("arah", .47), ("airov", .39), ("seabedai", .55), ("sgr", .51))) + "</div></div></div>")
+# The ground of the cover is the survey grid of the website's hero: its coordinates come from the website, its lines are in docs.css
+GRID = re.search(r'<div class="hero-grid" aria-hidden="true">.*?</div>', (SITE / "index.html").read_text(encoding="utf-8"), re.S)
+if not GRID: sys.exit("build_docs.py: no .hero-grid in the website's index.html")
+COVER = (f'<div class="doc-top"><div class="hero-art hero-cover">{GRID.group(0)}'
+         '<div class="ds-hero-words"><p class="hero-name">ASH</p><p class="hero-tag">Advanced Surveillance Hub</p></div></div></div>')
 FACTS = [("Name", "ASH, the Advanced Surveillance Hub"), ("Tagline", TAGLINE), ("Personality", "Clear, calm, precise, dependable"), ("Colours", "Signature Blue leads, with Sea Blue, Electric Cyan and Aqua Teal"), ("Typeface", "Archivo"), ("Contact", EMAIL)]
 FACTS_HTML = '<dl class="facts">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in FACTS) + "</dl>"
 INTRO = "The corporate identity of ASH: how the company looks and sounds, on paper, on screen and on a slide."

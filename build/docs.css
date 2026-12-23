@@ -166,18 +166,36 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 .ds-hero-words { grid-column: 1; grid-row: 1; padding: 28px; }
 .hero-name { margin: 0 !important; font-size: clamp(40px, 4.6vw, 68px) !important; line-height: .92 !important; font-weight: 600; letter-spacing: -.025em; font-stretch: 112%; color: var(--color-ice) !important; }
 .hero-tag { margin: 10px 0 0 3px !important; font-size: 14px !important; color: var(--color-mist) !important; }
-/* The cover: the words, and the still of the home page's block. The picture has empty room at its top, so it is pulled up;
-   a symbol stands at --x, --y on it, on its pole, in sizes that follow the picture's width (cqw) */
-.hero-cover { grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); align-items: center; background: var(--color-trench); }
-.hero-cover .ds-hero-words { align-self: end; }
-.cover-block { position: relative; grid-column: 2; grid-row: 1; margin: 5% -3% -6% -1%; container-type: inline-size; }
-.cover-block > img { width: 100%; height: auto; }
-.cover-mark { --size: max(26px, 6.6cqw); --stem: 5.4cqw; --disc: #fff; --pole: #7497c4; position: absolute; left: calc(var(--x) - var(--size) / 2); top: calc(var(--y) - var(--size) - var(--stem));
-  display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 9999px; background: var(--disc); box-shadow: 0 0 0 1px rgb(0 51 143 / .1), 0 5px 12px -3px rgb(10 38 70 / .38); }
-.cover-mark img { width: auto; height: calc(var(--size) * var(--h)); max-width: none; }
-.cover-mark::before { content: ""; position: absolute; top: 100%; left: 50%; width: 1px; height: var(--stem); background: var(--pole); }
-.cover-mark::after { content: ""; position: absolute; top: calc(100% + var(--stem) - 3px); left: calc(50% - 2.5px); width: 6px; height: 6px; border-radius: 9999px; background: var(--pole); box-shadow: 0 0 0 1.5px rgb(255 255 255 / .9); }
-[data-color-mode="dark"] .cover-mark { --disc: #051632; --pole: #7fa9bc; box-shadow: 0 0 0 1px rgb(140 190 215 / .24), 0 5px 12px -3px rgb(0 0 0 / .65); }
+/* The cover: the words on the ground of the website's hero. The words stand above the coordinates */
+.hero-cover { isolation: isolate; grid-template-columns: minmax(0, 1fr); aspect-ratio: 1.95; background: var(--color-abyss); }
+.hero-cover .ds-hero-words { padding-bottom: 60px; }
+/* The survey grid, as in the hero of the website (.hero-grid in website/src/styles.css). Change it there, change it here.
+   It is measured from the bottom right corner: --cell is one square, --ox and --oy are how far the last lines stand from that corner */
+.hero-grid { --cell: 5rem; --ox: 4.5rem; --oy: 1.5rem; --line: rgb(207 226 242 / .05); --tick: rgb(207 226 242 / .13); --cross: rgb(150 205 235 / .17); --gx: calc(var(--ox) - var(--cell)); --gy: calc(var(--oy) - var(--cell));
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; user-select: none; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--color-ice) 35%, transparent); opacity: .6; }
+[data-color-mode="dark"] .hero-grid { opacity: .75; }
+[data-color-mode="light"] .hero-grid { --line: rgb(30 80 140 / .06); --tick: rgb(30 80 140 / .15); --cross: rgb(30 80 140 / .2); }
+@media (min-width: 64rem) { .hero-grid { --cell: 7rem; --ox: 6.5rem; } }
+.hero-grid::before, .hero-grid::after { content: ""; position: absolute; inset: 0; }
+.hero-grid::before { background:   /* the lines, and the ticks along the edges */
+  linear-gradient(90deg, var(--line) 1px, transparent 0) right var(--gx) bottom 0 / var(--cell) var(--cell),
+  linear-gradient(var(--line) 1px, transparent 0) right 0 bottom var(--gy) / var(--cell) var(--cell),
+  linear-gradient(90deg, var(--tick) 1px, transparent 0) right var(--gx) bottom 0 / var(--cell) 14px repeat-x,
+  linear-gradient(90deg, var(--tick) 1px, transparent 0) right var(--gx) bottom 0 / calc(var(--cell) / 4) 7px repeat-x,
+  linear-gradient(var(--tick) 1px, transparent 0) right 0 bottom var(--gy) / 14px var(--cell) repeat-y,
+  linear-gradient(var(--tick) 1px, transparent 0) left 0 bottom var(--gy) / 14px var(--cell) repeat-y,
+  linear-gradient(var(--tick) 1px, transparent 0) right 0 bottom var(--gy) / 7px calc(var(--cell) / 4) repeat-y,
+  linear-gradient(var(--tick) 1px, transparent 0) left 0 bottom var(--gy) / 7px calc(var(--cell) / 4) repeat-y; }
+.hero-grid::after {   /* a small cross where two lines meet */
+  background:
+    linear-gradient(90deg, var(--cross) 1px, transparent 0) right var(--gx) bottom 0 / var(--cell) var(--cell),
+    linear-gradient(var(--cross) 1px, transparent 0) right 0 bottom var(--gy) / var(--cell) var(--cell);
+  mask:
+    linear-gradient(90deg, #000 13px, transparent 0) right calc(var(--gx) + 6px) bottom 0 / var(--cell) var(--cell),
+    linear-gradient(#000 13px, transparent 0) right 0 bottom calc(var(--gy) + 6px) / var(--cell) var(--cell);
+  mask-composite: intersect; }
+.hero-grid > span { position: absolute; bottom: calc(var(--oy) + var(--n, 0) * 2 * var(--cell) + .2rem); right: calc(var(--ox) + var(--e, 0) * 2 * var(--cell) - .45rem); translate: 100% 0; }
+.hero-grid > .north { right: auto; left: 1.25rem; translate: none; }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .card-link { position: relative; display: grid; align-content: start; gap: 4px; padding: 16px 44px 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--color-trench); text-decoration: none; transition: border-color .15s; }
 .card-link:hover { border-color: color-mix(in oklab, var(--color-ice) 22%, transparent); }
@@ -395,7 +413,9 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
   .cards, .pager { grid-template-columns: minmax(0, 1fr); }
   .hero-art { grid-template-columns: minmax(0, 1fr); }
     .ds-hero-words { grid-row: 2; padding: 20px; }
-  .hero-cover .cover-block { grid-column: 1; margin: 6% -2% -8%; }
+  .hero-cover { aspect-ratio: 1.45; }
+  .hero-cover .ds-hero-words { grid-row: 1; padding-bottom: 52px; }
   .doc { padding-top: 28px; }
 }
+@media (max-width: 480px) { .hero-grid > :nth-child(n+3):not(.north) { display: none; } }   /* a phone has room for two coordinates; the third would be cut off */
 
