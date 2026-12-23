@@ -13,11 +13,11 @@ The site is static: upload everything except `build/` to any web host. `index.ht
 ```
 designDocs/
 ├─ index.html          the site
-├─ ash-brand-kit.zip   every logo, the colours, the fonts, the pictures and the guidelines in one file
+├─ ash-brand-kit.zip   every logo, the colours, the fonts, the pictures, the backgrounds, the solution heroes and the guidelines in one file
 ├─ guidelines.md       the guidelines as plain text
 ├─ fonts/              Archivo and JetBrains Mono (SIL Open Font License)
 ├─ img/                the ASH logo, letters and icon (SVG and PNG), the colour sheet, the block, its close-ups, the depth lines,
-│                       pictures of the website, and the solution logos these pages show
+│                       the survey grid, the heroes of the four solutions, pictures of the website, and the solution logos these pages show
 └─ build/              the scripts and the text that make everything above (see build/README.md). Leave it out of the upload.
 ```
 

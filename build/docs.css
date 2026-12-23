@@ -320,6 +320,8 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 
 /* Downloads */
 .asset-art.pic { padding: 0; } .asset-art.pic { grid-template-rows: 100%; height: 190px; } .asset-art.pic img { height: 100%; width: auto; } .assets + p { margin-top: 16px !important; } .asset-art.wide { padding: 0; } .asset-art.wide img { width: 100%; height: 100%; object-fit: cover; }
+.asset-art:is(.hero, .close-up, .grid) { height: auto; padding: 0; } .asset-art.hero { aspect-ratio: 1920 / 676; } .asset-art.close-up { aspect-ratio: 16 / 9; } .asset-art:is(.hero, .close-up) img { width: 100%; height: 100%; object-fit: cover; }
+.asset-art.grid { position: relative; height: 190px; } .asset-art.grid img { position: absolute; right: 0; bottom: 0; max-width: none; max-height: none; }   /* its lower right corner at full size: any smaller and the lines are gone */
 
 @container (max-width: 640px) {
   .tiles:not(.t2), .pairs, .cards.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .small .sw, .small .sw:nth-child(n + 4) { grid-column: span 3; }
@@ -344,6 +346,7 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 .asset-art.logo img { height: 36px; width: auto; } .asset-art.icon img { height: 64px; }
 .asset-art.app-icon img { width: 88px; height: 88px; } .asset-art.letters img { height: 40px; width: auto; }
 .asset-name { min-width: 0; font-size: 13px; font-weight: 600; color: var(--color-ice); }
+.file-actions { display: flex; justify-content: flex-end; gap: 2px; } .file-actions .fmt { gap: 4px; padding: 0 8px; font-size: 12px; font-family: var(--font-mono); }
 .asset-actions .fmt { gap: 4px; padding: 0 8px; font-size: 12px; font-family: var(--font-mono); }
 .asset-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 8px 0 14px; }
 .asset-actions { display: flex; flex: none; gap: 2px; }

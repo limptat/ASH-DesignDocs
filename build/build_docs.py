@@ -87,24 +87,40 @@ SEARCH.extend(dict(t=n, s="Identity › Colour", h="colour-brand-colours", k=f"{
 SEARCH.extend(dict(t=n, s="Identity › Colour", h="colour-grounds-and-text", k=f"{h} {use}") for n, h, _c, use in NEUTRAL)
 
 # Downloads
-def dl(f, fmt): return (f'<a class="btn btn-ghost btn-sm fmt" href="{f}" download="{f.rsplit("/", 1)[-1]}" data-download aria-label="Download {f.rsplit("/", 1)[-1]}">{I_DOWNLOAD}<span>{fmt}</span></a>')
-def tile(base, title, ground, kind, note=""):
+def dl(f, fmt): return (f'<a class="btn btn-ghost btn-sm fmt" href="{f}" download="{f.rsplit("/", 1)[-1]}" data-download aria-label="Download {f.rsplit("/", 1)[-1]}" data-tip="Download {fmt}">{I_DOWNLOAD}<span>{fmt}</span></a>')
+def open_(f): return f'<a class="btn btn-ghost btn-sm btn-icon" href="{f}" target="_blank" rel="noopener" aria-label="Open {f.rsplit("/", 1)[-1]}" data-tip="Open">{I_OPEN}</a>'
+def actions(files): return "".join(dl(f, f.rsplit(".", 1)[-1].upper()) for f in files) + (open_(files[0]) if files[0].endswith((".svg", ".png", ".md")) else "")   # the row of the other Design Docs: SVG, PNG, open
+def tile(base, title, ground, kind, note="", pic=None):
+    """pic: a smaller picture to show here, where the file itself is large"""
     files = [f"img/{base}.{x}" for x in ("svg", "png") if (OUT / f"img/{base}.{x}").exists()]
-    return (f'<article class="asset"><div class="asset-art {kind}" style="background:{ground}"><img src="{files[0]}" alt="{esc(title)}" loading="lazy"></div><div class="asset-meta"><span class="asset-name">{title}</span>'
-            f'<div class="asset-actions">{"".join(dl(f, f[-3:].upper()) for f in files)}</div></div>' + (f'<p class="usage">{note}</p>' if note else "") + "</article>")
+    if not files: sys.exit(f"build_docs.py: no img/{base}.svg or .png. Run build_assets.py first")
+    return (f'<article class="asset"><div class="asset-art {kind}" style="background:{ground}"><img src="{f"img/{pic}" if pic else files[0]}" alt="{esc(title)}" loading="lazy"></div><div class="asset-meta"><span class="asset-name">{title}</span>'
+            f'<div class="asset-actions">{actions(files)}</div></div>' + (f'<p class="usage">{note}</p>' if note else "") + "</article>")
 W, G, S, N = "#ffffff", "#f1f3f4", "#00338f", "#020a1c"
 def tiles(rows, cls=""): return f'<div class="assets {cls}">' + "".join(tile(*r) for r in rows) + "</div>"
-FILES = [("img/ash-colours.svg", "Every colour as a swatch with its values. Opens in Figma and Illustrator"), ("fonts/archivo-variable.woff2", "Archivo, for websites. For a computer, get it from Google Fonts"),
-         ("fonts/jetbrains-mono-variable.woff2", "JetBrains Mono, for websites"), ("guidelines.md", "These guidelines as plain text")]
+FILES = [(["img/ash-colours.svg", "img/ash-colours.png"], "Every colour as a swatch with its values. The SVG opens in Figma and Illustrator"), (["fonts/archivo-variable.woff2"], "Archivo, for websites. For a computer, get it from Google Fonts"),
+         (["fonts/jetbrains-mono-variable.woff2"], "JetBrains Mono, for websites"), (["guidelines.md"], "These guidelines as plain text")]
+# Made by build_assets.py: the solutions' heroes, the survey grid and the close-ups, each by day and at night
+TIMES = [("day", "by day", "", "#f4f8fa"), ("night", "at night", "-dark", N)]
+HEROES = [(f"ash-hero-{k}-{w}", f"{n} {t}", g, "hero", "", f"ash-hero-{k}-{w}.webp") for k, n, *_ in PLATFORMS for w, t, _d, g in TIMES]
+CLOSEUPS = [(f"ash-closeup-{pic}-{w}", f"{d} {t}", g, "close-up", "", f"detail-{pic}{dark}.webp") for _k, _n, d, _l, _h, _u, pic in PLATFORMS for w, t, dark, g in TIMES]
 page("downloads", "Resources", "Downloads", "Every file of the identity. SVG for screens and print, PNG for Word, PowerPoint and email.", [
-    sec("downloads", "Everything at once", f'<p class="kit-row">{kit_button()}<span class="kit-note"><code>{KIT}</code></span></p>'),
+    sec("downloads", "Everything at once", f'<p class="kit-row">{kit_button()}<span class="kit-note"><code>{KIT}</code> · KIT_SIZE</span></p>'),
     sec("downloads", "ASH logo", tiles([("ash-logo", "Colour", W, "logo", "For white and light grounds"), ("ash-logo-reversed", "Reversed", S, "logo", "For Signature Blue and Night"), ("ash-logo-black", "Black", G, "logo", "One colour, light ground"), ("ash-logo-white", "White", N, "logo", "One colour, or on a picture")], "two")),
     sec("downloads", "Letters and icon", tiles([("ash-letters", "Letters", W, "letters", "Where the logo would be under 32px"), ("ash-letters-reversed", "Letters, reversed", N, "letters", "The same, on dark grounds"), ("ash-letters-black", "Letters, black", G, "letters", "One colour, light ground"), ("ash-letters-white", "Letters, white", N, "letters", "One colour, or on a picture"), ("favicon", "Favicon", W, "app-icon", "For the browser tab"), ("ash-icon", "Icon", W, "app-icon", "A square with room around the letters"), ("ash-icon-reversed", "Icon, reversed", S, "app-icon", "For profile pictures"), ("ash-icon-black", "Icon, black", G, "app-icon", "One colour, light ground"), ("ash-icon-white", "Icon, white", N, "app-icon", "One colour, dark ground")])
         + "<p><strong>To decide:</strong> ASH has no symbol of its own yet, so the letters stand in for one.</p>"),
-    sec("downloads", "Pictures and pattern", tiles([("ash-block-day", "The block by day", "#f4f8fa", "pic", "2400 × 1920, transparent"), ("ash-block-night", "The block at night", N, "pic", "2400 × 1920, transparent"), ("ash-depth-lines", "Depth lines", W, "wide", "For white"), ("ash-depth-lines-reversed", "Depth lines, reversed", S, "wide", "For Signature Blue and Night")], "two")),
-    sec("downloads", "Colours, fonts and text", '<div class="table-wrap"><table class="files"><tbody>' + "".join(f'<tr><td><code>{f.rsplit("/", 1)[-1]}</code></td><td>{d}</td><td><div class="file-actions">{dl(f, f.rsplit(".", 1)[-1].upper())}</div></td></tr>' for f, d in FILES) + "</tbody></table></div>"),
+    sec("downloads", "Solution heroes", "<p>The picture at the top of each solution's page on the website, without the logo, the words and the button. Use each one for its own solution only. The SVG is 1920 × 676, the PNG twice that.</p>" + tiles(HEROES, "two")),
+    sec("downloads", "Backgrounds", "<p>The survey grid is the coordinate background of the website, as pale as it is there. In the SVG its ground is a layer of its own, so you can take it out. The depth lines have no ground.</p>"
+        + tiles([("ash-survey-grid-day", "Survey grid by day", "#f4f8fa", "grid", "1920 × 1080, on Daylight"), ("ash-survey-grid-night", "Survey grid at night", N, "grid", "1920 × 1080, on Night"), ("ash-depth-lines", "Depth lines", W, "wide", "For white"), ("ash-depth-lines-reversed", "Depth lines, reversed", S, "wide", "For Signature Blue and Night")], "two")),
+    sec("downloads", "The block and its close-ups", "<p>These are pictures of a 3D model, so they are PNG only. The block is 2400 × 1920 with a transparent ground, a close-up is 1920 × 1200.</p>"
+        + tiles([("ash-block-day", "The block by day", "#f4f8fa", "pic", "", "block-home.webp"), ("ash-block-night", "The block at night", N, "pic", "", "block-home-dark.webp")] + CLOSEUPS, "two")),
+    sec("downloads", "Colours, fonts and text", '<div class="table-wrap"><table class="files"><tbody>' + "".join(f'<tr><td><code>{fs[0].rsplit("/", 1)[-1]}</code></td><td>{d}</td><td><div class="file-actions">{actions(fs)}</div></td></tr>' for fs, d in FILES) + "</tbody></table></div>"),
     sec("downloads", "Solution logos", "<p>Take these from the solution's own Design Docs, so you always have the latest: " + ", ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for _k, n, _dd, _l, _h, u, _i in PLATFORMS) + ".</p>"),
 ])
+
+SEARCH.extend(dict(t=f"{n} hero", s="Resources › Downloads", h="downloads-solution-heroes", k="product hero picture banner background day night svg png") for _k, n, *_ in PLATFORMS)
+SEARCH.append(dict(t="Survey grid files", s="Resources › Downloads", h="downloads-backgrounds", k="coordinate coordinates background bg grid svg png"))
+SEARCH.append(dict(t="Close-up files", s="Resources › Downloads", h="downloads-the-block-and-its-close-ups", k="land water seabed ground picture png"))
 
 # ── Sidebar, On this page, previous and next ───────────────────────────────
 GROUPS = []
@@ -141,9 +157,11 @@ def plain(text):
 
 # ── The brand kit: (file here, its place in the kit) ───────────────────────
 ASH_LOGOS = sorted(f.name for f in (OUT / "img").glob("ash-*") if re.match(r"ash-(logo|letters|icon)", f.name)) + ["favicon.svg", "favicon.png"]
-KIT_FILES = ([(f"img/{f}", f"logo/{f}") for f in ASH_LOGOS] + [("img/ash-colours.svg", "colour/ash-colours.svg")]
+KIT_FILES = ([(f"img/{f}", f"logo/{f}") for f in ASH_LOGOS] + [(f"img/{f}", f"colour/{f}") for f in ("ash-colours.svg", "ash-colours.png")]
              + [(f"fonts/{f}", f"fonts/{f}") for f in ("archivo-variable.woff2", "jetbrains-mono-variable.woff2")]
-             + [(f"img/{f}", f"pictures/{f}") for f in ("ash-block-day.png", "ash-block-night.png", "ash-depth-lines.svg", "ash-depth-lines-reversed.svg")] + [("guidelines.md", "guidelines.md")])
+             + [(f"img/{f}", f"pictures/{f}") for f in ("ash-block-day.png", "ash-block-night.png")] + [(f"img/{b}.png", f"pictures/{b}.png") for b, *_ in CLOSEUPS]
+             + [(f"img/{b}.{x}", f"backgrounds/{b}.{x}") for b in ("ash-survey-grid-day", "ash-survey-grid-night", "ash-depth-lines", "ash-depth-lines-reversed") for x in ("svg", "png")]
+             + [(f"img/{b}.{x}", f"solution-heroes/{b}.{x}") for b, *_ in HEROES for x in ("svg", "png")] + [("guidelines.md", "guidelines.md")])
 KIT_JSON = json.dumps({"root": "ash-brand-kit/", "files": KIT_FILES}).replace("<", "\\u003c")
 with zipfile.ZipFile(OUT / KIT, "w") as z:
     for f, name in KIT_FILES:
@@ -154,6 +172,7 @@ with zipfile.ZipFile(OUT / KIT, "w") as z:
 MODE_JS = (HERE / "source/color-mode.js").read_text()
 FONT_FACES = ('@font-face{font-family:"Archivo";src:url("fonts/archivo-variable.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}\n'
               '@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-variable.woff2") format("woff2");font-weight:100 800;font-display:swap}\n')
+pages_html = pages_html.replace("KIT_SIZE", f"{(OUT / KIT).stat().st_size / 1e6:.0f} MB")
 search_json = json.dumps(SEARCH, ensure_ascii=False).replace("</", "<\\/")
 letters = both("ash-letters")
 doc = f'''<!DOCTYPE html>
