@@ -273,16 +273,16 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
 .ds-hero-words { grid-column: 1; grid-row: 1; padding: 28px; }
 .hero-name { margin: 0 !important; font-size: clamp(40px, 4.6vw, 68px) !important; line-height: .92 !important; font-weight: 600; letter-spacing: -.025em; font-stretch: 112%; color: var(--color-ice) !important; }
 .hero-tag { margin: 10px 0 0 3px !important; font-size: 14px !important; color: var(--color-mist) !important; }
-/* The cover: the words on the ground of the website's hero. The words stand above the coordinates */
-.hero-cover { isolation: isolate; grid-template-columns: minmax(0, 1fr); aspect-ratio: 1.95; background: var(--color-abyss); }
-.hero-cover .ds-hero-words { padding-bottom: 60px; }
-/* The survey grid, as in the hero of the website (.hero-grid in website/src/styles.css). Change it there, change it here.
+/* The cover: the words on the ground of the website's hero. Its height and the place of the words are those of the platforms' Design Docs:
+   270px, and 240px on a phone */
+.hero-cover { isolation: isolate; grid-template-columns: minmax(0, 1fr); height: 270px; background: var(--color-abyss); }
+/* The survey grid, as in the hero of the website (.hero-grid in website/src/styles.css). Change it there, change it here. The squares have the
+   size they have there on a tablet, because the cover is small, and the coordinates that would run under the words are left out.
    It is measured from the bottom right corner: --cell is one square, --ox and --oy are how far the last lines stand from that corner */
 .hero-grid { --cell: 5rem; --ox: 4.5rem; --oy: 1.5rem; --line: rgb(207 226 242 / .05); --tick: rgb(207 226 242 / .13); --cross: rgb(150 205 235 / .17); --gx: calc(var(--ox) - var(--cell)); --gy: calc(var(--oy) - var(--cell));
   position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; user-select: none; font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--color-ice) 35%, transparent); opacity: .6; }
 [data-color-mode="dark"] .hero-grid { opacity: .75; }
 [data-color-mode="light"] .hero-grid { --line: rgb(30 80 140 / .06); --tick: rgb(30 80 140 / .15); --cross: rgb(30 80 140 / .2); }
-@media (min-width: 64rem) { .hero-grid { --cell: 7rem; --ox: 6.5rem; } }
 .hero-grid::before, .hero-grid::after { content: ""; position: absolute; inset: 0; }
 .hero-grid::before { background:   /* the lines, and the ticks along the edges */
   linear-gradient(90deg, var(--line) 1px, transparent 0) right var(--gx) bottom 0 / var(--cell) var(--cell),
@@ -303,6 +303,7 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
   mask-composite: intersect; }
 .hero-grid > span { position: absolute; bottom: calc(var(--oy) + var(--n, 0) * 2 * var(--cell) + .2rem); right: calc(var(--ox) + var(--e, 0) * 2 * var(--cell) - .45rem); translate: 100% 0; }
 .hero-grid > .north { right: auto; left: 1.25rem; translate: none; }
+.hero-grid > :nth-child(n+4):not(.north) { display: none; }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .card-link { position: relative; display: grid; align-content: start; gap: 4px; padding: 16px 44px 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--color-trench); text-decoration: none; transition: border-color .15s; }
 .card-link:hover { border-color: color-mix(in oklab, var(--color-ice) 22%, transparent); }
@@ -520,11 +521,11 @@ table.files .file-link code { white-space: nowrap; overflow-wrap: normal; word-b
   .cards, .pager { grid-template-columns: minmax(0, 1fr); }
   .hero-art { grid-template-columns: minmax(0, 1fr); }
     .ds-hero-words { grid-row: 2; padding: 20px; }
-  .hero-cover { aspect-ratio: 1.45; }
-  .hero-cover .ds-hero-words { grid-row: 1; padding-bottom: 52px; }
+  .hero-cover { height: 240px; }
+  .hero-cover .ds-hero-words { grid-row: 1; }
+  .hero-grid > :nth-child(n+2):not(.north) { display: none; }
   .doc { padding-top: 28px; }
 }
-@media (max-width: 480px) { .hero-grid > :nth-child(n+3):not(.north) { display: none; } }   /* a phone has room for two coordinates; the third would be cut off */
 
 
 </style>
