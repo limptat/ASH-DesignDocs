@@ -2,7 +2,7 @@
 
 The corporate identity of **ASH**, the Advanced Surveillance Hub: logo, colour, typography, graphics and writing, and how they look on cards, letters, slides, the website and social profiles.
 
-ASH is a company, not a product, so there are no design tokens, components or code here. Those belong to the four platforms, and each has its own Design Docs. The overview links to all four.
+ASH is a company, not a product, so there are no design tokens, components or code here. Those belong to the four solutions, and each has its own Design Docs. The overview links to all four.
 
 ## Put it online
 
@@ -17,7 +17,7 @@ designDocs/
 ├─ guidelines.md       the guidelines as plain text
 ├─ fonts/              Archivo and JetBrains Mono (SIL Open Font License)
 ├─ img/                the ASH logo, letters and icon (SVG and PNG), the colour sheet, the block, its close-ups, the depth lines,
-│                       pictures of the website, and the platform logos these pages show
+│                       pictures of the website, and the solution logos these pages show
 └─ build/              the scripts and the text that make everything above (see build/README.md). Leave it out of the upload.
 ```
 

@@ -72,7 +72,7 @@ CARDS = [("logo", "Logo", "The files, the clear space and what not to do."), ("c
          ("graphics", "Graphics", "The block, its close-ups, depth lines and the survey grid."), ("writing", "Writing", "The voice, the names and the contact details."), ("stationery", "Applications", "Cards, letters, slides, the website and social profiles.")]
 cards = "".join(f'<a class="card-link" href="#{h}"><span class="card-title">{t}</span><span class="card-text">{d}</span><span class="card-go">{I_RIGHT}</span></a>' for h, t, d in CARDS)
 page("overview", "Brand", "ASH", INTRO, [
-    sec("overview", "The four platforms", "<p>Each platform has its own Design Docs, for its login page and its product. Open them here.</p>" + VISUALS["platforms"]),
+    sec("overview", "The four solutions", "<p>Each solution has its own Design Docs, for its login page and its product. Open them here.</p>" + VISUALS["platforms"]),
     sec("overview", "In these docs", f'<div class="cards three">{cards}</div>'),
     sec("overview", "The brand kit", f'<p>Every logo, the colours, the fonts and the pictures in one file. For a single file, see <a href="#downloads">Downloads</a>.</p><p class="kit-row">{kit_button()}</p>'),
 ], nav="Overview", top=COVER, extra=FACTS_HTML, hide_title=True)
@@ -103,7 +103,7 @@ page("downloads", "Resources", "Downloads", "Every file of the identity. SVG for
         + "<p><strong>To decide:</strong> ASH has no symbol of its own yet, so the letters stand in for one.</p>"),
     sec("downloads", "Pictures and pattern", tiles([("ash-block-day", "The block by day", "#f4f8fa", "pic", "2400 × 1920, transparent"), ("ash-block-night", "The block at night", N, "pic", "2400 × 1920, transparent"), ("ash-depth-lines", "Depth lines", W, "wide", "For white"), ("ash-depth-lines-reversed", "Depth lines, reversed", S, "wide", "For Signature Blue and Night")], "two")),
     sec("downloads", "Colours, fonts and text", '<div class="table-wrap"><table class="files"><tbody>' + "".join(f'<tr><td><code>{f.rsplit("/", 1)[-1]}</code></td><td>{d}</td><td><div class="file-actions">{dl(f, f.rsplit(".", 1)[-1].upper())}</div></td></tr>' for f, d in FILES) + "</tbody></table></div>"),
-    sec("downloads", "Platform logos", "<p>Take these from the platform's own Design Docs, so you always have the latest: " + ", ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for _k, n, _dd, _l, _h, u, _i in PLATFORMS) + ".</p>"),
+    sec("downloads", "Solution logos", "<p>Take these from the solution's own Design Docs, so you always have the latest: " + ", ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for _k, n, _dd, _l, _h, u, _i in PLATFORMS) + ".</p>"),
 ])
 
 # ── Sidebar, On this page, previous and next ───────────────────────────────
@@ -112,7 +112,7 @@ for p in PAGES:
     if not GROUPS or GROUPS[-1][0] != p["group"]: GROUPS.append((p["group"], []))
     GROUPS[-1][1].append(p)
 side = "".join(f'<div class="nav-group"><p class="nav-head">{g}</p><ul>' + "".join(f'<li><a href="#{p["id"]}" data-nav="{p["id"]}">{p["nav"]}</a></li>' for p in ps) + "</ul></div>" for g, ps in GROUPS)
-side += ('<div class="nav-group"><p class="nav-head">Platforms</p><ul>' + "".join(f'<li><a class="nav-out" href="{u}" target="_blank" rel="noopener">{n}{I_OPEN}</a></li>' for _k, n, _dd, _l, _h, u, _i in PLATFORMS) + "</ul></div>")
+side += ('<div class="nav-group"><p class="nav-head">Solutions</p><ul>' + "".join(f'<li><a class="nav-out" href="{u}" target="_blank" rel="noopener">{n}{I_OPEN}</a></li>' for _k, n, _dd, _l, _h, u, _i in PLATFORMS) + "</ul></div>")
 pages_html = ""
 for i, p in enumerate(PAGES):
     toc = "".join(f'<li><a href="#{sid}" data-toc="{sid}">{st}</a></li>' for sid, st, _ in p["sections"] if st)
@@ -135,7 +135,7 @@ def plain(text):
     text = text.replace(" Click a value to copy it.", "")
     text = re.sub(r"^\{\{[\w-]+\}\}\n\n?", "", text, flags=re.M)          # a picture has no words here
     return re.sub(r"^### [^\n]+\n+(?=###? |\Z)", "", text, flags=re.M)     # and neither has a section that was only a picture
-(OUT / "guidelines.md").write_text("# ASH corporate identity\n\n" + INTRO + "\n\n" + "\n".join(f"- **{k}:** {v}" for k, v in FACTS) + "\n\nThe Design Docs of the four platforms:\n\n"
+(OUT / "guidelines.md").write_text("# ASH corporate identity\n\n" + INTRO + "\n\n" + "\n".join(f"- **{k}:** {v}" for k, v in FACTS) + "\n\nThe Design Docs of the four solutions:\n\n"
                                    + "\n".join(f"- {n}: {u}" for _k, n, _dd, _l, _h, u, _i in PLATFORMS) + "\n\n" + plain(GUIDE))
 (OUT / "README.md").write_text((HERE / "folder_readme.md").read_text().replace("{DATE}", TODAY_LONG))
 
@@ -162,7 +162,7 @@ doc = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASH Design Docs</title>
-<meta name="claude:search" content="ASH Design Docs: the corporate identity of ASH, the Advanced Surveillance Hub, with links to the Design Docs of its four platforms, ARAH, AIROV, SeabedAI and Smart GeoRisk. People look up the logo, clear space, colours with HEX, RGB and CMYK values, typography, graphics and voice, see them on cards, letters, slides, the website and social profiles, and download the brand kit. Also called brand guidelines, a brand book or a style guide. Light and dark, with a sidebar of pages.">
+<meta name="claude:search" content="ASH Design Docs: the corporate identity of ASH, the Advanced Surveillance Hub, with links to the Design Docs of its four solutions, ARAH, AIROV, SeabedAI and Smart GeoRisk. People look up the logo, clear space, colours with HEX, RGB and CMYK values, typography, graphics and voice, see them on cards, letters, slides, the website and social profiles, and download the brand kit. Also called brand guidelines, a brand book or a style guide. Light and dark, with a sidebar of pages.">
 <meta name="theme-color" content="#F4F8FA">
 <meta name="description" content="The corporate identity of ASH: logo, colour, typography, graphics, writing and applications.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">

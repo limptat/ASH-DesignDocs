@@ -9,7 +9,7 @@ The corporate identity of ASH: how the company looks and sounds, on paper, on sc
 - **Typeface:** Archivo
 - **Contact:** hi@ash.io
 
-The Design Docs of the four platforms:
+The Design Docs of the four solutions:
 
 - ARAH: https://limptat.github.io/Arah-DesignDocs/
 - AIROV: https://limptat.github.io/AIROV-DesignDocs/
@@ -17,7 +17,7 @@ The Design Docs of the four platforms:
 - Smart GeoRisk: https://limptat.github.io/SmartGeoRisk-DesignDocs/
 
 ## About ASH
-Who ASH is, what it does, and how the four platforms belong to it.
+Who ASH is, what it does, and how the four solutions belong to it.
 
 ### Who we are
 ASH is short for **Advanced Surveillance Hub**. It brings geospatial data, advanced analysis and operational decisions together in one connected ecosystem, from the road down to below the seabed. ASH is part of AFED Digital.
@@ -33,11 +33,11 @@ ASH is short for **Advanced Surveillance Hub**. It brings geospatial data, advan
 - **Dependable.** We show our evidence, and a person has the last word.
 
 ### How the brand is built
-ASH is the company. The four platforms are its work: each has its own logo, its own look and its own Design Docs. The order never changes. It follows depth, from the road down.
+ASH is the company. The four solutions are its work: each has its own logo, its own look and its own Design Docs. The order never changes. It follows depth, from the road down.
 
-- ASH and a platform never share a line as equals. ASH signs first (the header, the letterhead, the first slide); the platforms follow, side by side.
-- Don't use the ASH logo as a platform's logo, and don't list ASH as a fifth platform.
-- Colours, logos and screens of a platform come from that platform's Design Docs. These docs are for ASH, the company.
+- ASH and a solution never share a line as equals. ASH signs first (the header, the letterhead, the first slide); the solutions follow, side by side.
+- Don't use the ASH logo as a solution's logo, and don't list ASH as a fifth solution.
+- Colours, logos and screens of a solution come from that solution's Design Docs. These docs are for ASH, the company.
 
 ## Logo
 Three joined letters with the full name beside them. Use the files below; never redraw the logo.
@@ -72,8 +72,8 @@ Pick the file for the ground. Don't put a box behind the logo to make the wrong 
 - Turn it
 - Put it on a busy picture
 
-### Beside the platform logos
-The four platform logos have different shapes, so match them by eye, not by height. At these sizes they look equal: ARAH 38, AIROV 22, SeabedAI 25, Smart GeoRisk 44. Keep the proportions at any size, and keep the order.
+### Beside the solution logos
+The four solution logos have different shapes, so match them by eye, not by height. At these sizes they look equal: ARAH 38, AIROV 22, SeabedAI 25, Smart GeoRisk 44. Keep the proportions at any size, and keep the order.
 
 ### Beside a partner's logo
 Put ASH first, then a thin line, then the partner. The gap on each side of the line is the logo's clear space. Match the partner's logo to the height of the ASH letters, by eye.
@@ -118,7 +118,7 @@ Text needs a contrast of at least 4.5 to 1, or 3 to 1 for headlines of 24px (18p
 ### Rules
 - Covers and signs are Signature Blue with white text. Buttons on the website are Sea Blue with white text.
 - Electric Cyan and Aqua Teal belong on dark grounds. On white they are too pale for text.
-- Green, amber and red mean a status in the platforms. Don't use them as ASH's colours.
+- Green, amber and red mean a status in the solutions. Don't use them as ASH's colours.
 - No gradients in the logo, in text or on buttons.
 
 ### In print
@@ -139,7 +139,7 @@ Regular for reading, Medium for labels and captions, SemiBold for headlines, nam
 
 ### Rules
 - Headlines are SemiBold at a width of 112%. The wider letters echo the logo. Everything else is at the normal width.
-- Use sentence case: *Four platforms, one view*, not *Four Platforms, One View*. Capitals are for ASH, ARAH and AIROV only.
+- Use sentence case: *Four solutions, one view*, not *Four Solutions, One View*. Capitals are for ASH, ARAH and AIROV only.
 - Set text flush left. Keep a line to about 65 characters.
 - Two weights on a page are enough: SemiBold to lead, Regular to read.
 
@@ -153,7 +153,7 @@ Only for measurements in a drawing, such as a depth or a time on a map. Never fo
 ASH shows one picture: the ground, cut open. Everything else is taken from it.
 
 ### The block
-One block of ground with the four platforms at their own depth: ARAH on the land, AIROV on the water, SeabedAI on the seabed and Smart GeoRisk below it. It is the first picture people see on the website, on a cover or on a stand.
+One block of ground with the four solutions at their own depth: ARAH on the land, AIROV on the water, SeabedAI on the seabed and Smart GeoRisk below it. It is the first picture people see on the website, on a cover or on a stand.
 
 - Show it whole, with its shadow, on Daylight or on Night. Give it room and let nothing touch it.
 - Always from this angle. Don't flip it, tilt it or change its colours.
@@ -171,6 +171,8 @@ Thin lines, a small cross where they meet, and coordinates off the coast of Tere
 
 ### Icons
 Line icons from [Lucide](https://lucide.dev), 24px grid, 2px line, round ends. One colour, the same as the text beside them.
+
+One exception: the three main features on a solution's page of the website have outline icons from Material Symbols Rounded, in Sea Blue on a rounded tile.
 
 ### Photographs
 There are none in the identity yet. If you need one, show real work: vessels, survey teams, roads and control rooms, in daylight and without filters. No stock handshakes, no glowing globes.
@@ -195,7 +197,7 @@ ASH sounds like a good survey report: clear, calm and exact.
 | Smart GeoRisk | SGR, SmartGeoRisk, Smart Georisk |
 
 - Write the full name once, then ASH: *ASH, the Advanced Surveillance Hub, …*
-- List the platforms in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk.
+- List the solutions in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk.
 - `sgr` is for file names only.
 
 ### Contact details
@@ -225,18 +227,19 @@ A widescreen slide, 16 to 9. One idea on each slide, and room around it.
 - Titles say the point: *Fewer days offshore*, not *Benefits*. 32 to 40 pt, two lines at most.
 - Text is 18 pt or more. If it doesn't fit, it is two slides.
 - Dark slides open, divide and close. Content slides are white.
-- A platform's own deck follows that platform's Design Docs, with ASH on the last slide.
+- A solution's own deck follows that solution's Design Docs, with ASH on the last slide.
 
 ## Website and social
 The website is where most people meet ASH first.
 
 ### The website
-- Every page has the same header, menus and footer, with the ASH logo top left.
-- The home page opens on the block and the tagline. Then the four platforms, two by two.
-- A platform's page opens with the picture and colours of that platform's own login page. Below it, the page is ASH's again.
+- Every page has the same header, menus and footer, with the ASH logo top left. The four solutions are under *Solutions* in the header.
+- The footer shows the way to ASH as an ARAH route, drawn along the lines of the survey grid, with *Get directions* beside it.
+- The home page opens on the block and the tagline. Then the four solutions, two by two.
+- A solution's page opens with the picture and colours of that solution's own login page. Below it, the page is ASH's again.
 - The main button is a pill in Sea Blue. One to a view.
 - Every page works by day and at night. The website always opens by day, and a visitor's choice holds for that visit.
-- *Explore* on a platform's page opens that platform's login page in a new tab. The login pages always open at night.
+- *Explore* on a solution's page opens that solution's login page in a new tab. The login pages always open at night.
 
 ### Social profiles
 - Profile picture: the letters, never the full logo. The circle cuts nothing off.
