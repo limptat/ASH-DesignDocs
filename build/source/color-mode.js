@@ -7,9 +7,9 @@
    device for good and kept in step across open tabs: in localStorage,
    "ash-family.colorMode". Links carry it as well (page.html#dark), so a page
    opened from here, such as the ASH website, starts in the same mode. The website
-   keeps a choice for one visit only, and the login pages of the four platforms
-   always open in dark. A link needs nothing for
-   that; for location.href = … in a script, use ASH.colorMode.carry(url).
+   keeps a choice for one visit only, and the login page of each platform opens
+   in a mode of its own (ARAH in light, the other three in dark). A link needs
+   nothing for that; for location.href = … in a script, use ASH.colorMode.carry(url).
 
    Markup for the switch (any number per page):
      <div class="mode-switch" role="group" aria-label="Colour mode">

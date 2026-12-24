@@ -1,5 +1,4 @@
 {
-  const root = document.documentElement;
   const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -125,7 +124,6 @@
   /* ── Pages: one per hash ── */
   const pages = $$('[data-page]');
   const navLinks = $$('.sidebar a[data-nav]');
-  const main = $('#main');
   let current = null, tocObserver = null;
 
   function setupToc(page) {

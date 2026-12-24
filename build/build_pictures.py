@@ -18,7 +18,7 @@ OUT = HERE.parent / "img"
 WHAT = sys.argv[1] if len(sys.argv) > 1 else "all"
 GROUND = {"light": "#f4f8fa", "dark": "#020a1c"}
 # The close-ups: left, top and width on a picture of the block 2000 wide; they are 16 to 10
-DETAILS = {"land": (500, 236, 480), "water": (1110, 330, 400), "seabed": (980, 690, 380), "ground": (222, 600, 340)}
+DETAILS = {"land": (430, 180, 430), "water": (1140, 316, 400), "seabed": (980, 690, 380), "ground": (150, 596, 330)}
 PAGES = {"home": "index.html", "platform": "seabedai.html"}
 
 class Quiet(http.server.SimpleHTTPRequestHandler):

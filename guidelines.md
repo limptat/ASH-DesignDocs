@@ -235,11 +235,11 @@ The website is where most people meet ASH first.
 ### The website
 - Every page has the same header, menus and footer, with the ASH logo top left. The four solutions are under *Solutions* in the header. A thin outline in the menu marks where you are.
 - The footer shows the way to ASH as an ARAH route, drawn along the lines of the survey grid, with *Get directions* beside it.
-- The home page opens on the block and the tagline. Then the four solutions, two by two.
+- The home page opens on the block and the tagline. Then the four solutions, one card each, side by side. They hang from one line, each a step deeper than the last: on the road, in the water, on the seabed and under it. On a tablet they stand two by two, on a phone one below the other.
 - A solution's page opens with the picture and colours of that solution's own login page. Below it, the page is ASH's again: one section with what the solution does, who it is for and its three main features, then the footer. All four pages follow this layout.
 - The main button is a pill in Sea Blue. One to a view.
 - Every page works by day and at night. The website always opens by day, and a visitor's choice holds for that visit.
-- *Explore* on a solution's page opens that solution's login page in a new tab. The login pages always open at night.
+- *Explore* on a solution's page opens that solution's login page in a new tab. Each login page opens in a mode of its own: ARAH's by day, the other three at night.
 
 ### Social profiles
 - Profile picture: the letters, never the full logo. The circle cuts nothing off.

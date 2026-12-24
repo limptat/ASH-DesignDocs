@@ -21,4 +21,4 @@ designDocs/
 └─ build/              the scripts and the text that make everything above (see build/README.md). Leave it out of the upload.
 ```
 
-Everything outside `build/` is generated, last on 23 December 2026. To change it, edit the text or the pictures in `build/` and rebuild. Don't edit the generated files by hand.
+Everything outside `build/` is generated, last on 24 December 2026. To change it, edit the text or the pictures in `build/` and rebuild. Don't edit the generated files by hand.

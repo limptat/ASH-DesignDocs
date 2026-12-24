@@ -26,7 +26,7 @@ MODES = (("light", "day"), ("dark", "night"))
 GROUND = {"light": "#f4f8fa", "dark": "#020a1c"}
 HEROES = ("arah", "airov", "seabedai", "sgr")
 # The close-ups: left, top and width on a picture of the block 2000 wide; the same as DETAILS in build_pictures.py
-DETAILS = {"land": (500, 236, 480), "water": (1110, 330, 400), "seabed": (980, 690, 380), "ground": (222, 600, 340)}
+DETAILS = {"land": (430, 180, 430), "water": (1140, 316, 400), "seabed": (980, 690, 380), "ground": (150, 596, 330)}
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
