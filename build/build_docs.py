@@ -199,7 +199,7 @@ doc = f'''<!DOCTYPE html>
     <button type="button" class="btn btn-ghost btn-sm btn-icon menu-btn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">{I_MENU}</button>
     <a class="brand" href="#overview" aria-label="ASH Design Docs, overview">{letters}<span class="brand-name">Design Docs</span></a>
     <span class="version">{VERSION}</span>
-    <button type="button" class="search-btn" data-open-search aria-label="Search">{I_SEARCH}<span class="search-label">Quick search…</span><kbd class="kbd">⌘K</kbd></button>
+    <button type="button" class="search-btn" data-open-search aria-keyshortcuts="Meta+K Control+K">{I_SEARCH}<span class="search-label">Quick search…</span><kbd class="kbd">⌘K</kbd></button>
     <div class="mode-switch" role="group" aria-label="Colour mode">
       <button type="button" data-set-mode="light" aria-pressed="true" aria-label="Light mode" data-tip="Light mode">{I_SUN}</button>
       <button type="button" data-set-mode="dark" aria-pressed="false" aria-label="Dark mode" data-tip="Dark mode">{I_MOON}</button>
