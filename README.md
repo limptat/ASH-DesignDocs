@@ -1,6 +1,6 @@
 # ASH Design Docs
 
-The corporate identity of **ASH**, the Advanced Surveillance Hub: logo, colour, typography, graphics and writing, and how they look on cards, letters, slides, the website and social profiles.
+The corporate identity of **ASH**, the Agentic Surveillance Hub: logo, colour, typography, graphics and writing, and how they look on cards, letters, slides, the website and social profiles.
 
 ASH is a company, not a product, so there are no design tokens, components or code here. Those belong to the four solutions, and each has its own Design Docs. The overview links to all four.
 

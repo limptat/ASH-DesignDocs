@@ -2,7 +2,7 @@
 
 The colour files are the website's own (`assets/img`); `build_logos.py` makes the letters, the one-colour logos and the site icons from them, and a PNG of every ASH file. They don't take CSS `color`, so pick the file for the ground.
 
-- `ash-logo.svg`: the logo for white and light grounds. The three joined letters in Sea Blue, *Advanced Surveillance Hub* in Signature Blue beside them. 175 × 32.
+- `ash-logo.svg`: the logo for white and light grounds. The three joined letters in Sea Blue, *Agentic Surveillance Hub* in Signature Blue beside them. 175 × 32.
 - `ash-logo-reversed.svg`: the logo for Signature Blue and dark grounds, and dark mode. Electric Cyan letters, near-white descriptor (`#F7F7F7`).
 - `ash-logo-black.svg`: one colour, near-black (`#181818`), for light grounds where colour isn't possible: print, engraving, partner pages in one colour.
 - `ash-logo-white.svg`: one colour, white, for dark grounds and photos where colour isn't possible.

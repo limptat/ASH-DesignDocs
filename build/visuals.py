@@ -114,14 +114,14 @@ def _():
 
 @V("architecture")
 def _():
-    return figure(f'<div class="arch-top">{both("ash-logo", "ASH, Advanced Surveillance Hub", height=44)}<span>The company</span></div>'
+    return figure(f'<div class="arch-top">{both("ash-logo", "ASH, Agentic Surveillance Hub", height=44)}<span>The company</span></div>'
         '<div class="arch-row">' + "".join(f'<div class="arch-one">{both("detail-" + pic, "", "arch-pic", "webp", "-dark", width=960, height=600)}<span class="arch-logo">{both(k + "-logo", n, height=round(h * .7))}</span><span class="arch-depth">{d}</span></div>'
                                            for k, n, d, _l, h, _u, pic in PLATFORMS) + "</div>", "arch")
 
 # ── Logo ───────────────────────────────────────────────────────────────────
 @V("logo-parts")
 def _():
-    return figure(f'<div class="parts"><div class="parts-logo">{both("ash-logo", "ASH, Advanced Surveillance Hub")}</div>'
+    return figure(f'<div class="parts"><div class="parts-logo">{both("ash-logo", "ASH, Agentic Surveillance Hub")}</div>'
                   '<div class="parts-notes"><p><strong>The letters</strong>Sea Blue by day, Electric Cyan at night</p><p><strong>The full name</strong>Signature Blue by day, near-white at night</p></div></div>', "pad")
 
 @V("clear-space")
@@ -234,24 +234,24 @@ def _():
             '<ul><li>British spelling, sentence case, the active voice.</li><li>Short sentences. One idea in each.</li><li>No exclamation marks, no superlatives, no buzzwords.</li></ul>')
 @V("contact")
 def _():
-    full = "Advanced Surveillance Hub\n" + "\n".join(ADDRESS) + "\n" + EMAIL
-    return figure(f'<address class="contact"><strong>Advanced Surveillance Hub</strong><br>{"<br>".join(ADDRESS)}<br>{EMAIL}</address>' + copy(full, "Copy"), "pad contact-fig")
+    full = "Agentic Surveillance Hub\n" + "\n".join(ADDRESS) + "\n" + EMAIL
+    return figure(f'<address class="contact"><strong>Agentic Surveillance Hub</strong><br>{"<br>".join(ADDRESS)}<br>{EMAIL}</address>' + copy(full, "Copy"), "pad contact-fig")
 
 # ── Stationery ─────────────────────────────────────────────────────────────
 @V("card")
 def _():
-    front = (f'<div class="bcard front">{img("ash-logo.svg", "ASH, Advanced Surveillance Hub")}<div class="bc-who"><strong>Name Surname</strong>Job title</div>'
+    front = (f'<div class="bcard front">{img("ash-logo.svg", "ASH, Agentic Surveillance Hub")}<div class="bc-who"><strong>Name Surname</strong>Job title</div>'
              f'<div class="bc-how"><span>+60 00-000 0000<br>name@ash.io<br>ash.io</span><span>{"<br>".join(ADDRESS)}</span></div></div>')
     back = f'<div class="bcard back" style="background:#00338F url(img/ash-depth-lines-reversed.svg) center/cover">{img("ash-letters-reversed.svg", "ASH")}</div>'
     return '<div class="tiles t2 desk">' + figure(front, "tile bare", "<strong>Front</strong>White, the colour logo") + figure(back, "tile bare", "<strong>Back</strong>Signature Blue, depth lines, the letters") + "</div>"
 @V("letterhead")
 def _():
     para = "".join(f'<p>{"".join(f"<i style=width:{w}%></i>" for w in p)}</p>' for p in ((96, 100, 92, 58), (98, 94, 100, 97, 40), (100, 91, 66)))
-    return figure(f'<div class="sheet-a4">{img("ash-logo.svg", "ASH, Advanced Surveillance Hub")}<div class="a4-to">Recipient<br>Company<br>Address</div><div class="a4-date">22 December 2026</div>'
-                  f'<strong>Subject of the letter</strong>{para}<div class="a4-sign">Name Surname<br><span>Job title</span></div><div class="a4-foot"><b>Advanced Surveillance Hub</b><span>{" ".join(ADDRESS)}</span><span>{EMAIL}</span></div></div>', "a4-fig")
+    return figure(f'<div class="sheet-a4">{img("ash-logo.svg", "ASH, Agentic Surveillance Hub")}<div class="a4-to">Recipient<br>Company<br>Address</div><div class="a4-date">22 December 2026</div>'
+                  f'<strong>Subject of the letter</strong>{para}<div class="a4-sign">Name Surname<br><span>Job title</span></div><div class="a4-foot"><b>Agentic Surveillance Hub</b><span>{" ".join(ADDRESS)}</span><span>{EMAIL}</span></div></div>', "a4-fig")
 @V("signature")
 def _():
-    return figure(f'<div class="sig"><p><strong>Name Surname</strong><br>Job title</p>{img("ash-logo.svg", "ASH, Advanced Surveillance Hub", height=32)}<p class="sig-s">{" ".join(ADDRESS)}<br>+60 00-000 0000 · name@ash.io · ash.io</p></div>', "sig-fig")
+    return figure(f'<div class="sig"><p><strong>Name Surname</strong><br>Job title</p>{img("ash-logo.svg", "ASH, Agentic Surveillance Hub", height=32)}<p class="sig-s">{" ".join(ADDRESS)}<br>+60 00-000 0000 · name@ash.io · ash.io</p></div>', "sig-fig")
 
 # ── Presentations ──────────────────────────────────────────────────────────
 @V("slides")
@@ -289,5 +289,5 @@ TEXT = {
     "type-family": "Regular for reading, Medium for labels and captions, SemiBold for headlines, names and buttons. From Google Fonts: https://fonts.google.com/specimen/Archivo",
     "type-styles": bullets(f"**{n}:** {w}. Screen {px}, print {pt}, line height {lh}" for n, w, px, pt, lh, _c, _s in STYLES),
     "voice": bullets(["**Clear.** *See every delay while there is still time to act*, not *Unlock next-generation mobility synergies*", "**Calm.** *Fewer specialist-days offshore*, not *The revolution in offshore is here!*", "**Precise.** *Water depth 62 m, surveyed 14 November 2026*, not *Quite deep water, recently checked*", "**Dependable.** *AI proposes, specialists approve*, not *Fully automated decisions you can trust*", "British spelling, sentence case, the active voice. Short sentences, one idea in each. No exclamation marks, no superlatives, no buzzwords."]),
-    "contact": "Advanced Surveillance Hub, " + " ".join(ADDRESS) + ", " + EMAIL,
+    "contact": "Agentic Surveillance Hub, " + " ".join(ADDRESS) + ", " + EMAIL,
 }

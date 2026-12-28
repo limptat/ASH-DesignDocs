@@ -2,7 +2,7 @@
 Who ASH is, what it does, and how the four solutions belong to it.
 
 ### Who we are
-ASH is short for **Advanced Surveillance Hub**. It brings geospatial data, advanced analysis and operational decisions together in one connected ecosystem, from the road down to below the seabed. ASH is part of AFED Digital.
+ASH is short for **Agentic Surveillance Hub**. It brings geospatial data, agentic analysis and operational decisions together in one connected ecosystem, from the road down to below the seabed. ASH is part of AFED Digital.
 
 - **What we do.** We turn survey and field data into intelligence you can trace, and into decisions a person approves.
 - **Who we work for.** Energy and oil and gas operators, marine contractors, survey companies, engineering and EPC teams, and the fleets that use ARAH on the road.
@@ -148,13 +148,13 @@ ASH sounds like a good survey report: clear, calm and exact.
 ### Names
 | Write | Not |
 | --- | --- |
-| ASH, or Advanced Surveillance Hub | Ash, A.S.H., ASH Gateway |
+| ASH, or Agentic Surveillance Hub | Ash, A.S.H., ASH Gateway |
 | ARAH | Arah |
 | AIROV | Airov, AiROV |
 | SeabedAI | Seabed AI, SeaBedAI |
 | Smart GeoRisk | SGR, SmartGeoRisk, Smart Georisk |
 
-- Write the full name once, then ASH: *ASH, the Advanced Surveillance Hub, …*
+- Write the full name once, then ASH: *ASH, the Agentic Surveillance Hub, …*
 - List the solutions in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk.
 - `sgr` is for file names only.
 

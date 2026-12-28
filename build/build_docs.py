@@ -61,8 +61,8 @@ def with_visuals(text):
 GRID = re.search(r'<div class="hero-grid" aria-hidden="true">.*?</div>', (SITE / "index.html").read_text(encoding="utf-8"), re.S)
 if not GRID: sys.exit("build_docs.py: no .hero-grid in the website's index.html")
 COVER = (f'<div class="doc-top"><div class="hero-art hero-cover">{GRID.group(0)}'
-         '<div class="ds-hero-words"><p class="hero-name">ASH</p><p class="hero-tag">Advanced Surveillance Hub</p></div></div></div>')
-FACTS = [("Name", "ASH, the Advanced Surveillance Hub"), ("Tagline", TAGLINE), ("Personality", "Clear, calm, precise, dependable"), ("Colours", "Signature Blue leads, with Sea Blue, Electric Cyan and Aqua Teal"), ("Typeface", "Archivo"), ("Contact", EMAIL)]
+         '<div class="ds-hero-words"><p class="hero-name">ASH</p><p class="hero-tag">Agentic Surveillance Hub</p></div></div></div>')
+FACTS = [("Name", "ASH, the Agentic Surveillance Hub"), ("Tagline", TAGLINE), ("Personality", "Clear, calm, precise, dependable"), ("Colours", "Signature Blue leads, with Sea Blue, Electric Cyan and Aqua Teal"), ("Typeface", "Archivo"), ("Contact", EMAIL)]
 FACTS_HTML = '<dl class="facts">' + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in FACTS) + "</dl>"
 INTRO = "The corporate identity of ASH: how the company looks and sounds, on paper, on screen and on a slide."
 used.add("platforms")
@@ -181,7 +181,7 @@ doc = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASH Design Docs</title>
-<meta name="claude:search" content="ASH Design Docs: the corporate identity of ASH, the Advanced Surveillance Hub, with links to the Design Docs of its four solutions, ARAH, AIROV, SeabedAI and Smart GeoRisk. People look up the logo, clear space, colours with HEX, RGB and CMYK values, typography, graphics and voice, see them on cards, letters, slides, the website and social profiles, and download the brand kit. Also called brand guidelines, a brand book or a style guide. Light and dark, with a sidebar of pages.">
+<meta name="claude:search" content="ASH Design Docs: the corporate identity of ASH, the Agentic Surveillance Hub, with links to the Design Docs of its four solutions, ARAH, AIROV, SeabedAI and Smart GeoRisk. People look up the logo, clear space, colours with HEX, RGB and CMYK values, typography, graphics and voice, see them on cards, letters, slides, the website and social profiles, and download the brand kit. Also called brand guidelines, a brand book or a style guide. Light and dark, with a sidebar of pages.">
 <meta name="theme-color" content="#F4F8FA">
 <meta name="description" content="The corporate identity of ASH: logo, colour, typography, graphics, writing and applications.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
