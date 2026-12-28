@@ -14,7 +14,7 @@ SITE = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else OUT.parent 
 esc = html.escape
 _d = datetime.date.today()
 TODAY_SHORT, TODAY_LONG = f"{_d.day} {_d.strftime('%b %Y')}", f"{_d.day} {_d.strftime('%B %Y')}"
-VERSION = "v2.0"
+VERSION = "v1.0"
 
 # ── Files that come from the website as they are ───────────────────────────
 for sub in ("img", "fonts"): (OUT / sub).mkdir(exist_ok=True)
