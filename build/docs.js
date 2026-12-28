@@ -1,4 +1,5 @@
 {
+  const root = document.documentElement;
   const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -142,6 +143,15 @@
     $$('.doc-sec h2', page).forEach((h) => tocObserver.observe(h));
   }
 
+  // A table that scrolls sideways takes the keyboard focus when nothing in it can, so the arrow keys scroll it in Safari too
+  function setupTables(page) {
+    $$('.table-wrap', page).forEach((box) => {
+      const alone = box.scrollWidth > box.clientWidth + 1 && !box.querySelector('a[href], button, input, select, [tabindex="0"]');
+      if (alone) box.tabIndex = 0; else box.removeAttribute('tabindex');
+    });
+  }
+  window.addEventListener('resize', () => { if (current) setupTables(current); });
+
   function show(id, fromNav) {
     let target = id ? document.getElementById(id) : null;
     let page = target ? (target.matches('[data-page]') ? target : target.closest('[data-page]')) : null;
@@ -155,6 +165,7 @@
       $('[data-crumb-page]').textContent = page.dataset.title;
       document.title = page.dataset.title + ' · ASH Design Docs';
       setupToc(page);
+      setupTables(page);
       const sideLink = navLinks.find((a) => a.dataset.nav === page.id);
       if (sideLink) sideLink.scrollIntoView({ block: 'nearest' });
     }
@@ -168,10 +179,17 @@
   }
   window.addEventListener('hashchange', () => show(location.hash.slice(1), true));
 
+  const main = $('#main');
+  $('.skip').addEventListener('click', (e) => { e.preventDefault(); main.focus(); });   // stays on this page: #main isn't one of them
+
+  /* ── While search or the drawer is open, what is behind it can't be reached with Tab ── */
+  const behind = (open, ...parts) => parts.forEach((el) => { el.inert = open; });
+
   /* ── Mobile navigation drawer ── */
   const sidebar = $('#sidebar'), scrim = $('.scrim'), menuBtn = $('.menu-btn');
-  function openNav() { sidebar.classList.add('is-open'); scrim.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); const a = $('a[aria-current="page"]', sidebar) || $('a', sidebar); a.focus(); }
-  function closeNav() { if (!sidebar.classList.contains('is-open')) return; sidebar.classList.remove('is-open'); scrim.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
+  function openNav() { sidebar.classList.add('is-open'); scrim.hidden = false; root.classList.add('nav-open'); behind(true, main, $('.topbar')); menuBtn.setAttribute('aria-expanded', 'true'); const a = $('a[aria-current="page"]', sidebar) || $('a', sidebar); a.focus(); }
+  function closeNav() { if (!sidebar.classList.contains('is-open')) return; sidebar.classList.remove('is-open'); scrim.hidden = true; root.classList.remove('nav-open'); behind(false, main, $('.topbar')); menuBtn.setAttribute('aria-expanded', 'false'); }
+  window.addEventListener('resize', () => { if (!menuBtn.offsetParent) closeNav(); });   // made wide with the drawer open: the page is free again
 
   /* ── Search ── */
   const DATA = JSON.parse($('#search-data').textContent);
@@ -208,8 +226,8 @@
     closeSearch(false);
     if (location.hash.slice(1) === d.h) show(d.h, true); else location.hash = d.h;
   }
-  function openSearch() { lastFocus = document.activeElement; layer.hidden = false; input.value = ''; render(); input.focus(); }
-  function closeSearch(restore = true) { if (layer.hidden) return; layer.hidden = true; if (restore && lastFocus) lastFocus.focus(); }
+  function openSearch() { lastFocus = document.activeElement; closeNav(); layer.hidden = false; behind(true, $('.topbar'), $('.layout')); input.value = ''; render(); input.focus(); }
+  function closeSearch(restore = true) { if (layer.hidden) return; layer.hidden = true; behind(false, $('.topbar'), $('.layout')); if (restore && lastFocus) lastFocus.focus(); }
   input.addEventListener('input', render);
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
@@ -224,7 +242,7 @@
     if (e.key === '/' && layer.hidden && !e.target.closest('input, textarea, [contenteditable]')) { e.preventDefault(); openSearch(); return; }
     if (e.key === 'Escape') { if (!layer.hidden) closeSearch(); else if (sidebar.classList.contains('is-open')) { closeNav(); menuBtn.focus(); } }
   });
-  const isMac = /Mac|iPhone|iPad/.test(navigator.website || navigator.userAgent);
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   if (!isMac) $$('.search-btn .kbd').forEach((k) => { k.textContent = 'Ctrl K'; });
 
   /* ── Clicks ── */
