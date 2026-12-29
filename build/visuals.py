@@ -11,11 +11,13 @@ esc = html.escape
 # ── The facts these docs are built from ────────────────────────────────────
 # One line for each solution, in order of depth: key, name, depth, its line, natural logo height, its Design Docs
 PLATFORMS = [
-    ("arah", "ARAH", "On the road", "Road navigation and live traffic", 38, "https://limptat.github.io/Arah-DesignDocs/", "land"),
-    ("airov", "AIROV", "In the water", "Offshore missions, run from shore", 22, "https://limptat.github.io/AIROV-DesignDocs/", "water"),
+    ("arah", "ARAH", "On the road", "Live road intelligence, from departure to arrival", 38, "https://limptat.github.io/Arah-DesignDocs/", "land"),
+    ("airov", "AIROV", "In the water", "Remote visibility for offshore ROV operations", 22, "https://limptat.github.io/AIROV-DesignDocs/", "water"),
     ("seabedai", "SeabedAI", "On the seabed", "Seabed intelligence from every survey line", 25, "https://limptat.github.io/SeabedAI-DesignDocs/", "seabed"),
-    ("sgr", "Smart GeoRisk", "Below the seabed", "Offshore geohazard risk in one GIS-native solution", 44, "https://limptat.github.io/SmartGeoRisk-DesignDocs/", "ground"),
+    ("sgr", "Smart GeoRisk", "Below the seabed", "Geospatial risk intelligence for offshore planning", 44, "https://limptat.github.io/SmartGeoRisk-DesignDocs/", "ground"),
 ]
+# The field each solution works in, as on the cards of the website's home page. The third value above is the place on the block, for the close-ups
+FIELD = {"arah": "Transportation", "airov": "Offshore ROV operations", "seabedai": "Seabed survey", "sgr": "Geospatial risk"}
 ADDRESS = ["Level G, CoPlace 8,", "Jalan Usahawan,", "63000 Cyberjaya, Selangor"]
 EMAIL = "hi@ash.io"
 TAGLINE = "Intelligence beyond the surface"
@@ -114,9 +116,9 @@ def _():
 
 @V("architecture")
 def _():
-    return figure(f'<div class="arch-top">{both("ash-logo", "ASH, Agentic Surveillance Hub", height=44)}<span>The company</span></div>'
-        '<div class="arch-row">' + "".join(f'<div class="arch-one">{both("detail-" + pic, "", "arch-pic", "webp", "-dark", width=960, height=600)}<span class="arch-logo">{both(k + "-logo", n, height=round(h * .7))}</span><span class="arch-depth">{d}</span></div>'
-                                           for k, n, d, _l, h, _u, pic in PLATFORMS) + "</div>", "arch")
+    return figure(f'<div class="arch-top">{both("ash-logo", "ASH, Agentic Surveillance Hub", height=44)}<span>The parent company</span></div>'
+        '<div class="arch-row">' + "".join(f'<div class="arch-one">{both("detail-" + pic, "", "arch-pic", "webp", "-dark", width=960, height=600)}<span class="arch-logo">{both(k + "-logo", n, height=round(h * .7))}</span><span class="arch-depth">{FIELD[k]}</span></div>'
+                                           for k, n, _d, _l, h, _u, pic in PLATFORMS) + "</div>", "arch")
 
 # ── Logo ───────────────────────────────────────────────────────────────────
 @V("logo-parts")
@@ -185,8 +187,8 @@ def _():
                   '<p class="fam-src"><a href="https://fonts.google.com/specimen/Archivo" target="_blank" rel="noopener">Get Archivo from Google Fonts</a> Made by Omnibus-Type. Free under the SIL Open Font License 1.1.</p>', "")
 
 STYLES = [("Headline", "SemiBold, width 112%, spacing −2%", "32 to 48px, 72px on the home page", "24 pt and up", "100 to 106%", "font-size:clamp(30px,5.4cqw,46px);font-weight:600;font-stretch:112%;letter-spacing:-.022em;line-height:1.06", TAGLINE),
-          ("Heading", "SemiBold", "20 to 24px", "12 to 14 pt", "130%", "font-size:22px;font-weight:600;line-height:1.3", "From survey line to signed decision"),
-          ("Lead", "Regular", "18px", "11 pt", "155%", "font-size:18px;line-height:1.55", "Geospatial data, analysis and decisions in one place."),
+          ("Heading", "SemiBold", "20 to 24px", "12 to 14 pt", "130%", "font-size:22px;font-weight:600;line-height:1.3", "Each solution stands on its own"),
+          ("Lead", "Regular", "18px", "11 pt", "155%", "font-size:18px;line-height:1.55", "ASH develops specialised technology for real-world challenges."),
           ("Text", "Regular", "16px", "9 to 10 pt", "150%", "font-size:16px;line-height:1.5", "Every result carries its evidence, and a specialist approves it before it leaves the building."),
           ("Caption", "Medium", "13px", "7 pt", "140%", "font-size:13px;font-weight:500;line-height:1.4", "Survey area off Terengganu, 104°08′E 5°36′N")]
 @V("type-styles")
@@ -257,11 +259,11 @@ def _():
 @V("slides")
 def _():
     s = lambda cls, body, c, style="": figure(f'<div class="slide {cls}"' + (f' style="{style}"' if style else "") + f'>{body}</div>', "tile bare", c)
-    points = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in (("Acquire", "AIROV brings live video ashore"), ("Interpret", "SeabedAI proposes, specialists approve"), ("Decide", "Smart GeoRisk ranks the risk")))
+    points = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in ((n, FIELD[k]) for k, n, *_ in PLATFORMS))
     return ('<div class="tiles t2 desk">'
-            + s("s-cover", img("ash-logo-reversed.svg", "ASH", "s-logo") + f'<div class="s-title">From survey line to signed decision</div><div class="s-sub">Name Surname · December 2026</div>' + img("block-home-dark.webp", "", "s-block"), "<strong>Cover</strong>Night, the logo, the block")
+            + s("s-cover", img("ash-logo-reversed.svg", "ASH", "s-logo") + f'<div class="s-title">Four solutions. Different challenges.</div><div class="s-sub">Name Surname · December 2026</div>' + img("block-home-dark.webp", "", "s-block"), "<strong>Cover</strong>Night, the logo, the block")
             + s("s-divide", '<div class="s-title">What lies below</div>', "<strong>Divider</strong>Signature Blue, depth lines", "background:linear-gradient(0deg,#00338F 14%,rgb(0 51 143/0) 62%),#00338F url(img/ash-depth-lines-reversed.svg) center/cover")
-            + s("s-content", f'<div class="s-title">One line from the vessel to the decision</div><ol>{points}</ol><span class="s-no">3</span>', "<strong>Content</strong>White, one point in the title")
+            + s("s-content", f'<div class="s-title">Each solution has a field of its own</div><ol>{points}</ol><span class="s-no">3</span>', "<strong>Content</strong>White, one point in the title")
             + s("s-end", f'<div class="s-title">Let\'s talk</div><div class="s-sub">{EMAIL}</div>' + img("ash-logo-reversed.svg", "ASH", "s-logo"), "<strong>Close</strong>Night, one address") + "</div>")
 
 # ── Website and social ─────────────────────────────────────────────────────

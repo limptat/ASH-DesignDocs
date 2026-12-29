@@ -13,7 +13,7 @@ python3 designDocs/build/build.py         # the website folder is found next to 
 | A picture, a table or an example | `visuals.py`: the function with that name |
 | A colour, its CMYK or what it is for | `BRAND` and `NEUTRAL` at the top of `visuals.py`. The swatches, the pairs, `ash-colours.svg` and `guidelines.md` follow |
 | The address, the email or the tagline | `ADDRESS`, `EMAIL` and `TAGLINE` in `visuals.py`, and the footer of the website |
-| A solution, its line or the link to its Design Docs | `PLATFORMS` in `visuals.py` |
+| A solution, its line or the link to its Design Docs | `PLATFORMS` in `visuals.py`; the field it works in is `FIELD` |
 | The overview or the downloads | `build_docs.py`. Every file on the Downloads page gets the same row: SVG, PNG, open |
 | The logo | `website/assets/img/ash-logo.svg` and `-reversed.svg`. `build_logos.py` makes every other version and the PNGs (Node and npm needed) |
 | An icon on the Graphics page | `source/icons.txt`: a name and its Lucide drawing on each line |

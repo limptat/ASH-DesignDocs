@@ -69,10 +69,10 @@ used.add("platforms")
 KIT = "ash-brand-kit.zip"
 def kit_button(): return f'<a class="btn btn-brand" href="{KIT}" download="{KIT}" data-download data-kit>{I_DOWNLOAD}<span>Download the brand kit</span></a>'
 CARDS = [("logo", "Logo", "The files, the clear space and what not to do."), ("colour", "Colour", "Four brand colours and five grounds, for screen and print."), ("typography", "Typography", "Archivo, and its five styles."),
-         ("graphics", "Graphics", "The block, its close-ups, depth lines and the survey grid."), ("writing", "Writing", "The voice, the names and the contact details."), ("stationery", "Applications", "Cards, letters, slides, the website and social profiles.")]
+         ("graphics", "Graphics", "The block, its close-ups, depth lines and the survey grid."), ("writing", "Writing", "The voice, how to write about the solutions, and the names."), ("stationery", "Applications", "Cards, letters, slides, the website and social profiles.")]
 cards = "".join(f'<a class="card-link" href="#{h}"><span class="card-title">{t}</span><span class="card-text">{d}</span><span class="card-go">{I_RIGHT}</span></a>' for h, t, d in CARDS)
 page("overview", "Brand", "ASH", INTRO, [
-    sec("overview", "The four solutions", "<p>Each solution has its own Design Docs, for its login page and its product. Open them here.</p>" + VISUALS["platforms"]),
+    sec("overview", "The four solutions", "<p>ASH develops and owns four independent solutions. Each has its own Design Docs, for its login page and its product. Open them here.</p>" + VISUALS["platforms"]),
     sec("overview", "In these docs", f'<div class="cards three">{cards}</div>'),
     sec("overview", "The brand kit", f'<p>Every logo, the colours, the fonts and the pictures in one file. For a single file, see <a href="#downloads">Downloads</a>.</p><p class="kit-row">{kit_button()}</p>'),
 ], nav="Overview", top=COVER, extra=FACTS_HTML, hide_title=True)
@@ -181,7 +181,7 @@ doc = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASH Design Docs</title>
-<meta name="claude:search" content="ASH Design Docs: the corporate identity of ASH, the Agentic Surveillance Hub, with links to the Design Docs of its four solutions, ARAH, AIROV, SeabedAI and Smart GeoRisk. People look up the logo, clear space, colours with HEX, RGB and CMYK values, typography, graphics and voice, see them on cards, letters, slides, the website and social profiles, and download the brand kit. Also called brand guidelines, a brand book or a style guide. Light and dark, with a sidebar of pages.">
+<meta name="claude:search" content="ASH Design Docs: the corporate identity of ASH, the Agentic Surveillance Hub, the parent company of four independent solutions, with links to their Design Docs: ARAH, AIROV, SeabedAI and Smart GeoRisk. People look up the logo, clear space, colours with HEX, RGB and CMYK values, typography, graphics and voice, see them on cards, letters, slides, the website and social profiles, and download the brand kit. Also called brand guidelines, a brand book or a style guide. Light and dark, with a sidebar of pages.">
 <meta name="theme-color" content="#F4F8FA">
 <meta name="description" content="The corporate identity of ASH: logo, colour, typography, graphics, writing and applications.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">

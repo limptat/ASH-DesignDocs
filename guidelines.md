@@ -17,12 +17,12 @@ The Design Docs of the four solutions:
 - Smart GeoRisk: https://limptat.github.io/SmartGeoRisk-DesignDocs/
 
 ## About ASH
-Who ASH is, what it does, and how the four solutions belong to it.
+Who ASH is, what it does, and the four independent solutions it owns.
 
 ### Who we are
-ASH is short for **Agentic Surveillance Hub**. It brings geospatial data, agentic analysis and operational decisions together in one connected ecosystem, from the road down to below the seabed. ASH is part of AFED Digital.
+ASH is short for **Agentic Surveillance Hub**. It develops specialised technology for real-world challenges, and it is the parent company of four independent solutions: ARAH, AIROV, SeabedAI and Smart GeoRisk. ASH is part of AFED Digital.
 
-- **What we do.** We turn survey and field data into intelligence you can trace, and into decisions a person approves.
+- **What we do.** We develop solutions that turn complex data into practical decisions. Each one is made for a field of its own.
 - **Who we work for.** Energy and oil and gas operators, marine contractors, survey companies, engineering and EPC teams, and the fleets that use ARAH on the road.
 - **Tagline.** *Intelligence beyond the surface*
 
@@ -33,7 +33,7 @@ ASH is short for **Agentic Surveillance Hub**. It brings geospatial data, agenti
 - **Dependable.** We show our evidence, and a person has the last word.
 
 ### How the brand is built
-ASH is the company. The four solutions are its work: each has its own logo, its own look and its own Design Docs. The order never changes. It follows depth, from the road down.
+ASH is the parent company. It develops and owns the four solutions, and each of them stands on its own: its own field, users, logo, look and Design Docs. They are not connected and they are not parts of one platform. The order they are listed in never changes.
 
 - ASH and a solution never share a line as equals. ASH signs first (the header, the letterhead, the first slide); the solutions follow, side by side.
 - Don't use the ASH logo as a solution's logo, and don't list ASH as a fifth solution.
@@ -139,7 +139,7 @@ Regular for reading, Medium for labels and captions, SemiBold for headlines, nam
 
 ### Rules
 - Headlines are SemiBold at a width of 112%. The wider letters echo the logo. Everything else is at the normal width.
-- Use sentence case: *Four solutions, one view*, not *Four Solutions, One View*. Capitals are for ASH, ARAH and AIROV only.
+- Use sentence case: *Different challenges*, not *Different Challenges*. Capitals are for ASH, ARAH and AIROV only.
 - Set text flush left. Keep a line to about 65 characters.
 - Two weights on a page are enough: SemiBold to lead, Regular to read.
 
@@ -153,12 +153,13 @@ Only for measurements in a drawing, such as a depth or a time on a map. Never fo
 ASH shows one picture: the ground, cut open. Everything else is taken from it.
 
 ### The block
-One block of ground with the four solutions at their own depth: ARAH on the land, AIROV on the water, SeabedAI on the seabed and Smart GeoRisk below it. It is the first picture people see on the website, on a cover or on a stand.
+One block of ground with the four solutions, each in the place where it is used: ARAH on the land, AIROV on the water, SeabedAI on the seabed and Smart GeoRisk below it. It is the first picture people see on the website, on a cover or on a stand.
 
 - Show it whole, with its shadow, on Daylight or on Night. Give it room and let nothing touch it.
 - Always from this angle. Don't flip it, tilt it or change its colours.
 - One block to a page. On the website it moves; anywhere else it is a still.
 - The symbols on it are optional. If you use them, use all four.
+- It shows where each solution works. Don't draw lines, arrows or steps from one to the next.
 
 ### Close-ups
 When the block is too much, use one detail. Each depth has its own.
@@ -187,6 +188,21 @@ ASH sounds like a good survey report: clear, calm and exact.
 - **Dependable.** *AI proposes, specialists approve*, not *Fully automated decisions you can trust*
 - British spelling, sentence case, the active voice. Short sentences, one idea in each. No exclamation marks, no superlatives, no buzzwords.
 
+### ASH and its solutions
+ASH is the company, and the four solutions are independent. Every text should make that clear.
+
+| Solution | Its field | What we write about | Its own tagline |
+| --- | --- | --- | --- |
+| ARAH | Transportation | Journeys, routes and delays | *Every turn, made clear* |
+| AIROV | Offshore ROV operations | What the ROV sees, live on shore | *Intelligence in Motion* |
+| SeabedAI | Seabed survey | Survey data, read by AI and validated by specialists | *Know what lies below* |
+| Smart GeoRisk | Geospatial risk | Ground conditions, sites and routes | *Decide on solid ground* |
+
+- Say *ASH develops and owns four independent solutions*, or *Four solutions. Different challenges.*
+- Don't write that they work together, share data or follow one another. No *connected ecosystem*, *unified platform*, *four working as one* or *from road to seabed*.
+- *Intelligence beyond the surface* is the tagline of ASH only. A solution uses its own.
+- Give each solution words of its own. A sentence that fits all four says too little about any of them.
+
 ### Names
 | Write | Not |
 | --- | --- |
@@ -197,7 +213,7 @@ ASH sounds like a good survey report: clear, calm and exact.
 | Smart GeoRisk | SGR, SmartGeoRisk, Smart Georisk |
 
 - Write the full name once, then ASH: *ASH, the Agentic Surveillance Hub, …*
-- List the solutions in order of depth: ARAH, AIROV, SeabedAI, Smart GeoRisk.
+- List the solutions in this order: ARAH, AIROV, SeabedAI, Smart GeoRisk.
 - `sgr` is for file names only.
 
 ### Contact details
@@ -234,9 +250,9 @@ The website is where most people meet ASH first.
 
 ### The website
 - Every page has the same header, menus and footer, with the ASH logo top left. The four solutions are under *Solutions* in the header. A thin outline in the menu marks where you are.
-- The footer shows the way to ASH as an ARAH route, drawn along the lines of the survey grid, with *Get directions* beside it.
-- The home page opens on the block and the tagline. Then the four solutions, one card each, side by side. They hang from one line, each a step deeper than the last: on the road, in the water, on the seabed and under it. On a tablet they stand two by two, on a phone one below the other.
-- A solution's page opens with the picture and colours of that solution's own login page. Below it, the page is ASH's again: one section with what the solution does, who it is for and its three main features, then the footer. All four pages follow this layout.
+- The footer shows the way to ASH as an ARAH route, drawn along the lines of the survey grid, with *Get directions* beside it. The last line says that the four are independent products, developed and owned by ASH.
+- The home page opens on the block and the tagline, with what ASH does under it and *Explore our solutions*. Below it stands *Four solutions. Different challenges.* with one card for each, side by side, under the field each one works in: transportation, offshore ROV operations, seabed survey and geospatial risk. On a tablet they stand two by two, on a phone one below the other.
+- A solution's page opens with the picture and colours of that solution's own login page. Below it, the page is ASH's again: one section under the solution's own tagline, with what it does, who it is for and its three main features, then the footer. All four pages follow this layout.
 - The main button is a pill in Sea Blue. One to a view.
 - Every page works by day and at night. The website always opens by day, and a visitor's choice holds for that visit.
 - *Explore* on a solution's page opens that solution's login page in a new tab. Each login page opens in a mode of its own: ARAH's by day, the other three at night.
